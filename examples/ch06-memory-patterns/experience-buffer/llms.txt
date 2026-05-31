@@ -1,0 +1,17 @@
+# Experience Buffer
+
+> A minimal prioritized Experience Buffer: a SumTree for O(log N) priority-weighted sampling, Zod-validated records, and JSON persistence so reflections survive a process restart.
+
+Chapter 6 (§6.7) companion example for *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript* (Besleaga, Wiley). Bun + Zod; run with `bun run dev`, test with `bun test`.
+
+## Docs
+- [README.md](README.md): setup, run, the five primitives it exposes, and acceptance criteria
+- [docs/PRODUCT.md](docs/PRODUCT.md): product & design summary — requirements, architecture, implementation map
+
+## Source
+- [src/buffer.ts](src/buffer.ts): `SumTree` + `ExperienceBuffer` (sampling, persistence, eviction)
+- [src/index.ts](src/index.ts): CLI demo
+- [src/buffer.test.ts](src/buffer.test.ts): acceptance tests (a)–(d)
+
+## Optional
+- Consumed by Chapter 7's `validation-reasoning-loop` as `@book/ch06-experience-buffer`

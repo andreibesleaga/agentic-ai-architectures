@@ -1,0 +1,17 @@
+# Eco-Pharma Redesigner
+
+> A minimal multi-agent pipeline that analyses pharmaceutical packaging, proposes sustainable alternatives, and runs FDA compliance checks — deliberately synchronous to illustrate the fragility of tightly-coupled agent chains (the "PoC Trap").
+
+Chapter 1 companion example for *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript* (Besleaga, Wiley). Bun + Vercel AI SDK + Zod; run with `bun run src/index.ts`.
+
+## Docs
+- [README.md](README.md): setup, run, and what the example teaches
+- [docs/PRODUCT.md](docs/PRODUCT.md): product & design summary — requirements, architecture, implementation map
+
+## Source
+- [src/index.ts](src/index.ts): entry point — the synchronous agent pipeline
+- [src/pipeline.ts](src/pipeline.ts): the chained agent stages
+- [src/schemas.ts](src/schemas.ts): Zod schemas enforcing each agent boundary
+
+## Optional
+- [src/](src/): full source

@@ -1,0 +1,18 @@
+# Compliance Proxy
+
+> A standalone Node + Fastify reverse proxy between AI agents and LLM providers, enforcing governance at the network layer: six guard stages — JWT auth, circuit breaker, semantic firewall, YAML policy engine, upstream forwarding, hash-chained audit log.
+
+Chapter 15 companion example for *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript* (Besleaga, Wiley). Node + Fastify + JWT + YAML policy engine; `npm install` then `npm run dev`.
+
+## Docs
+- [README.md](README.md): setup, run, configuration, and how it maps to Chapter 15
+- [docs/PRODUCT.md](docs/PRODUCT.md): product & design summary — requirements, surfaces, architecture, implementation map
+
+## Source
+- [src/index.ts](src/index.ts): composition root
+- [src/application/request-pipeline.ts](src/application/request-pipeline.ts): the six-stage guard chain
+- [src/infrastructure/](src/infrastructure/): policy engine, firewall, breaker, audit logger
+- [policies.yml](policies.yml): the YAML governance policy
+
+## Optional
+- [tests/](tests/): unit + integration suites

@@ -1,0 +1,16 @@
+# observable-agent
+
+> The simplest observable autonomous agent: a ReAct loop with OpenTelemetry traces, three hard guardrails, a circuit breaker that degrades the model at 75% budget, and a Verifier Agent gating the final output.
+
+Chapter 14 (§14.9) companion example for *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript* (Besleaga, Wiley). Bun + OpenRouter + OpenTelemetry; run with `bun run src/index.ts`.
+
+## Docs
+- [README.md](README.md): setup, run, and how it maps to Chapter 14
+- [docs/PRODUCT.md](docs/PRODUCT.md): product & design summary — requirements, architecture, implementation map
+
+## Source
+- [src/index.ts](src/index.ts): entry point — the observable ReAct loop
+- [src/](src/): guardrails, circuit breaker, budget tracker, verifier, OTel setup
+
+## Optional
+- [tests/](tests/): vitest suites — budget, circuit breaker, verifier, agent

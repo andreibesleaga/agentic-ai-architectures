@@ -1,0 +1,31 @@
+# Minimal ServiceAccount + Role + RoleBinding the orchestrator needs in order
+# to list and `exec` into sandbox pods, and to read the MCP service. Applied
+# by scripts/e2e/run.sh before each orchestrator Job.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: orchestrator-sa
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: orchestrator-role
+rules:
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list"]
+  - apiGroups: [""]
+    resources: ["pods/exec"]
+    verbs: ["create"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: orchestrator-rolebinding
+subjects:
+  - kind: ServiceAccount
+    name: orchestrator-sa
+roleRef:
+  kind: Role
+  name: orchestrator-role
+  apiGroup: rbac.authorization.k8s.io

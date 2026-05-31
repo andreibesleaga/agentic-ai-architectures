@@ -1,0 +1,38 @@
+{
+  "name": "ch02-environment-workstation",
+  "private": true,
+  "type": "module",
+  "author": "Andrei Besleaga",
+  "license": "MIT",
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "bootstrap": "bash ./scripts/bootstrap.sh",
+    "check:prereqs": "bash ./scripts/check-prereqs.sh",
+    "docker:down": "docker compose down",
+    "docker:up": "docker compose up -d ollama",
+    "models:pull": "bash ./scripts/pull-models.sh",
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "dev": "turbo run dev --filter=@agent-workspace/agent-console"
+  },
+  "pnpm": {
+    "overrides": {
+      "vite": "6.3.5"
+    }
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.4",
+    "@types/node": "24.12.2",
+    "eslint": "9.39.4",
+    "tsx": "4.21.0",
+    "turbo": "2.9.3",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.58.0",
+    "vitest": "3.2.4"
+  }
+}

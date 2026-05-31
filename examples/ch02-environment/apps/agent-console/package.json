@@ -1,0 +1,14 @@
+{
+  "name": "@agent-workspace/agent-console",
+  "private": true,
+  "type": "module",
+  "author": "Andrei Besleaga",
+  "license": "MIT",
+  "scripts": {
+    "build": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.json",
+    "dev": "tsx watch src/index.ts",
+    "lint": "eslint src test --ext .ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  }
+}

@@ -1,0 +1,17 @@
+# Concierge + Vendor — A2A v1.0 Pair
+
+> A minimal Agent-to-Agent (A2A) v1.0 pair — a concierge agent and a vendor agent exchanging the real A2A wire shape — reproduced with zero runtime dependencies, using only `node:http` and native `fetch`.
+
+Chapter 11 (§11.8) companion example for *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript* (Besleaga, Wiley). Node standard library only; test with `npm test`.
+
+## Docs
+- [README.md](README.md): setup, run, and the A2A wire shape it reproduces
+- [docs/PRODUCT.md](docs/PRODUCT.md): product & design summary — requirements, architecture, implementation map
+
+## Source
+- [src/concierge.ts](src/concierge.ts): the concierge (client) agent
+- [src/vendor.ts](src/vendor.ts): the vendor (server) agent
+- [src/types.ts](src/types.ts): A2A message types
+
+## Optional
+- [src/test.ts](src/test.ts): the live A2A round-trip check

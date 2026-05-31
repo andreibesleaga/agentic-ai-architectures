@@ -1,0 +1,38 @@
+{
+  "name": "observable-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Ch14 §14.9 — the simplest observable autonomous agent (ReAct loop + OTel + budget guardrails + circuit breaker + Verifier Agent). Runs on bun against OpenRouter.",
+  "author": "Andrei Besleaga",
+  "license": "MIT",
+  "engines": {
+    "bun": ">=1.1.0",
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "bun run src/index.ts",
+    "start": "bun run src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test tests/budget.test.ts tests/circuit-breaker.test.ts tests/verifier.test.ts tests/agent.test.ts",
+    "test:live": "RUN_LIVE_TESTS=1 bun test tests/live/",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "0.65.0",
+    "@opentelemetry/api": "1.9.1",
+    "@opentelemetry/exporter-trace-otlp-http": "0.205.0",
+    "@opentelemetry/sdk-node": "0.205.0",
+    "@opentelemetry/sdk-trace-base": "2.7.1",
+    "@traceloop/node-server-sdk": "0.21.1",
+    "openai": "6.37.0",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@types/bun": "1.3.13",
+    "@types/node": "22.19.19",
+    "prettier": "3.8.3",
+    "typescript": "5.9.3"
+  }
+}

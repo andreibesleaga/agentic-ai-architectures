@@ -1,0 +1,43 @@
+# §16.7.6 verbatim shape — Orchestrator Deployment.
+#
+# Reference only. The E2E suite drives one-shot Jobs (see scripts/e2e/run.sh)
+# rather than this always-on Deployment, because a long-running orchestrator
+# without a goal would CrashLoopBackoff. The Deployment is here so a reader
+# can see the manuscript's full production shape, with image, env, and a
+# binding to the orchestrator-sa ServiceAccount declared in
+# orchestrator-rbac.yaml.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orchestrator
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: orchestrator
+  template:
+    metadata:
+      labels:
+        app: orchestrator
+    spec:
+      serviceAccountName: orchestrator-sa
+      containers:
+        - name: orchestrator
+          image: hybrid-agent:e2e
+          imagePullPolicy: IfNotPresent
+          # In a real deployment, the goal arrives over an A2A or HTTP channel.
+          # Here we just sleep forever so the pod stays Ready for inspection.
+          command: ["sh", "-c", "while sleep 3600; do :; done"]
+          env:
+            - name: LLM_GATEWAY
+              value: "https://openrouter.ai/api/v1"
+            - name: MCP_ENDPOINT
+              value: "http://mcp.default.svc.cluster.local:8080/mcp"
+            - name: K8S_SANDBOX
+              value: "1"
+            - name: OPENROUTER_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: openrouter
+                  key: api-key
+                  optional: true

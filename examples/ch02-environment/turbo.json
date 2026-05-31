@@ -1,0 +1,41 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "globalDependencies": [
+    "tsconfig.base.json",
+    ".env.example"
+  ],
+  "tasks": {
+    "build": {
+      "description": "Compile all workspace packages",
+      "dependsOn": [
+        "^build"
+      ],
+      "outputs": [
+        "dist/**"
+      ]
+    },
+    "test": {
+      "description": "Run tests after builds complete",
+      "dependsOn": [
+        "build"
+      ]
+    },
+    "lint": {
+      "description": "Lint workspace source files",
+      "dependsOn": [
+        "^lint"
+      ]
+    },
+    "typecheck": {
+      "description": "Run TypeScript static checks",
+      "dependsOn": [
+        "^build"
+      ]
+    },
+    "dev": {
+      "description": "Run long-lived local development tasks",
+      "cache": false,
+      "persistent": true
+    }
+  }
+}

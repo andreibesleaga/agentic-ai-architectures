@@ -1,0 +1,17 @@
+# multi-agent-etl
+
+> A four-agent ETL pipeline on KaibanJS — PDF extractor, XLS analyzer, normalizer, compliance auditor — moving work items across a visual Kanban board, with a Human-in-the-Loop gate before the ERP load.
+
+Chapter 8 (§8.6–§8.7) companion example for *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript* (Besleaga, Wiley). Two entry points: a hosted KaibanJS playground script and a Node + tsx CLI; run the CLI with `npm start`.
+
+## Docs
+- [README.md](README.md): setup, the two entry points, and how it maps to Chapter 8
+- [docs/PRODUCT.md](docs/PRODUCT.md): product & design summary — requirements, architecture, implementation map
+
+## Source
+- [src/index.ts](src/index.ts): the local CLI variant — agents, tasks, team, HITL gate
+- [playground_code.js](playground_code.js): the hosted `kaibanjs.com/#playground` variant
+
+## Optional
+- [samples/](samples/): sample invoice PDF + pricing spreadsheet fixtures
+- [tests/](tests/): vitest suite

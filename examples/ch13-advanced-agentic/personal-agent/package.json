@@ -1,0 +1,30 @@
+{
+  "name": "ch13-personal-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Ch13 §13.8 — Local multi-modal, multi-channel Bun agent (Telegram + CLI, MCP filesystem, Anthropic vision + tool-use)",
+  "author": "Andrei Besleaga",
+  "license": "MIT",
+  "scripts": {
+    "start": "bun src/main.ts",
+    "pair": "bun src/pair-cli.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsc -p tsconfig.json --noEmit && bun test"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "0.95.1",
+    "@modelcontextprotocol/sdk": "1.29.0",
+    "@modelcontextprotocol/server-filesystem": "2026.1.14",
+    "grammy": "1.42.0",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@types/bun": "1.3.13",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "bun": ">=1.1.0",
+    "node": ">=20"
+  }
+}

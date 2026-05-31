@@ -1,0 +1,31 @@
+{
+  "name": "research-loop",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Ch04 §4.8 — Minimal autonomous ReAct research loop (Anthropic SDK + file checkpointing)",
+  "author": "Andrei Besleaga",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "npm run build && node dist/index.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:integration": "vitest run --config tests/vitest.integration.config.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "0.51.0",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.17",
+    "tsx": "4.21.0",
+    "typescript": "5.9.3",
+    "vitest": "3.2.4"
+  }
+}

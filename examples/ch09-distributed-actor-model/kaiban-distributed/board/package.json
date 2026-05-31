@@ -1,0 +1,41 @@
+{
+  "name": "kaiban-distributed-board",
+  "version": "1.4.0",
+  "private": true,
+  "description": "Modern React board visualisation for kaiban-distributed — real-time agent & task visualisation via Socket.io",
+  "author": "Andrei Besleaga",
+  "license": "GPL-3.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "clsx": "2.1.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "socket.io-client": "4.8.3",
+    "zustand": "4.5.2"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "6.9.1",
+    "@testing-library/react": "16.3.2",
+    "@types/jest": "30.0.0",
+    "@types/react": "18.3.28",
+    "@types/react-dom": "18.3.7",
+    "@vitejs/plugin-react": "6.0.2",
+    "autoprefixer": "10.4.27",
+    "happy-dom": "20.8.9",
+    "postcss": "8.5.8",
+    "tailwindcss": "3.4.19",
+    "typescript": "5.9.3",
+    "vite": "8.0.14",
+    "vitest": "4.1.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

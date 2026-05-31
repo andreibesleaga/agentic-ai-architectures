@@ -1,0 +1,29 @@
+{
+  "name": "@book/ch06-experience-buffer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Ch6 §6.7 — Simplified prioritized Experience Buffer with SumTree + JSON persistence",
+  "author": "Andrei Besleaga",
+  "license": "MIT",
+  "main": "src/buffer.ts",
+  "exports": {
+    ".": "./src/buffer.ts"
+  },
+  "scripts": {
+    "dev": "bun src/index.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsc -p tsconfig.json --noEmit && bun test"
+  },
+  "dependencies": {
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@types/bun": "1.3.13",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "bun": ">=1.1.0",
+    "node": ">=20"
+  }
+}

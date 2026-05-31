@@ -1,0 +1,30 @@
+{
+  "name": "@customer-support/use-cases",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch"
+  },
+  "dependencies": {
+    "@customer-support/contracts": "workspace:*",
+    "@customer-support/entities": "workspace:*",
+    "@langchain/langgraph": "0.2.74",
+    "@langchain/openai": "0.5.18",
+    "@langchain/core": "0.3.80",
+    "ai": "4.3.19",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,17 @@
+# Agentic Workstation — Chapter 2 Environment
+
+> The baseline practitioner workstation: a pinned pnpm + Turborepo workspace with a Dev Container, an Ollama hook for local models, a Continue config, and one-command setup scripts.
+
+Chapter 2 companion example for *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript* (Besleaga, Wiley). pnpm + Turborepo; `bash scripts/check-prereqs.sh` then `bash scripts/bootstrap.sh`.
+
+## Docs
+- [README.md](README.md): prerequisites, quick start, and what the setup demonstrates
+- [docs/PRODUCT.md](docs/PRODUCT.md): product & design summary — requirements, architecture
+
+## Source
+- [apps/agent-console/](apps/agent-console/): the sample workspace app
+- [scripts/](scripts/): `check-prereqs.sh` + `bootstrap.sh`
+- [.devcontainer/](.devcontainer/): Dev Container definition
+
+## Optional
+- [.continue/](.continue/): Continue (local-model) configuration

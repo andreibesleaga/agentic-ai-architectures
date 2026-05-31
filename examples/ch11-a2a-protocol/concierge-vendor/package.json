@@ -1,0 +1,24 @@
+{
+  "name": "concierge-vendor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Ch11 §11.8 — Minimal A2A v1.0 Concierge + Vendor pair (Node stdlib only)",
+  "author": "Andrei Besleaga",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "vendor": "tsx src/vendor.ts",
+    "concierge": "tsx src/concierge.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "tsc -p tsconfig.json --noEmit && tsx src/test.ts && vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.18",
+    "tsx": "4.21.0",
+    "typescript": "5.9.3",
+    "vitest": "2.1.9"
+  }
+}

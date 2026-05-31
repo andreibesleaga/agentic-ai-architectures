@@ -1,0 +1,47 @@
+{
+  "name": "compliance-proxy",
+  "version": "1.0.0",
+  "description": "Agentic AI compliance proxy — intercepts, validates, and governs LLM API traffic",
+  "author": "Andrei Besleaga",
+  "main": "dist/src/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "build": "tsc",
+    "dev": "node --env-file=.env --import tsx src/index.ts",
+    "start": "node --env-file=.env dist/src/index.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit",
+    "generate-token": "node --env-file=.env --import tsx scripts/generate-token.ts",
+    "generate-dev-cert": "bash scripts/generate-dev-cert.sh"
+  },
+  "keywords": [
+    "ai",
+    "compliance",
+    "proxy",
+    "governance",
+    "eu-ai-act"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@fastify/cors": "11.2.0",
+    "@fastify/helmet": "13.0.2",
+    "@fastify/jwt": "10.0.0",
+    "@fastify/rate-limit": "10.3.0",
+    "fastify": "5.8.5",
+    "js-yaml": "4.1.1",
+    "uuid": "11.1.1",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "4.0.9",
+    "@types/node": "22.19.19",
+    "tsx": "4.22.1",
+    "typescript": "5.9.3",
+    "vitest": "4.1.6"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

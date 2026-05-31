@@ -1,0 +1,9 @@
+# §16.7.6 verbatim — keeps N pre-warmed sandboxes ready, eliminating cold start.
+apiVersion: agents.k8s.io/v1alpha1
+kind: SandboxWarmPool
+metadata:
+  name: agent-pool
+spec:
+  template:
+    name: agent-runtime
+  minReady: 3

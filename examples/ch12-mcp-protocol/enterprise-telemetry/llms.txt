@@ -1,0 +1,16 @@
+# Enterprise Telemetry — MCP Server
+
+> A minimal Model Context Protocol (MCP) server built on the official `@modelcontextprotocol/sdk`, exposing one tool (`fetch_customer_telemetry`) with a Zod-validated input schema and structured-content output.
+
+Chapter 12 (§12.9) companion example for *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript* (Besleaga, Wiley). Bun + `@modelcontextprotocol/sdk`; test with `bun test`.
+
+## Docs
+- [README.md](README.md): setup, run, and how it maps to Chapter 12
+- [docs/PRODUCT.md](docs/PRODUCT.md): product & design summary — requirements, architecture, implementation map
+
+## Source
+- [src/server.ts](src/server.ts): the MCP server and its single tool
+- [src/client.ts](src/client.ts): a sample MCP client
+
+## Optional
+- [src/server.test.ts](src/server.test.ts): the MCP tool test

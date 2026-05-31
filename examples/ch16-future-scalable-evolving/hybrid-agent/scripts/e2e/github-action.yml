@@ -1,0 +1,45 @@
+# Optional GitHub Actions workflow. Copy this file to .github/workflows/ch16-e2e.yml
+# in your fork if you want the full Tier-3 E2E to run on every PR that touches
+# examples/ch16-future-scalable-evolving/hybrid-agent/.
+#
+# Free for public repos. ubuntu-latest already has Docker; kind installs in seconds.
+name: ch16 hybrid-agent E2E
+
+on:
+  pull_request:
+    paths:
+      - "examples/ch16-future-scalable-evolving/hybrid-agent/**"
+  workflow_dispatch:
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: examples/ch16-future-scalable-evolving/hybrid-agent
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install bun
+        uses: oven-sh/setup-bun@v2
+      - name: bun install
+        run: bun install --frozen-lockfile || bun install
+      - name: Tier-1 typecheck + unit tests
+        run: |
+          bun run typecheck
+          bun test
+      - name: Tier-2 live (only if secret is present)
+        if: ${{ secrets.OPENROUTER_API_KEY != '' }}
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: bun run test:live
+      - name: Tier-3 up (kind + CRDs + Docker images + manifests)
+        run: bash scripts/e2e/up.sh
+      - name: Tier-3 E2E (real K8s sandbox)
+        if: ${{ secrets.OPENROUTER_API_KEY != '' }}
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: bun run test:e2e
+      - name: Tier-3 down
+        if: always()
+        run: bash scripts/e2e/down.sh

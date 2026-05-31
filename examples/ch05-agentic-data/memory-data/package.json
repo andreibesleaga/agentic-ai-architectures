@@ -1,0 +1,30 @@
+{
+  "name": "ch05-research-memory-agent",
+  "version": "1.0.0",
+  "description": "Chapter 5: Agentic Data Stack demo — dual-validator boundary, hybrid memory vault, structured ingestion",
+  "author": "Andrei Besleaga",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ai-sdk/openai": "1.3.24",
+    "ai": "4.3.19",
+    "dotenv": "16.6.1",
+    "valibot": "1.3.1",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.39",
+    "tsx": "4.21.0",
+    "typescript": "5.9.3",
+    "vitest": "3.2.4"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

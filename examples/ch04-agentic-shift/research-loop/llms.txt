@@ -1,0 +1,18 @@
+# research-loop
+
+> An autonomous ReAct research agent in plain TypeScript — Think → Act → Observe, with one Zod-typed tool, an iteration ceiling, and file-based checkpointing. No orchestration framework; the loop itself is ~120 lines.
+
+Chapter 4 (§4.8) companion example for *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript* (Besleaga, Wiley). Node + tsx + Anthropic SDK; run with `npm run dev`.
+
+## Docs
+- [README.md](README.md): setup, run, checkpoint resume, and tests
+- [docs/PRODUCT.md](docs/PRODUCT.md): product & design summary — requirements, architecture, implementation map
+
+## Source
+- [src/index.ts](src/index.ts): entry point
+- [src/loop.ts](src/loop.ts): the ReAct loop (`runLoop`)
+- [src/tools.ts](src/tools.ts): the Zod-typed `web_search` tool / ACI boundary
+- [src/checkpoint.ts](src/checkpoint.ts): JSON checkpoint load/save
+
+## Optional
+- [tests/](tests/): vitest suite (unit + live integration)

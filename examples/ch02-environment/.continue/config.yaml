@@ -1,0 +1,32 @@
+name: Practitioner Local Config
+version: 1.0.0
+schema: v1
+models:
+  - name: Local Chat
+    provider: ollama
+    model: qwen2.5-coder:7b
+    roles:
+      - chat
+      - edit
+      - apply
+    defaultCompletionOptions:
+      temperature: 0.2
+    requestOptions:
+      timeout: 120000
+  - name: Local Autocomplete
+    provider: ollama
+    model: qwen2.5-coder:1.5b
+    roles:
+      - autocomplete
+    autocompleteOptions:
+      debounceDelay: 250
+      maxPromptTokens: 1024
+      onlyMyCode: true
+context:
+  - provider: file
+  - provider: code
+  - provider: diff
+  - provider: terminal
+rules:
+  - Prefer local-first iteration and deterministic builds.
+  - Use workspace packages via workspace protocol when linking internal code.

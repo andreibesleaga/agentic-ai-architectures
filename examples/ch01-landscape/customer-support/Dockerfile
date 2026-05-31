@@ -1,0 +1,47 @@
+FROM node:20-alpine AS base
+
+# Install pnpm
+RUN corepack enable && corepack prepare pnpm@latest --activate
+
+WORKDIR /app
+
+# --- Dependencies ---
+FROM base AS deps
+COPY package.json pnpm-workspace.yaml pnpm-lock.yaml* ./
+COPY apps/web/package.json ./apps/web/
+COPY packages/contracts/package.json ./packages/contracts/
+COPY packages/entities/package.json ./packages/entities/
+COPY packages/use-cases/package.json ./packages/use-cases/
+COPY packages/adapters/package.json ./packages/adapters/
+COPY packages/infrastructure/package.json ./packages/infrastructure/
+RUN pnpm install --frozen-lockfile || pnpm install
+
+# --- Build ---
+FROM base AS builder
+WORKDIR /app
+COPY --from=deps /app/ ./
+COPY . .
+
+# Build packages first, then the web app
+RUN pnpm --filter @customer-support/contracts build && \
+    pnpm --filter @customer-support/entities build && \
+    pnpm --filter @customer-support/infrastructure build && \
+    pnpm --filter @customer-support/adapters build && \
+    pnpm --filter @customer-support/use-cases build && \
+    pnpm --filter web build
+
+# Copy SQL files next to compiled JS (tsc doesn't copy non-TS assets)
+RUN cp packages/infrastructure/src/database/schema.sql packages/infrastructure/dist/database/ && \
+    cp packages/infrastructure/src/database/seed.sql packages/infrastructure/dist/database/
+
+# Seed the database
+RUN mkdir -p data && pnpm db:seed
+
+ENV NODE_ENV=production
+ENV NEXT_TELEMETRY_DISABLED=1
+ENV PORT=3000
+ENV HOSTNAME="0.0.0.0"
+
+EXPOSE 3000
+
+CMD ["pnpm", "--filter", "web", "start"]

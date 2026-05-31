@@ -1,0 +1,89 @@
+// The plan proposer. When OPENROUTER_API_KEY is set, a real LLM proposes plans;
+// otherwise a deterministic scripted proposer cycles through three plans:
+//   1. invalid (missing-evidence on one step)
+//   2. low-score (missing the required "validate-evidence" tool)
+//   3. valid (satisfies all gates)
+// This keeps tests deterministic offline while still demonstrating the loop's
+// re-proposal behaviour on rejection.
+
+import type { Plan, Rejection } from "./loop.ts";
+
+const SCRIPTED_PLANS: Plan[] = [
+  // 1. Invalid — one step has no evidence; the validator rejects with `missing-evidence`.
+  {
+    steps: [
+      { id: "s1", tool: "search", args: { query: "topic" }, evidence: ["seed-source"] },
+      { id: "s2", tool: "draft", args: { topic: "topic" }, evidence: [] as string[] },
+    ],
+  },
+  // 2. Low-score — skips the required `validate-evidence` tool; scorer rejects.
+  {
+    steps: [
+      { id: "s1", tool: "search", args: { query: "topic" }, evidence: ["seed-source"] },
+      { id: "s2", tool: "draft", args: { topic: "topic" }, evidence: ["doc-A"] },
+    ],
+  },
+  // 3. Valid — covers required tools, distinct calls, all evidence cited.
+  {
+    steps: [
+      { id: "s1", tool: "search", args: { query: "topic" }, evidence: ["seed-source"] },
+      { id: "s2", tool: "validate-evidence", args: { ids: ["doc-A"] }, evidence: ["doc-A"] },
+      { id: "s3", tool: "draft", args: { topic: "topic" }, evidence: ["doc-A"] },
+    ],
+  },
+];
+
+export function makeScriptedProposer(): (goal: string, prior?: Rejection) => Promise<unknown> {
+  let i = 0;
+  return async () => SCRIPTED_PLANS[i++ % SCRIPTED_PLANS.length]!;
+}
+
+export async function llmPropose(
+  goal: string,
+  prior?: Rejection,
+  apiKey = process.env.OPENROUTER_API_KEY,
+  model = process.env.OPENROUTER_MODEL ?? "anthropic/claude-haiku-4.5",
+): Promise<unknown> {
+  if (!apiKey) {
+    // Fall back to scripted proposer if no key.
+    const scripted = makeScriptedProposer();
+    return scripted(goal, prior);
+  }
+
+  const priorNote = prior
+    ? `Your previous plan was rejected: ${prior.reason}${prior.offendingStepId ? ` (step ${prior.offendingStepId})` : ""}. Fix it.`
+    : "This is your first attempt.";
+
+  const system = `You are a plan proposer. Output a JSON object matching:
+{ "steps": [ { "id": string, "tool": string, "args": object, "evidence": string[] (>=1) } ] }
+Available tools: search, validate-evidence, draft, execute.
+Required tools (must appear): search, validate-evidence.
+Every step needs at least one evidence citation. Avoid duplicate tool calls. At most one "execute" step.`;
+  const user = `Goal: ${goal}\n${priorNote}\nReturn ONLY the JSON, no prose.`;
+
+  try {
+    const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+      method: "POST",
+      headers: { "content-type": "application/json", authorization: `Bearer ${apiKey}` },
+      body: JSON.stringify({
+        model,
+        messages: [
+          { role: "system", content: system },
+          { role: "user", content: user },
+        ],
+        response_format: { type: "json_object" },
+        max_tokens: 600,
+      }),
+    });
+    if (!res.ok) return makeScriptedProposer()(goal, prior);
+    const body = (await res.json()) as { choices?: Array<{ message?: { content?: string } }> };
+    const text = body.choices?.[0]?.message?.content?.trim() ?? "";
+    try {
+      return JSON.parse(text);
+    } catch {
+      return makeScriptedProposer()(goal, prior);
+    }
+  } catch {
+    return makeScriptedProposer()(goal, prior);
+  }
+}

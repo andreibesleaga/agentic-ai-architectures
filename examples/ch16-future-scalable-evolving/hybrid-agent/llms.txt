@@ -1,0 +1,18 @@
+# hybrid-agent
+
+> The simplest hybrid agentic architecture: a cloud LLM (OpenRouter) plus a Kubernetes-sandboxed code-execution environment plus a local MCP server over SQLite, with three independent test tiers (offline / live API / full K8s E2E).
+
+Chapter 16 (§16.7) companion example for *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript* (Besleaga, Wiley). Bun + OpenRouter + Docker + kind; run with `bun run src/index.ts`.
+
+## Docs
+- [README.md](README.md): setup, run, the three test tiers, and how it maps to Chapter 16
+- [docs/PRODUCT.md](docs/PRODUCT.md): product & design summary — requirements, architecture, implementation map
+
+## Source
+- [src/index.ts](src/index.ts): the ~70-line hybrid orchestrator
+- [src/](src/): `Sandbox` interface + MCP client
+- [mcp-server/](mcp-server/): the SQLite-backed local MCP server
+
+## Optional
+- [tests/](tests/): offline, live-API, and K8s E2E tiers
+- [infra/k8s/](infra/k8s/): Kubernetes manifests for the sandbox

@@ -1,0 +1,17 @@
+# §16.7.6 verbatim — declares the shape of every sandbox the orchestrator claims.
+# When the kubernetes-sigs/agent-sandbox CRDs are installed, this is the real
+# SandboxTemplate. When they aren't (e.g., a vanilla kind cluster without the
+# operator), `scripts/e2e/up.sh` falls back to a plain Deployment with the same
+# `app=sandbox` label so the orchestrator's KubernetesSandbox can still pick a
+# pod via `kubectl exec`.
+apiVersion: agents.k8s.io/v1alpha1
+kind: SandboxTemplate
+metadata:
+  name: agent-runtime
+spec:
+  runtimeClassName: gvisor
+  resources:
+    limits:
+      cpu: "1"
+      memory: "1Gi"
+  image: ghcr.io/agent-infra/aio-sandbox:latest

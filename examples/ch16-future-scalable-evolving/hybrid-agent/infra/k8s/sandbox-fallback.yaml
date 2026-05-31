@@ -1,0 +1,32 @@
+# Fallback for kind clusters where the kubernetes-sigs/agent-sandbox CRDs
+# are not installed. Creates 3 plain alpine pods labelled `app=sandbox` so
+# the orchestrator's KubernetesSandbox.pickPod() resolves and `kubectl exec`
+# works. Production deployments use sandbox-template.yaml + sandbox-warm-pool.yaml
+# (gVisor isolation, claim/release lifecycle) instead.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sandbox-fallback
+  labels:
+    app: sandbox
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: sandbox
+  template:
+    metadata:
+      labels:
+        app: sandbox
+    spec:
+      containers:
+        - name: sandbox
+          image: alpine:3.20
+          command: ["sh", "-c", "while sleep 3600; do :; done"]
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "32Mi"
+            limits:
+              cpu: "500m"
+              memory: "256Mi"

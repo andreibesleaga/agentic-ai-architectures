@@ -1,0 +1,78 @@
+{
+  "name": "kaiban-distributed",
+  "version": "1.4.0",
+  "description": "Kaiban Distributed: Distributed Agentic AI Platform - Actor Model Kanban Framework Implementation with Enterprise Messaging Layer State (Redis/Kafka) and Individual Deployed AI Nodes (TypeScript).",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "build": "tsc --project tsconfig.build.json",
+    "dev": "node dist/src/main/index.js",
+    "lint": "eslint src tests",
+    "format": "prettier --write src tests",
+    "test": "vitest run --config vitest.config.mts",
+    "test:coverage": "vitest run --coverage --config vitest.config.mts",
+    "test:e2e": "vitest run --config vitest.e2e.config.mts",
+    "test:e2e:kafka": "vitest run --config vitest.e2e.kafka.config.mts",
+    "test:e2e:security": "vitest run --config vitest.e2e.security.config.mts",
+    "typecheck": "tsc --noEmit",
+    "lint:arch": "madge --circular src/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/andreibesleaga/kaiban-distributed.git"
+  },
+  "keywords": [],
+  "author": "Andrei Besleaga",
+  "license": "GPL-3.0",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/andreibesleaga/kaiban-distributed/issues"
+  },
+  "homepage": "https://github.com/andreibesleaga/kaiban-distributed#readme",
+  "overrides": {
+    "langsmith": "0.5.9",
+    "expr-eval": "2.0.2",
+    "file-type": "16.5.4",
+    "@langchain/core": "0.3.80",
+    "@langchain/community": "0.3.59",
+    "langchain": "0.3.37"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/express": "5.0.6",
+    "@types/node": "25.5.2",
+    "@types/supertest": "7.2.0",
+    "@vitest/coverage-v8": "4.1.2",
+    "eslint": "10.2.0",
+    "madge": "8.0.0",
+    "prettier": "3.8.1",
+    "supertest": "7.2.2",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.58.0",
+    "vitest": "4.1.2"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.29.0",
+    "@opentelemetry/auto-instrumentations-node": "0.71.0",
+    "@opentelemetry/exporter-trace-otlp-http": "0.213.0",
+    "@opentelemetry/sdk-node": "0.213.0",
+    "@opentelemetry/sdk-trace-node": "2.6.1",
+    "@socket.io/redis-adapter": "8.3.0",
+    "@types/jsonwebtoken": "9.0.10",
+    "bullmq": "5.73.0",
+    "dotenv": "16.6.1",
+    "express": "5.2.1",
+    "helmet": "8.1.0",
+    "ioredis": "5.10.1",
+    "jsonwebtoken": "9.0.3",
+    "kafkajs": "2.2.4",
+    "kaibanjs": "0.23.1",
+    "socket.io": "4.8.3",
+    "socket.io-client": "4.8.3"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
