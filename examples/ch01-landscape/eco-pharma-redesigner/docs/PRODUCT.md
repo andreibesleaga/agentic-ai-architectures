@@ -4,7 +4,7 @@
 
 ## 1. Summary
 
-A three-agent PoC pipeline that proposes more sustainable pharma packaging: a **vision agent** extracts current materials + chemical constraints from a packaging image, then an **ESG agent** scores eco-impact and proposes substitute materials with justifications. Built on Vercel's AI SDK + Google Gemini, with Zod-validated structured outputs at every boundary. The Ch1 canonical example of the "linear two-agent pipeline" shape.
+A multiple-agent PoC pipeline that proposes more sustainable pharma packaging: a **vision agent** extracts current materials + chemical constraints from a packaging image, then an **ESG agent** scores eco-impact and proposes substitute materials with justifications. Built on Vercel's AI SDK + Google Gemini, with Zod-validated structured outputs at every boundary. The Ch1 canonical example of the "linear two-agent pipeline" shape.
 
 ## 2. PRD — Product Requirements
 

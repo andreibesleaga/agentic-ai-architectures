@@ -16,7 +16,7 @@ Each subdirectory is keyed to a book chapter. Each is self-contained, with its o
 | [`ch04-agentic-shift/`](ch04-agentic-shift/) | 4 — The Agentic Shift | runnable (`research-loop`) | Node + tsx + Anthropic SDK + vitest |
 | [`ch05-agentic-data/`](ch05-agentic-data/) | 5 — The Agentic Data Stack | runnable (`memory-data`) | Node + tsx + vitest + Vercel AI SDK + Zod + Valibot |
 | [`ch06-memory-patterns/`](ch06-memory-patterns/) | 6 — Perception and Cognitive Memory Patterns | runnable (`experience-buffer`) | Bun + Zod (SumTree + JSON persistence) |
-| [`ch07-reasoning-decision-patterns/`](ch07-reasoning-decision-patterns/) | 7 — Reasoning and Decision Patterns | runnable (`validation-reasoning-loop`) | Bun + Zod + workspace dep on Ch 6 |
+| [`ch07-reasoning-decision-patterns/`](ch07-reasoning-decision-patterns/) | 7 — Reasoning and Decision Patterns | runnable (`validation-reasoning-loop`) | Bun + Zod + Ch 6 buffer vendored into `src/buffer.ts` |
 | [`ch08-kanban-pattern/`](ch08-kanban-pattern/) | 8 — The Kanban Pattern | runnable (`multi-agent-etl`) | KaibanJS playground + Node + tsx CLI |
 | [`ch09-distributed-actor-model/`](ch09-distributed-actor-model/) | 9 — The Distributed Actor Model | runnable (`kaiban-distributed`) | Node + Redis + BullMQ + Docker Compose + Kubernetes |
 | [`ch10-team-archetypes/`](ch10-team-archetypes/) | 10 — Team Archetypes | theory (pattern dictionary + empirical comparison protocol) | README.md |
@@ -56,7 +56,7 @@ Each chapter has its own runtime. Check the chapter's README before running. Typ
 - Every example folder has its own `README.md` with setup + how to run + tests.
 - Theory chapters (3, 10, 17) deliver pattern dictionaries / methodology + cross-references in their READMEs rather than runnable code; all other chapters ship at least one runnable example.
 - Tests live next to source. Where applicable, an API key (`ANTHROPIC_API_KEY`, `OPENROUTER_API_KEY`, `OPENAI_API_KEY`, etc.) is optional with a deterministic offline fallback, so CI tests stay green without an API key.
-- Cross-chapter composition is visible in `package.json` — e.g. Ch 7 declares `"@book/ch06-experience-buffer": "file:../../ch06-memory-patterns/experience-buffer"` so the dependency on the Ch 6 buffer is explicit.
+- Cross-chapter composition is shown by vendoring — e.g. Ch 7 copies the Ch 6 experience-buffer code into its own `src/buffer.ts` (byte-identical to `ch06-memory-patterns/experience-buffer/src/buffer.ts`) so each example stays self-contained rather than wired as a workspace dependency.
 - Some examples require Dockerized containers (Ch 9, 16) instead of local Node/Bun. Check the project's own README.
 
 ## Status
