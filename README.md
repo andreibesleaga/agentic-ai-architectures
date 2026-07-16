@@ -12,7 +12,7 @@
 > Experimental translated versions of this repository examples, in **PHP & Python**, at:
 > [`agentic-ai-php`](https://github.com/andreibesleaga/agentic-ai-php) and
 > [`agentic-ai-python`](https://github.com/andreibesleaga/agentic-ai-python), and other
-> multiple Agentic AI Resources at: [Awesome Agentic AI JS/TS](https://github.com/andreibesleaga/awesome-agentic-ai-js) and [Awesome AI PHP](https://github.com/andreibesleaga/awesome-ai-php).
+> agentic AI resources at: [Awesome Agentic AI JS/TS](https://github.com/andreibesleaga/awesome-agentic-ai-js) and [Awesome AI PHP](https://github.com/andreibesleaga/awesome-ai-php).
 
 
 ## Multi-Agent System Patterns with TypeScript
