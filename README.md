@@ -19,7 +19,7 @@
 
 Public supporting code for the book *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript* by Andrei Besleaga.
 
-Every example sits in its own folder under [`examples/`](./examples/), keyed to the chapter it accompanies. Each chapter has a README that explains what the example teaches and how to run it; theory chapters (3, 10, 17) carry a pattern dictionary or methodology README that summarises the chapter and points to related runnables in adjacent chapters.
+Every example sits in its own folder under [`examples/`](./examples/), keyed to the chapter it accompanies. Each chapter has a README that explains what the example teaches and how to run it; theory chapters (3, 10) carry a pattern dictionary or methodology README that summarises the chapter and points to related runnables in adjacent chapters. Chapter 17 pairs a theory README with the runnable `AgenticMedicalImagingHelper` project.
 
 ## Quick map
 
@@ -31,7 +31,7 @@ Every example sits in its own folder under [`examples/`](./examples/), keyed to 
 | 4  | [`ch04-agentic-shift`](examples/ch04-agentic-shift/) | `research-loop` | Node + tsx + Anthropic SDK |
 | 5  | [`ch05-agentic-data`](examples/ch05-agentic-data/) | `memory-data` | Node + tsx + vitest + Vercel AI SDK + Zod + Valibot |
 | 6  | [`ch06-memory-patterns`](examples/ch06-memory-patterns/) | `experience-buffer` | Bun + Zod (SumTree + JSON persistence) |
-| 7  | [`ch07-reasoning-decision-patterns`](examples/ch07-reasoning-decision-patterns/) | `validation-reasoning-loop` | Bun + Zod (workspace dep on Ch 6 buffer) + optional OpenRouter |
+| 7  | [`ch07-reasoning-decision-patterns`](examples/ch07-reasoning-decision-patterns/) | `validation-reasoning-loop` | Bun + Zod (vendored copy of Ch 6 buffer) + optional OpenRouter |
 | 8  | [`ch08-kanban-pattern`](examples/ch08-kanban-pattern/) | `multi-agent-etl` | KaibanJS playground + Node + tsx CLI variant |
 | 9  | [`ch09-distributed-actor-model`](examples/ch09-distributed-actor-model/) | `kaiban-distributed` (Global Research Swarm) | Node + Redis + BullMQ + Docker Compose + Kubernetes |
 | 10 | [`ch10-team-archetypes`](examples/ch10-team-archetypes/) | Theory | README |
@@ -41,26 +41,26 @@ Every example sits in its own folder under [`examples/`](./examples/), keyed to 
 | 14 | [`ch14-observability-testing-economics`](examples/ch14-observability-testing-economics/) | `observable-agent` | Bun + OpenRouter + OpenTelemetry (ReAct + OTel + hard guardrails + circuit breaker + verifier) |
 | 15 | [`ch15-governance`](examples/ch15-governance/) | `compliance-proxy` | Node + Fastify + JWT + YAML policy engine |
 | 16 | [`ch16-future-scalable-evolving`](examples/ch16-future-scalable-evolving/) | `hybrid-agent` | Bun + OpenRouter + Docker + kind + kubectl (three-tier tests: offline / live API / full E2E) |
-| 17 | [`ch17-ethics-alignment-sustainability`](examples/ch17-ethics-alignment-sustainability/) |  Theory | README |
+| 17 | [`ch17-ethics-alignment-sustainability`](examples/ch17-ethics-alignment-sustainability/) | `AgenticMedicalImagingHelper` | Node ≥22 + LangGraph.js 1.x + Google Gemini Vision + sharp + Jest |
 
 ## Three runtime styles — why the mix
 
 Different chapters teach different stacks on purpose. You don't need every toolchain to read the book; pick the chapter you care about and use what its README asks for.
 
-- **Bun** (Chs 6, 7, 12, 13) — native TypeScript, built-in test runner, zero build step. Used for the smallest, most-recent examples.
+- **Bun** (Chs 1 eco-pharma-redesigner, 6, 7, 12, 13, 14, 16) — native TypeScript, built-in test runner, zero build step. Used for the smallest, most-recent examples.
 - **Node + tsx** (Chs 4, 5, 8, 9, 11, 15) — wider familiarity, more existing tooling. Used where third-party SDKs or vitest are central.
 - **pnpm + Turborepo workspace** (Chs 1 customer-support, 2) — used where the chapter demonstrates a real monorepo / production deploy shape.
 
 ## Conventions across the folders
 
 - Every example folder has its own `README.md` with how-to-run + tests; chapter-level READMEs are short pointers.
-- Theory chapters (3, 17) keep a longer pattern-dictionary style README — those *are* the deliverable.
+- Theory chapters (3, 10) keep a longer pattern-dictionary style README — those *are* the deliverable.
 - Tests live next to source under each example. Where applicable, an `OPENROUTER_API_KEY` is optional with a deterministic offline fallback so CI tests stay green without an API key.
-- Cross-chapter composition is visible in `package.json` — e.g. Ch 7's loop declares `"@book/ch06-experience-buffer": "file:../../ch06-memory-patterns/experience-buffer"` so the dependency on the Ch 6 buffer is explicit.
+- Cross-chapter composition is shown by vendoring — e.g. Ch 7's loop copies the Ch 6 experience-buffer code into its own `src/buffer.ts` (byte-identical to `ch06-memory-patterns/experience-buffer/src/buffer.ts`) so each example stays self-contained rather than wired as a workspace dependency.
 
 ## Status
 
-The repository is the active companion code for the book. Chapters 3, 10, and 17 are theory chapters and ship pattern-dictionary / methodology READMEs that summarise the chapter, PRODUCT.md for product design map, and link the relevant runnables in adjacent chapters; all other chapters ship at least one runnable example.
+The repository is the active companion code for the book. Chapters 3 and 10 are theory chapters and ship pattern-dictionary / methodology READMEs that summarise the chapter and link the relevant runnables in adjacent chapters; every other chapter, including Chapter 17 (theory README plus the runnable `AgenticMedicalImagingHelper` project), ships at least one runnable example with its own PRODUCT.md for product design map.
 
 ## Verified build baseline
 
@@ -71,8 +71,9 @@ Every example was last installed from a clean tree and verified on the toolchain
 | Node.js | 24.13.0 | LTS ≥ 20 required (`engines` + `.nvmrc`); `customer-support` pins Node 22 for prebuilt `better-sqlite3` |
 | Bun | 1.3.7 | Chapters 1 (eco-pharma), 6, 7, 12, 13, 14, 16 |
 | pnpm | 10.33 | Chapter 1 (customer-support) and Chapter 2 workspaces |
+| TypeScript | 5.9.3 | All projects, exact-pinned (print-locked baseline). TS 7.0.2 was evaluated 2026-07-16: Chs 2, 5, 6, 7, 8, 13, 14, 16 and the Ch 9 board UI pass typecheck + tests on it; blocked elsewhere by Next.js builds (Ch 1), ts-jest (Ch 17), removed `node10`/`baseUrl` options (Ch 9 backend, Ch 15), and a Node ambient-types regression (Chs 4, 11). Adoption deferred to the `updates` branch to keep `main` print-locked |
 
-_Last full audit: 2026-05-22 — all unit/integration suites pass; Chapter 9 Docker E2E (Redis/Kafka/security) green._
+_Last full audit: 2026-07-16 — all unit/integration suites pass offline from clean `npm ci`/frozen installs (18 projects, ~1,100 tests). Chapter 9 Docker E2E (Redis/Kafka/security) last verified green 2026-05-22._
 
 ## License
 

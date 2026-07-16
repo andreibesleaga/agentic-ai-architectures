@@ -1,0 +1,165 @@
+name: examples-offline-ci
+
+# Offline test CI for the whole examples/ tree.
+#
+# Everything here runs with NO API keys and NO secrets: only the default,
+# keyless offline test suites each project ships (the repo is designed so these
+# pass without network access). Deliberately NOT run here:
+#   - live suites (tests/live/**, `*:live` scripts, RUN_LIVE_TESTS)
+#   - Docker / Kubernetes e2e (tests/e2e/**, `*:e2e` scripts, kind, docker compose)
+# Each project runs `npm test` / `pnpm test` / `bun run test`, which map to the
+# offline default suite only. Jobs are grouped by toolchain so a red job points
+# straight at the project (and runtime) that failed.
+
+on:
+  push:
+    branches: [main, updates]
+  pull_request:
+    branches: [main, updates]
+
+# Cancel superseded runs on the same ref.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # npm projects (npm ci + npm test). No native deps, so Node 24 is fine.
+  # ---------------------------------------------------------------------------
+  node-group:
+    name: node / ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: ch01-enterprise-risk-auditor
+            dir: examples/ch01-landscape/enterprise-risk-auditor
+          - name: ch04-research-loop
+            dir: examples/ch04-agentic-shift/research-loop
+          - name: ch05-memory-data
+            dir: examples/ch05-agentic-data/memory-data
+          - name: ch08-multi-agent-etl
+            dir: examples/ch08-kanban-pattern/multi-agent-etl
+          - name: ch11-concierge-vendor
+            dir: examples/ch11-a2a-protocol/concierge-vendor
+          - name: ch15-compliance-proxy
+            dir: examples/ch15-governance/compliance-proxy
+          - name: ch17-medical-imaging-helper
+            dir: examples/ch17-ethics-alignment-sustainability/AgenticMedicalImagingHelper
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: ${{ matrix.dir }}/package-lock.json
+      - name: install
+        working-directory: ${{ matrix.dir }}
+        run: npm ci
+      - name: test (offline)
+        working-directory: ${{ matrix.dir }}
+        run: npm test
+
+  # ---------------------------------------------------------------------------
+  # pnpm + turbo workspaces. Node 22 because customer-support builds
+  # better-sqlite3 (prebuilt binaries land on 22) and ch02 pins engines >=22.
+  # ---------------------------------------------------------------------------
+  pnpm-group:
+    name: pnpm / ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: ch01-customer-support
+            dir: examples/ch01-landscape/customer-support
+          - name: ch02-environment
+            dir: examples/ch02-environment
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: ${{ matrix.dir }}/pnpm-lock.yaml
+      - name: install
+        working-directory: ${{ matrix.dir }}
+        run: pnpm install --frozen-lockfile
+      - name: test (offline)
+        working-directory: ${{ matrix.dir }}
+        run: pnpm test
+
+  # ---------------------------------------------------------------------------
+  # Bun projects (bun install + bun run test). setup-node is added so the `tsc`
+  # step baked into several `test` scripts has a Node runtime for its shebang.
+  # ---------------------------------------------------------------------------
+  bun-group:
+    name: bun / ${{ matrix.name }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: ch01-eco-pharma-redesigner
+            dir: examples/ch01-landscape/eco-pharma-redesigner
+          - name: ch06-experience-buffer
+            dir: examples/ch06-memory-patterns/experience-buffer
+          - name: ch07-validation-reasoning-loop
+            dir: examples/ch07-reasoning-decision-patterns/validation-reasoning-loop
+          - name: ch12-enterprise-telemetry
+            dir: examples/ch12-mcp-protocol/enterprise-telemetry
+          - name: ch13-personal-agent
+            dir: examples/ch13-advanced-agentic/personal-agent
+          - name: ch14-observable-agent
+            dir: examples/ch14-observability-testing-economics/observable-agent
+          - name: ch16-hybrid-agent
+            dir: examples/ch16-future-scalable-evolving/hybrid-agent
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: install
+        working-directory: ${{ matrix.dir }}
+        run: bun install --frozen-lockfile
+      - name: test (offline)
+        working-directory: ${{ matrix.dir }}
+        run: bun run test
+
+  # ---------------------------------------------------------------------------
+  # ch09 kaiban-distributed is large, so it gets its own job with a longer
+  # timeout. The default `test` script (vitest.config.mts) targets
+  # tests/unit/** and excludes tests/e2e/** — the offline unit suite only.
+  # The e2e / kafka / security / live suites are separate scripts and are not
+  # run here.
+  # ---------------------------------------------------------------------------
+  kaiban:
+    name: node / ch09-kaiban-distributed (offline unit)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: examples/ch09-distributed-actor-model/kaiban-distributed/package-lock.json
+      - name: install
+        working-directory: examples/ch09-distributed-actor-model/kaiban-distributed
+        run: npm ci
+      - name: test (offline unit suite only)
+        working-directory: examples/ch09-distributed-actor-model/kaiban-distributed
+        run: npm test

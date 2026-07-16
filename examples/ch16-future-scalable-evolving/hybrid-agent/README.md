@@ -142,6 +142,8 @@ OPENROUTER_API_KEY=sk-or-... bun run test:e2e                   # exercises 8 as
 bash scripts/e2e/down.sh                                        # tear down
 ```
 
+> `bin/` is git-ignored and ships empty. `install-deps.sh` downloads `kind` + `kubectl` into it, or you can install them yourself — grab `kind` from <https://kind.sigs.k8s.io/dl/> (or `go install sigs.k8s.io/kind@latest`) and put it in `./bin/` or anywhere on your `PATH`. The E2E scripts prepend `./bin` to `PATH` and fall back to a `kind`/`kubectl` already on `PATH`, so either location works.
+
 What `up.sh` does, in order:
 
 1. Ensures `kind` + `kubectl` are on PATH (calls `install-deps.sh` if missing).
