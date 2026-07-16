@@ -6,12 +6,13 @@
 > so the code clones, compiles, and runs exactly as it was tested for print.
 >
 > Check the [`updates`](https://github.com/andreibesleaga/agentic-ai-architectures/tree/updates)
-> branch for errata and updates, and [author's GitHub](https://github.com/andreibesleaga)
-> for any other related projects and other software/versions.
+> branch for errata, updates, and [author's GitHub](https://github.com/andreibesleaga)
+> for any other related projects and software/versions.
 >
-> Also, the experimental translated versions of this repository examples, in **PHP & Python**, at:
+> Experimental translated versions of this repository examples, in **PHP & Python**, at:
 > [`agentic-ai-php`](https://github.com/andreibesleaga/agentic-ai-php) and
-> [`agentic-ai-python`](https://github.com/andreibesleaga/agentic-ai-python).
+> [`agentic-ai-python`](https://github.com/andreibesleaga/agentic-ai-python), and other
+> multiple Agentic AI Resources at: [Awesome Agentic AI JS/TS](https://github.com/andreibesleaga/awesome-agentic-ai-js) and [Awesome AI PHP](https://github.com/andreibesleaga/awesome-ai-php).
 
 
 ## Multi-Agent System Patterns with TypeScript
