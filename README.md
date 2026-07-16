@@ -2,15 +2,21 @@
 
 > **📘 This repository accompanies the Wiley book *Agentic AI Architectures* (2026).**
 > While the printed text aligns with stable core design patterns, this repository is
-> actively maintained to track ecosystem upgrades. Every dependency in this `main`
-> branch is **locked to an exact version** so the code clones, compiles, and runs
-> exactly as it was tested for print. Check the
-> [`updates`](https://github.com/andreibesleaga/agentic-ai-architectures/tree/updates)
-> branch for modern framework adaptations.
+> tracking ecosystem upgrades. Every dependency in this `main` branch is **locked to an exact version**
+> so the code clones, compiles, and runs exactly as it was tested for print.
+>
+> Check the [`updates`](https://github.com/andreibesleaga/agentic-ai-architectures/tree/updates)
+> branch for errata and updates, and [author's GitHub](https://github.com/andreibesleaga)
+> for any other related projects and other software/versions.
+>
+> Also, the experimental translated versions of this repository examples, in **PHP & Python**, at:
+> [`agentic-ai-php`](https://github.com/andreibesleaga/agentic-ai-php) and
+> [`agentic-ai-python`](https://github.com/andreibesleaga/agentic-ai-python).
+
 
 ## Multi-Agent System Patterns with TypeScript
 
-Public supporting code for the book *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript* by Andrei Besleaga, to be published in 2026.
+Public supporting code for the book *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript* by Andrei Besleaga.
 
 Every example sits in its own folder under [`examples/`](./examples/), keyed to the chapter it accompanies. Each chapter has a README that explains what the example teaches and how to run it; theory chapters (3, 10, 17) carry a pattern dictionary or methodology README that summarises the chapter and points to related runnables in adjacent chapters.
 
