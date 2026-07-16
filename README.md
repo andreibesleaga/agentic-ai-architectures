@@ -2,7 +2,7 @@
 
 > **📘 This repository accompanies the Wiley book: *Agentic AI Architectures* (2026).**
 > While the printed text aligns with stable core design patterns, this repository is
-> tracking ecosystem upgrades. Every dependency in this `main` branch is **locked to an exact version**
+> tracking JS/TS ecosystem upgrades. Every dependency in this `main` branch is **locked to an exact version**
 > so the code clones, compiles, and runs exactly as it was tested for print.
 >
 > Check the [`updates`](https://github.com/andreibesleaga/agentic-ai-architectures/tree/updates)
