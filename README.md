@@ -7,7 +7,7 @@
 >
 > Check the [`updates`](https://github.com/andreibesleaga/agentic-ai-architectures/tree/updates)
 > branch for any updates, and [author's GitHub](https://github.com/andreibesleaga)
-> for any other related projects and software/versions.
+> for any other related projects, software, versions.
 >
 > Experimental translated versions of this repository examples, in **PHP & Python**, at:
 > [`agentic-ai-php`](https://github.com/andreibesleaga/agentic-ai-php) and
