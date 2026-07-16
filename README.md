@@ -6,7 +6,7 @@
 > so the code clones, compiles, and runs exactly as it was tested for print.
 >
 > Check the [`updates`](https://github.com/andreibesleaga/agentic-ai-architectures/tree/updates)
-> branch for errata, updates, and [author's GitHub](https://github.com/andreibesleaga)
+> branch for any updates, and [author's GitHub](https://github.com/andreibesleaga)
 > for any other related projects and software/versions.
 >
 > Experimental translated versions of this repository examples, in **PHP & Python**, at:
