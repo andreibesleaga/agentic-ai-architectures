@@ -1,0 +1,27 @@
+# archetype-arena
+
+> The four canonical multi-agent team archetypes (hierarchical, consensus, round-robin, blackboard) run on one shared ticket-triage workload, each wrapped in a metrics collector, so §10.4's "no archetype dominates" becomes a table you can read across.
+
+Chapter 10 (§10.4/§10.5) companion example for *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript* (Besleaga, Wiley). Bun + OpenRouter (`openai` SDK), zod-validated JSON-in-text outputs, offline-deterministic `MockLlm` (no API key needed). Run with `bun run src/index.ts [hierarchical|consensus|roundrobin|blackboard|compare]`.
+
+## Docs
+- [README.md](README.md): what each archetype demonstrates, run/test instructions, the metrics table, and how it extends to the full §10.5 comparison protocol
+- [docs/PRODUCT.md](docs/PRODUCT.md): unified PRD / SPEC / user stories / architecture (context, components, runtime diagrams) / implementation map
+
+## Source
+- [src/index.ts](src/index.ts): entry point — `compare` (default) or a single archetype with a trace
+- [src/compare.ts](src/compare.ts): runs all four on the same batch, renders the §10.5-style metrics table
+- [src/archetypes/hierarchical.ts](src/archetypes/hierarchical.ts): supervisor classifies + delegates + QAs (§10.1 boss-worker)
+- [src/archetypes/consensus.ts](src/archetypes/consensus.ts): three generalists propose, majority vote, moderator on ties (§10.1 voting)
+- [src/archetypes/round-robin.ts](src/archetypes/round-robin.ts): deterministic LLM-free dispatch across a flat worker pool (§10.1 dispatcher)
+- [src/archetypes/blackboard.ts](src/archetypes/blackboard.ts): confidence-bid speaker selection on a shared board with a maxRounds hard stop (§10.1 swarm)
+- [src/llm.ts](src/llm.ts): the LLM seam — `OpenRouterLlm` / `MockLlm` / `makeLlm`
+- [src/agent.ts](src/agent.ts): `makeAgent` — one LLM call + zod safeParse with retry-once
+- [src/metrics.ts](src/metrics.ts): per-run collector (wall ms, LLM calls, coordination calls, tokens)
+- [src/tickets.ts](src/tickets.ts): the shared four-ticket workload + `TicketResolution` schema
+- [src/trace.ts](src/trace.ts): aligned trace printer + injectable `Clock` / `FakeClock`
+
+## Optional
+- [tests/](tests/): offline deterministic suites — metrics/seam, archetypes, compare
+- [tests/live/smoke.test.ts](tests/live/smoke.test.ts): `RUN_LIVE_TESTS=1` — hierarchical over T1, live
+- [.env.example](.env.example): `OPENROUTER_API_KEY` + `OPENROUTER_MODEL*` tiers

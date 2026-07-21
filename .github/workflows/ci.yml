@@ -112,10 +112,14 @@ jobs:
         include:
           - name: ch01-eco-pharma-redesigner
             dir: examples/ch01-landscape/eco-pharma-redesigner
+          - name: ch03-patterns-sampler
+            dir: examples/ch03-agentic-patterns/patterns-sampler
           - name: ch06-experience-buffer
             dir: examples/ch06-memory-patterns/experience-buffer
           - name: ch07-validation-reasoning-loop
             dir: examples/ch07-reasoning-decision-patterns/validation-reasoning-loop
+          - name: ch10-archetype-arena
+            dir: examples/ch10-team-archetypes/archetype-arena
           - name: ch12-enterprise-telemetry
             dir: examples/ch12-mcp-protocol/enterprise-telemetry
           - name: ch13-personal-agent

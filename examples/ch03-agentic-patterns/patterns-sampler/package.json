@@ -1,0 +1,27 @@
+{
+  "name": "patterns-sampler",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Ch03 §3.2–§3.4 — a minimal, zero-framework runnable sampler of the eight core agentic patterns (Five-Step Loop, Reflection, Tool Use & ACI, Planning-as-DAG, Supervisor team, Evaluator-Optimizer, Dynamic Routing, Handoff/Swarm). Deterministic offline mock; live via OpenRouter.",
+  "author": "Andrei Besleaga",
+  "license": "MIT",
+  "engines": {
+    "bun": ">=1.1.0",
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "bun run src/index.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "bun test tests/",
+    "test:live": "RUN_LIVE_TESTS=1 bun test tests/live/"
+  },
+  "dependencies": {
+    "openai": "6.37.0",
+    "zod": "3.25.76"
+  },
+  "devDependencies": {
+    "@types/bun": "1.3.13",
+    "typescript": "5.9.3"
+  }
+}

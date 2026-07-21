@@ -1,0 +1,20 @@
+# patterns-sampler
+
+> A minimal, zero-framework runnable sampler of the eight core agentic patterns from Chapter 3: Five-Step Loop, Reflection, Tool Use & ACI, Planning-as-DAG, Supervisor team, Evaluator-Optimizer, Dynamic Routing, and Handoff/Swarm. Each is one small file that runs a fixed scenario and prints a numbered trace.
+
+Chapter 3 (§3.2–§3.4) companion example for *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript* (Besleaga, Wiley). Bun + `openai` SDK against OpenRouter, with a deterministic offline `MockLlm` so nothing needs an API key to run or test. Run every demo with `bun run src/index.ts`, or one with `bun run src/index.ts 06`.
+
+## Docs
+- [README.md](README.md): pattern → file → scenario table, run/test instructions, design notes, and prior art
+- [docs/PRODUCT.md](docs/PRODUCT.md): unified PRD / SPEC / user stories / architecture, with context/components/runtime diagrams in docs/
+- [.env.example](.env.example): OPENROUTER_API_KEY + the three model-tier vars (offline defaults noted)
+
+## Source
+- [src/llm.ts](src/llm.ts): the Llm seam — OpenRouterLlm, deterministic MockLlm, makeLlm(), and the zod JSON boundary
+- [src/trace.ts](src/trace.ts): numbered aligned trace printer + injectable Clock (no wall-clock in logic or tests)
+- [src/index.ts](src/index.ts): runs demos 01→08 in order, or a single one by number
+- [src/patterns/](src/patterns/): the eight pattern demos (01-five-step-loop.ts … 08-handoff-swarm.ts), each exporting run() + its mock script + pure helpers
+
+## Optional
+- [tests/](tests/): offline deterministic suites — llm.test.ts (seam), patterns.test.ts (per-pattern invariants)
+- [tests/live/smoke.test.ts](tests/live/smoke.test.ts): RUN_LIVE_TESTS=1 — one live call per pattern, shape assertions only
