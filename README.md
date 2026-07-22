@@ -60,7 +60,7 @@ Different chapters teach different stacks on purpose. You don't need every toolc
 
 ## Status
 
-The repository is the active companion code for the book. Every chapter ships at least one runnable example with its own PRODUCT.md product-design map: chapters 3 and 10 pair condensed theory READMEs with minimal zero-framework samplers (`patterns-sampler`, `archetype-arena` — offline-deterministic by default, live via OpenRouter), and Chapter 17 ships its theory README plus the runnable `AgenticMedicalImagingHelper` project.
+The repository is the active companion code for the book. Every chapter ships at least one runnable example with its own PRODUCT.md product-design map: chapters 3 and 10 pair condensed theory READMEs with minimal zero-framework samplers (`patterns-sampler`, `archetype-arena` — offline-deterministic by default, live via OpenRouter), and Chapter 17 ships its theory README plus the runnable `AgenticMedicalImagingHelper` project. [Kaiban Distributed](https://github.com/andreibesleaga/kaiban-distributed) and [Agentic Medical Imaging Helper](https://github.com/andreibesleaga/AgenticMedicalImagingHelper) are maintained as individual separate projects and updated with other latest versions, besides these book examples.
 
 ## Verified build baseline
 
