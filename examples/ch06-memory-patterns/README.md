@@ -1,4 +1,4 @@
-# Chapter 6 — Memory Patterns
+# Chapter 6 — Perception and Cognitive Memory Patterns
 
 Notes for Chapter 6 of *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript*.
 
@@ -71,7 +71,7 @@ bun run dev    # 10 experiences in; failures (priority 1.0) replayed ~5× more t
 bun test       # strict typecheck + (a)–(d) acceptance criteria
 ```
 
-Ch 7's `validation-reasoning-loop` imports this as `@book/ch06-experience-buffer` so rejected plans + reflections land in the same buffer.
+Ch 7's `validation-reasoning-loop` vendors a byte-identical copy of this buffer (`src/buffer.ts`) so rejected plans + reflections land in the same buffer while the example stays self-contained.
 
 **Bottom line.** A 2026 agent isn't powerful because its context window is bigger. It's powerful because it has a tagged, managed, prioritized, decaying, auditable memory substrate underneath it, plus a Conscience Layer that re-injects the rules the rolling buffer forgets.
 

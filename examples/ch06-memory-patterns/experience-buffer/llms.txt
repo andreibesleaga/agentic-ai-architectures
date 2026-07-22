@@ -14,4 +14,4 @@ Chapter 6 (§6.7) companion example for *Agentic AI Architectures: Multi-Agent S
 - [src/buffer.test.ts](src/buffer.test.ts): acceptance tests (a)–(d)
 
 ## Optional
-- Consumed by Chapter 7's `validation-reasoning-loop` as `@book/ch06-experience-buffer`
+- Consumed by Chapter 7's `validation-reasoning-loop` via a vendored byte-identical copy (`src/buffer.ts`)

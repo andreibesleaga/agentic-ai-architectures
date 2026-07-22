@@ -1,6 +1,6 @@
 # Observable Agent — Product Design
 
-> Companion document for **Chapter 14 §14.9** of *Agentic AI Architectures: Multi-Agent Systems with TypeScript*. The project's `README.md` already carries the manuscript-verbatim PRD; this PRODUCT.md is the unified product view.
+> Companion document for **Chapter 14 §14.9** of *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript*. The project's `README.md` already carries the manuscript-verbatim PRD; this PRODUCT.md is the unified product view.
 
 ## 1. Summary
 

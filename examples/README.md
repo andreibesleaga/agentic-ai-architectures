@@ -10,7 +10,7 @@ Each subdirectory is keyed to a book chapter. Each is self-contained, with its o
 
 | Directory | Chapter | Status | Runtime / stack |
 |-----------|---------|--------|-----------------|
-| [`ch01-landscape/`](ch01-landscape/) | 1 — The Agentic AI Landscape | runnable (3 sub-projects) | Bun + Vercel AI SDK · Next.js 15 + LangGraph.js · pnpm + Turborepo + MCP |
+| [`ch01-landscape/`](ch01-landscape/) | 1 — The TypeScript Agentic Landscape | runnable (3 sub-projects) | Bun + Vercel AI SDK · Next.js 15 + LangGraph.js · pnpm + Turborepo + MCP |
 | [`ch02-environment/`](ch02-environment/) | 2 — Setting Up the Practitioner's Environment | runnable (configurations) | pnpm + Turborepo · Dev Container · Ollama |
 | [`ch03-agentic-patterns/`](ch03-agentic-patterns/) | 3 — The Theory of Agentic Design Patterns | theory + runnable (`patterns-sampler`) | README.md + Bun + OpenRouter |
 | [`ch04-agentic-shift/`](ch04-agentic-shift/) | 4 — The Agentic Shift | runnable (`research-loop`) | Node + tsx + Anthropic SDK + vitest |

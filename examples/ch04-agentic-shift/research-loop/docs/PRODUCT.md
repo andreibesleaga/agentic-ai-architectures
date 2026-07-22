@@ -1,6 +1,6 @@
 # Research Loop — Product Design
 
-> Companion document for **Chapter 4 §4.8** of *Agentic AI Architectures: Multi-Agent Systems with TypeScript*.
+> Companion document for **Chapter 4 §4.8** of *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript*.
 
 ## 1. Summary
 

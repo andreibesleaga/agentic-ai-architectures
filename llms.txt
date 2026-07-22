@@ -9,7 +9,7 @@
 - Post-publication framework adaptations live on the `updates` branch (see `UPDATES.md` there)
 
 ## Chapters
-- [ch01 — The Agentic AI Landscape](examples/ch01-landscape/): three runnables — customer-support (pnpm+Turbo, LangGraph.js, MCP), eco-pharma-redesigner (Bun, Gemini vision), enterprise-risk-auditor (Next.js, LangGraph.js)
+- [ch01 — The TypeScript Agentic Landscape](examples/ch01-landscape/): three runnables — customer-support (pnpm+Turbo, LangGraph.js, MCP), eco-pharma-redesigner (Bun, Gemini vision), enterprise-risk-auditor (Next.js, LangGraph.js)
 - [ch02 — Practitioner's Environment](examples/ch02-environment/): env-check console + Dev Container / Ollama configurations (pnpm+Turborepo)
 - [ch03 — Agentic Design Patterns](examples/ch03-agentic-patterns/): condensed pattern dictionary + `patterns-sampler` — 8 zero-framework demos (Five-Step Loop, Reflection, Tool Use, Planning-DAG, Supervisor, Evaluator-Optimizer, Routing, Handoff), Bun + OpenRouter
 - [ch04 — The Agentic Shift](examples/ch04-agentic-shift/): `research-loop` — minimal autonomous ReAct loop, Anthropic SDK + file checkpointing (Node + tsx + vitest)

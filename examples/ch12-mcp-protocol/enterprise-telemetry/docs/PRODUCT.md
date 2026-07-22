@@ -1,6 +1,6 @@
 # Enterprise Telemetry MCP Server — Product Design
 
-> Companion document for **Chapter 12 §12.9** of *Agentic AI Architectures: Multi-Agent Systems with TypeScript*.
+> Companion document for **Chapter 12 §12.9** of *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript*.
 
 ## 1. Summary
 

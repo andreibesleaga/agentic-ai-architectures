@@ -27,14 +27,14 @@ Every example sits in its own folder under [`examples/`](./examples/), keyed to 
 | -- | ------ | -------- | --------------- |
 | 1  | [`ch01-landscape`](examples/ch01-landscape/) | 3 sub-projects: `eco-pharma-redesigner`, `enterprise-risk-auditor`, `customer-support` | Bun + Vercel AI SDK · Next.js 15 + LangGraph.js · pnpm |
 | 2  | [`ch02-environment`](examples/ch02-environment/) | Top-level pnpm + Turborepo workspace | Dev Container · Ollama · Continue YAML config |
-| 3  | [`ch03-agentic-patterns`](examples/ch03-agentic-patterns/) | Theory | README |
+| 3  | [`ch03-agentic-patterns`](examples/ch03-agentic-patterns/) | Theory + `patterns-sampler` (8 pattern demos) | README + Bun + `openai` via OpenRouter |
 | 4  | [`ch04-agentic-shift`](examples/ch04-agentic-shift/) | `research-loop` | Node + tsx + Anthropic SDK |
 | 5  | [`ch05-agentic-data`](examples/ch05-agentic-data/) | `memory-data` | Node + tsx + vitest + Vercel AI SDK + Zod + Valibot |
 | 6  | [`ch06-memory-patterns`](examples/ch06-memory-patterns/) | `experience-buffer` | Bun + Zod (SumTree + JSON persistence) |
 | 7  | [`ch07-reasoning-decision-patterns`](examples/ch07-reasoning-decision-patterns/) | `validation-reasoning-loop` | Bun + Zod (vendored copy of Ch 6 buffer) + optional OpenRouter |
 | 8  | [`ch08-kanban-pattern`](examples/ch08-kanban-pattern/) | `multi-agent-etl` | KaibanJS playground + Node + tsx CLI variant |
 | 9  | [`ch09-distributed-actor-model`](examples/ch09-distributed-actor-model/) | `kaiban-distributed` (Global Research Swarm) | Node + Redis + BullMQ + Docker Compose + Kubernetes |
-| 10 | [`ch10-team-archetypes`](examples/ch10-team-archetypes/) | Theory | README |
+| 10 | [`ch10-team-archetypes`](examples/ch10-team-archetypes/) | Theory + `archetype-arena` (4 topologies + metrics compare) | README + Bun + `openai` via OpenRouter |
 | 11 | [`ch11-a2a-protocol`](examples/ch11-a2a-protocol/) | `concierge-vendor` | Node stdlib only (`node:http` + native `fetch`) |
 | 12 | [`ch12-mcp-protocol`](examples/ch12-mcp-protocol/) | `enterprise-telemetry` | Bun + `@modelcontextprotocol/sdk` |
 | 13 | [`ch13-advanced-agentic`](examples/ch13-advanced-agentic/) | `personal-agent` | Bun + Anthropic SDK + MCP filesystem + grammY (Telegram + CLI channels) |
@@ -47,7 +47,7 @@ Every example sits in its own folder under [`examples/`](./examples/), keyed to 
 
 Different chapters teach different stacks on purpose. You don't need every toolchain to read the book; pick the chapter you care about and use what its README asks for.
 
-- **Bun** (Chs 1 eco-pharma-redesigner, 6, 7, 12, 13, 14, 16) — native TypeScript, built-in test runner, zero build step. Used for the smallest, most-recent examples.
+- **Bun** (Chs 1 eco-pharma-redesigner, 3, 6, 7, 10, 12, 13, 14, 16) — native TypeScript, built-in test runner, zero build step. Used for the smallest, most-recent examples.
 - **Node + tsx** (Chs 4, 5, 8, 9, 11, 15) — wider familiarity, more existing tooling. Used where third-party SDKs or vitest are central.
 - **pnpm + Turborepo workspace** (Chs 1 customer-support, 2) — used where the chapter demonstrates a real monorepo / production deploy shape.
 
@@ -60,7 +60,7 @@ Different chapters teach different stacks on purpose. You don't need every toolc
 
 ## Status
 
-The repository is the active companion code for the book. Chapters 3 and 10 are theory chapters and ship pattern-dictionary / methodology READMEs that summarise the chapter and link the relevant runnables in adjacent chapters; every other chapter, including Chapter 17 (theory README plus the runnable `AgenticMedicalImagingHelper` project), ships at least one runnable example with its own PRODUCT.md for product design map.
+The repository is the active companion code for the book. Every chapter ships at least one runnable example with its own PRODUCT.md product-design map: chapters 3 and 10 pair condensed theory READMEs with minimal zero-framework samplers (`patterns-sampler`, `archetype-arena` — offline-deterministic by default, live via OpenRouter), and Chapter 17 ships its theory README plus the runnable `AgenticMedicalImagingHelper` project.
 
 ## Verified build baseline
 
@@ -73,7 +73,7 @@ Every example was last installed from a clean tree and verified on the toolchain
 | pnpm | 10.33 | Chapter 1 (customer-support) and Chapter 2 workspaces |
 | TypeScript | 5.9.3 | All projects, exact-pinned (print-locked baseline). TS 7.0.2 was evaluated 2026-07-16: Chs 2, 5, 6, 7, 8, 13, 14, 16 and the Ch 9 board UI pass typecheck + tests on it; blocked elsewhere by Next.js builds (Ch 1), ts-jest (Ch 17), removed `node10`/`baseUrl` options (Ch 9 backend, Ch 15), and a Node ambient-types regression (Chs 4, 11). Adoption deferred to the `updates` branch to keep `main` print-locked |
 
-_Last full audit: 2026-07-16 — all unit/integration suites pass offline from clean `npm ci`/frozen installs (18 projects, ~1,100 tests). Chapter 9 Docker E2E (Redis/Kafka/security) last verified green 2026-05-22._
+_Last full audit: 2026-07-21 — all unit/integration suites pass offline from clean `npm ci`/frozen installs (19 projects, ~1,200 tests, incl. the ch03/ch10 samplers verified offline and live against OpenRouter). Chapter 9 Docker E2E (Redis/Kafka/security) last verified green 2026-05-22._
 
 ## License
 

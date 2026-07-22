@@ -1,4 +1,4 @@
-# Chapter 16 — Future: Scalable, Evolving Architectures
+# Chapter 16 — The Future: Scalable, Self-Evolving, Multi-Modal Agentic Software
 
 Notes for Chapter 16 of *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript*.
 

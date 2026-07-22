@@ -1,6 +1,6 @@
 # Kaiban Distributed — Product Design (Summary Index)
 
-> Companion summary for **Chapter 9** of *Agentic AI Architectures: Multi-Agent Systems with TypeScript*. This project ships substantial existing docs (`requirements/PRD.md`, 5 ADRs, an architecture folder, deployment, security, testing, research). PRODUCT.md is the **unified front-door**.
+> Companion summary for **Chapter 9** of *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript*. This project ships substantial existing docs (`requirements/PRD.md`, 5 ADRs, an architecture folder, deployment, security, testing, research). PRODUCT.md is the **unified front-door**.
 
 ## 1. Summary
 

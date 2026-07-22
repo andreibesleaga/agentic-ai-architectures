@@ -1,4 +1,4 @@
-# Ch13 §13.8 — Local Multi-Modal, Multi-Channel Bun Agent
+# Chapter 13 — OS-Level Personal Agents & Complex Agentic Systems
 
 Notes for Chapter 13 of *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript*.
 
@@ -58,9 +58,9 @@ orchestrator and answers can ground in `AGENT_HOME`.
 ## Where this slots in the book
 
 - The MCP transport pattern and stdio discipline come from
-  [Ch12 §12.9](../../ch12-mcp-protocol/enterprise-telemetry/).
+  [Ch12 §12.9](../ch12-mcp-protocol/enterprise-telemetry/).
 - The Anthropic tool-use loop pattern comes from
-  [Ch04 §4.8](../../ch04-agentic-shift/research-loop/).
+  [Ch04 §4.8](../ch04-agentic-shift/research-loop/).
 - The OTel span shape, budget guardrails, and per-channel rate limits get
   upgraded in Ch14 (observable-agent skeleton).
 - The policy boundary (allowlist + content safety) gets externalised in Ch15

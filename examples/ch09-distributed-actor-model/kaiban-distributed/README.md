@@ -385,7 +385,7 @@ npm run dev               # → http://localhost:5173
 
 ## Individual Node Pattern
 
-Mirrors the [kaibanjs-node-demo](https://github.com/kaibanjs/kaibanjs-node-demo) pattern — each agent runs as an independent process:
+Mirrors the [kaibanjs-node-demo](https://github.com/kaiban-ai/kaibanjs-node-demo) pattern — each agent runs as an independent process:
 
 ```typescript
 // my-agent-node.ts
@@ -449,7 +449,7 @@ curl -X POST http://localhost:3000/a2a/rpc \
 
 ## Integrating with kaiban-board
 
-[kaiban-board](https://github.com/kaibanjs/kaiban-board) is a React component that visualises KaibanJS team execution as a live Kanban board.
+[kaiban-board](https://github.com/kaiban-ai/kaiban-board) is a React component that visualises KaibanJS team execution as a live Kanban board.
 
 ### How state flows to the board
 

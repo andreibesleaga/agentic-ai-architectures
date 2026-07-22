@@ -1,6 +1,6 @@
 # Experience Buffer — Product Design
 
-> Companion document for **Chapter 6 §6.7** of *Agentic AI Architectures: Multi-Agent Systems with TypeScript*. Synthesised from the chapter manuscript and the code under `src/`. Render the diagrams via `bash scripts/render-product-diagrams.sh` (repo root) before reading.
+> Companion document for **Chapter 6 §6.7** of *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript*. Synthesised from the chapter manuscript and the code under `src/`. Render the diagrams via `bash scripts/render-product-diagrams.sh` (repo root) before reading.
 
 ## 1. Summary
 

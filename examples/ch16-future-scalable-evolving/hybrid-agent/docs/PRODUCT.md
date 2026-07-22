@@ -1,6 +1,6 @@
 # Hybrid Agent — Product Design
 
-> Companion document for **Chapter 16 §16.7** of *Agentic AI Architectures: Multi-Agent Systems with TypeScript*. The repo's `README.md` carries the manuscript-verbatim PRD; this PRODUCT.md is the unified product view.
+> Companion document for **Chapter 16 §16.7** of *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript*. The repo's `README.md` carries the manuscript-verbatim PRD; this PRODUCT.md is the unified product view.
 
 ## 1. Summary
 

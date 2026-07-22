@@ -54,7 +54,7 @@ The five §6.7 primitives the snippet exposes — all in `src/buffer.ts`:
 
 ## How Ch 7 uses this
 
-The Ch 7 `validation-reasoning-loop` example imports this package as `@book/ch06-experience-buffer`. When the loop's validator rejects a plan or a tool throws, the failure is written here with a verbalized reflection so the next reasoning pass can learn from it.
+The Ch 7 `validation-reasoning-loop` example vendors a byte-identical copy of this buffer into its own `src/buffer.ts` (deliberate copy, not a workspace dependency, so each example stays self-contained). When the loop's validator rejects a plan or a tool throws, the failure is written here with a verbalized reflection so the next reasoning pass can learn from it.
 
 ## Differences from the manuscript snippet (§6.7.4)
 

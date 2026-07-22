@@ -47,7 +47,7 @@ A reasoning loop that can't consult its own past is doomed to repeat it. **REMem
 
 ## Runnable: validation-reasoning-loop
 
-📦 **[`validation-reasoning-loop/`](./validation-reasoning-loop/)** — Bun example that imports `@book/ch06-experience-buffer` as a workspace dep. Composes the Ch 4 Loop + Ch 4 Evaluator-Optimizer + Ch 6 Experience Buffer into the §7.8 flow. OpenRouter proposer with deterministic scripted fallback; **6/6 tests pass** covering all §7.11 acceptance criteria.
+📦 **[`validation-reasoning-loop/`](./validation-reasoning-loop/)** — Bun example that vendors a byte-identical copy of the Ch 6 experience buffer into `src/buffer.ts` (deliberate copy, not a workspace dep). Composes the Ch 4 Loop + Ch 4 Evaluator-Optimizer + Ch 6 Experience Buffer into the §7.8 flow. OpenRouter proposer with deterministic scripted fallback; **6/6 tests pass** covering all §7.11 acceptance criteria.
 
 ```bash
 cd validation-reasoning-loop
