@@ -18,7 +18,7 @@ import { createKaibanTaskHandler } from "../../../src/infrastructure/kaibanjs/ka
 import type {
   IMessagingDriver,
   MessagePayload,
-} from "../../../src/infrastructure/messaging/interfaces";
+} from "../../../src/application/ports/messaging";
 
 type WorkflowLog = {
   logType?: string;

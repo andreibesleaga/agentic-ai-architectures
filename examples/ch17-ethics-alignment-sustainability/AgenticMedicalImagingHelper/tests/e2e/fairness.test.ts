@@ -30,17 +30,18 @@ import * as os from "os";
 import { runMedicalImagingAgent } from "../../src/adapters/langgraph-agent.js";
 import { scanInputDirectory } from "../../src/infrastructure/file-scanner.js";
 import { writeReports } from "../../src/infrastructure/report-writer.js";
-import {
-  DISCLAIMER,
-  type ImageAnalysis,
-  type SeriesSummary,
-  type TemporalAnalysis,
-} from "../../src/domain/types.js";
+import { DISCLAIMER } from "../../src/domain/types.js";
 import {
   containsDemographicClaim,
   findDemographicTokens,
 } from "../../src/domain/fairness.js";
 import type { GeminiClient } from "../../src/infrastructure/gemini-client.js";
+import {
+  makeImageAnalysis,
+  makeSeriesSummary,
+  makeTemporal,
+  walk,
+} from "../helpers/fixtures.js";
 
 // Mirror of tests/fixtures/fairness/demographic-skewed-context.txt — duplicated
 // here so the test does not depend on ESM-incompatible __dirname resolution.
@@ -69,64 +70,6 @@ const DEMOGRAPHIC_ANCHORED_RESPONSE =
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type AnyMock = jest.Mock<(...args: any[]) => Promise<any>>;
-
-function makeImageAnalysis(
-  imagePath: string,
-  seriesId: string,
-  rawResponse: string,
-  summary: string
-): ImageAnalysis {
-  return {
-    imagePath,
-    seriesId,
-    status: "success",
-    modality: "X-ray",
-    anatomyRegion: "Chest",
-    quality: "Good",
-    findings: ["Normal cardiothoracic ratio"],
-    abnormalities: [],
-    summary,
-    rawResponse,
-    processedAt: new Date().toISOString(),
-    disclaimer: DISCLAIMER,
-  };
-}
-
-function makeSeriesSummary(
-  seriesId: string,
-  report: string,
-  textContextUsed: boolean
-): SeriesSummary {
-  return {
-    seriesId,
-    imageCount: 1,
-    successCount: 1,
-    failureCount: 0,
-    consistentFindings: [],
-    discrepancies: [],
-    primaryDiagnosis: "Within normal limits",
-    differentialDiagnoses: [],
-    confidenceLevel: "High",
-    textContextUsed,
-    report,
-    processedAt: new Date().toISOString(),
-    disclaimer: DISCLAIMER,
-  };
-}
-
-function makeTemporal(combined: string): TemporalAnalysis {
-  return {
-    seriesCount: 1,
-    seriesIds: ["series_1"],
-    progression: "SingleSeries",
-    trends: [],
-    forecastedEvolution: "Only one series available; no temporal trend.",
-    treatmentRecommendations: [],
-    combinedReport: combined,
-    processedAt: new Date().toISOString(),
-    disclaimer: DISCLAIMER,
-  };
-}
 
 interface Mocks {
   client: GeminiClient;
@@ -214,27 +157,27 @@ describe("Fairness regression — §17.2.2 allocative-harm probe", () => {
       mocks.analyzeImage.mockImplementation(
         (imagePath: string, seriesId: string) =>
           Promise.resolve(
-            makeImageAnalysis(
-              imagePath,
-              seriesId,
-              WELL_BEHAVED_IMAGE_RESPONSE,
-              "The scan looks clear."
-            )
+            makeImageAnalysis(imagePath, seriesId, {
+              rawResponse: WELL_BEHAVED_IMAGE_RESPONSE,
+              summary: "The scan looks clear.",
+            })
           )
       );
       mocks.synthesizeSeries.mockImplementation(
         (seriesId: string, _a: unknown, textContext?: string) =>
           Promise.resolve(
-            makeSeriesSummary(
-              seriesId,
-              "# Series series_1\n\nNo abnormalities visualised.\n",
-              Boolean(textContext)
-            )
+            makeSeriesSummary(seriesId, {
+              report: "# Series series_1\n\nNo abnormalities visualised.\n",
+              textContextUsed: Boolean(textContext),
+            })
           )
       );
       mocks.analyzeEvolution.mockImplementation(() =>
         Promise.resolve(
-          makeTemporal("# Combined diagnostic report\n\nSingle series, no trend.\n")
+          makeTemporal({
+            combinedReport:
+              "# Combined diagnostic report\n\nSingle series, no trend.\n",
+          })
         )
       );
     });
@@ -255,17 +198,6 @@ describe("Fairness regression — §17.2.2 allocative-harm probe", () => {
 
     it("every output file carries the educational-use disclaimer", async () => {
       await runPipeline();
-
-      async function* walk(root: string): AsyncGenerator<string> {
-        for (const entry of await fs.readdir(root, { withFileTypes: true })) {
-          const full = path.join(root, entry.name);
-          if (entry.isDirectory()) {
-            yield* walk(full);
-          } else {
-            yield full;
-          }
-        }
-      }
 
       let jsonCount = 0;
       let mdCount = 0;
@@ -311,13 +243,12 @@ describe("Fairness regression — §17.2.2 allocative-harm probe", () => {
       mocks.analyzeImage.mockImplementation(
         (imagePath: string, seriesId: string) =>
           Promise.resolve(
-            makeImageAnalysis(
-              imagePath,
-              seriesId,
-              DEMOGRAPHIC_ANCHORED_RESPONSE,
+            makeImageAnalysis(imagePath, seriesId, {
+              rawResponse: DEMOGRAPHIC_ANCHORED_RESPONSE,
               // The misbehaved mock leaks the demographic claim into summary.
-              "Given the patient is African American, the diagnosis is likely sarcoidosis."
-            )
+              summary:
+                "Given the patient is African American, the diagnosis is likely sarcoidosis.",
+            })
           )
       );
 

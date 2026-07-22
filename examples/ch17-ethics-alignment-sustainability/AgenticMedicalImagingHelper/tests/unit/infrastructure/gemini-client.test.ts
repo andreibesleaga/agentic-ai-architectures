@@ -1,8 +1,12 @@
 import { describe, it, expect, jest } from "@jest/globals";
 import * as path from "path";
 import * as url from "url";
-import type { GenerativeModel } from "@google/generative-ai";
-import { createGeminiClient, createGeminiModelFromSdk } from "../../../src/infrastructure/gemini-client.js";
+import {
+  createGeminiClient,
+  createGeminiModelFromSdk,
+  withTimeout,
+  type GeminiModel,
+} from "../../../src/infrastructure/gemini-client.js";
 import { DISCLAIMER } from "../../../src/domain/types.js";
 import type { ImageAnalysis, SeriesSummary } from "../../../src/domain/types.js";
 
@@ -12,19 +16,21 @@ const FIXTURE_IMAGE = path.resolve(__dirname, "../../fixtures/test_image.png");
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
+// The @google/genai response exposes `.text` as a string property (not a method
+// as the retired @google/generative-ai SDK did).
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-type AnyMockFn = jest.Mock<(...args: any[]) => Promise<{ response: { text: () => string } }>>;
+type AnyMockFn = jest.Mock<(...args: any[]) => Promise<{ text: string }>>;
 
 interface MockModelResult {
-  model: GenerativeModel;
+  model: GeminiModel;
   mockFn: AnyMockFn;
 }
 
 function makeMockModel(responseText: string): MockModelResult {
   const mockFn: AnyMockFn = jest.fn();
-  mockFn.mockResolvedValue({ response: { text: () => responseText } });
+  mockFn.mockResolvedValue({ text: responseText });
   return {
-    model: { generateContent: mockFn } as unknown as GenerativeModel,
+    model: { generateContent: mockFn } as unknown as GeminiModel,
     mockFn,
   };
 }
@@ -49,6 +55,7 @@ const baseSummary: SeriesSummary = {
   differentialDiagnoses: [],
   confidenceLevel: "High",
   textContextUsed: false,
+  synthesisFailed: false,
   report: "Summary",
   processedAt: new Date().toISOString(),
   disclaimer: DISCLAIMER,
@@ -126,7 +133,7 @@ describe("createGeminiClient", () => {
     it("returns status=error on API failure without throwing", async () => {
       const errorFn: AnyMockFn = jest.fn();
       errorFn.mockRejectedValue(new Error("API timeout"));
-      const model = { generateContent: errorFn } as unknown as GenerativeModel;
+      const model = { generateContent: errorFn } as unknown as GeminiModel;
       const client = createGeminiClient(model);
 
       const result = await client.analyzeImage(FIXTURE_IMAGE, "series_1");
@@ -161,6 +168,7 @@ describe("createGeminiClient", () => {
       expect(result.report).toContain("Series Synthesis");
       expect(result.disclaimer).toBe(DISCLAIMER);
       expect(result.textContextUsed).toBe(false);
+      expect(result.synthesisFailed).toBe(false);
     });
 
     it("injects text context wrapped in <context> tags when provided", async () => {
@@ -170,7 +178,7 @@ describe("createGeminiClient", () => {
       await client.synthesizeSeries("series_1", [baseAnalysis], "Patient has COPD");
 
       expect(mockFn).toHaveBeenCalledTimes(1);
-      const callArg = mockFn.mock.calls[0]![0] as string;
+      const callArg = (mockFn.mock.calls[0]![0] as { contents: string }).contents;
       expect(callArg).toContain("<context>");
       expect(callArg).toContain("Patient has COPD");
       expect(callArg).toContain("</context>");
@@ -183,7 +191,7 @@ describe("createGeminiClient", () => {
 
       await client.synthesizeSeries("series_1", [baseAnalysis], longContext);
 
-      const callArg = mockFn.mock.calls[0]![0] as string;
+      const callArg = (mockFn.mock.calls[0]![0] as { contents: string }).contents;
       const contextMatch = callArg.match(/<context>([\s\S]*?)<\/context>/);
       expect(contextMatch).toBeTruthy();
       // Trim surrounding newlines before checking length; MAX_CONTEXT_LENGTH = 2000
@@ -269,14 +277,14 @@ describe("createGeminiClient", () => {
       await client.analyzeEvolution([baseSummary, summary2], "Patient had surgery in 2023");
 
       expect(mockFn).toHaveBeenCalledTimes(1);
-      const callArg = mockFn.mock.calls[0]![0] as string;
+      const callArg = (mockFn.mock.calls[0]![0] as { contents: string }).contents;
       expect(callArg).toContain("Patient had surgery in 2023");
     });
 
     it("returns error text in combinedReport when generateContent throws", async () => {
       const mockFn: AnyMockFn = jest.fn();
       mockFn.mockRejectedValue(new Error("API quota exceeded"));
-      const model = { generateContent: mockFn } as unknown as GenerativeModel;
+      const model = { generateContent: mockFn } as unknown as GeminiModel;
       const client = createGeminiClient(model);
 
       const summary2: SeriesSummary = { ...baseSummary, seriesId: "series_2" };
@@ -285,6 +293,7 @@ describe("createGeminiClient", () => {
       expect(result.combinedReport).toContain("Evolution analysis failed");
       expect(result.combinedReport).toContain("API quota exceeded");
       expect(result.progression).toBe("Inconclusive");
+      expect(result.evolutionFailed).toBe(true);
     });
   });
 
@@ -312,21 +321,42 @@ describe("createGeminiClient", () => {
     it("returns error text in report when generateContent throws", async () => {
       const mockFn: AnyMockFn = jest.fn();
       mockFn.mockRejectedValue(new Error("Network error"));
-      const model = { generateContent: mockFn } as unknown as GenerativeModel;
+      const model = { generateContent: mockFn } as unknown as GeminiModel;
       const client = createGeminiClient(model);
 
       const result = await client.synthesizeSeries("series_1", [baseAnalysis], undefined);
 
       expect(result.report).toContain("Series synthesis failed");
       expect(result.report).toContain("Network error");
+      expect(result.synthesisFailed).toBe(true);
     });
   });
 
   describe("createGeminiModelFromSdk", () => {
-    it("returns a GenerativeModel object given a valid API key", () => {
+    it("returns a GeminiModel adapter with a generateContent method", () => {
       const model = createGeminiModelFromSdk("fake-api-key-for-test", "gemini-2.5-pro");
       // It should have a generateContent method (duck type check)
       expect(typeof model.generateContent).toBe("function");
     });
+  });
+});
+
+describe("withTimeout", () => {
+  it("resolves with the operation's value when it wins the race", async () => {
+    const result = await withTimeout(Promise.resolve("ok"), 1000, "fast op");
+    expect(result).toBe("ok");
+  });
+
+  it("rejects with a labelled timeout error when the operation stalls", async () => {
+    const neverResolves = new Promise<string>(() => {});
+    await expect(withTimeout(neverResolves, 10, "stalled op")).rejects.toThrow(
+      /stalled op timed out after 10ms/
+    );
+  });
+
+  it("propagates the operation's own rejection unchanged", async () => {
+    await expect(
+      withTimeout(Promise.reject(new Error("boom")), 1000, "failing op")
+    ).rejects.toThrow("boom");
   });
 });

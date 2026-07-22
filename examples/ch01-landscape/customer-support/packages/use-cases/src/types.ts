@@ -1,23 +1,13 @@
 /**
  * Shared types for use-cases layer — dependency injection interfaces.
+ *
+ * `LlmGateway` is re-exported from @customer-support/contracts, which owns the
+ * single canonical definition shared with the adapters implementation.
  */
-import type { LanguageModelV1 } from "ai";
-import type { ZodSchema } from "zod";
+import type { LanguageModelV4 } from "@ai-sdk/provider";
+import type { LlmGateway } from "@customer-support/contracts";
 
-export interface LlmGateway {
-  generateStructured<T>(opts: {
-    model: LanguageModelV1;
-    schema: ZodSchema<T>;
-    prompt: string;
-    system?: string;
-  }): Promise<T>;
-
-  generateText(opts: {
-    model: LanguageModelV1;
-    prompt: string;
-    system?: string;
-  }): Promise<string>;
-}
+export type { LlmGateway } from "@customer-support/contracts";
 
 export type McpToolCaller = <T = unknown>(
   toolName: string,
@@ -33,7 +23,7 @@ export interface WorkerContext {
   clientId: string;
   message: string;
   llm: LlmGateway;
-  model: LanguageModelV1;
+  model: LanguageModelV4;
   mcpTool: McpToolCaller;
   emit: EventEmitter;
 }

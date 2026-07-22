@@ -26,17 +26,18 @@ export function isValidTimeSlot(slot: string): slot is TimeSlotValue {
   return (TIME_SLOTS as readonly string[]).includes(slot);
 }
 
-export function isDateInFuture(dateStr: string): boolean {
+export function isDateInFuture(dateStr: string, now: Date = new Date()): boolean {
   const date = new Date(dateStr);
-  const today = new Date();
+  const today = new Date(now);
   today.setHours(0, 0, 0, 0);
   return date >= today;
 }
 
 export function getAvailableSlots(
   bookedSlots: string[],
-  date: string
+  date: string,
+  now: Date = new Date()
 ): TimeSlotValue[] {
-  if (!isDateInFuture(date)) return [];
+  if (!isDateInFuture(date, now)) return [];
   return TIME_SLOTS.filter((slot) => !bookedSlots.includes(slot));
 }

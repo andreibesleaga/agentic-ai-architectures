@@ -15,13 +15,14 @@
  *                        demo does not depend on @agent-infra/sandbox being
  *                        published; the production swap is one constructor.
  */
-import { exec as execCb } from "node:child_process";
+import { exec as execCb, execFile as execFileCb } from "node:child_process";
 import { promisify } from "node:util";
 import * as fs from "node:fs/promises";
 import * as os from "node:os";
 import * as path from "node:path";
 
 const exec = promisify(execCb);
+const execFile = promisify(execFileCb);
 
 export interface SandboxExecResult {
   stdout: string;
@@ -86,6 +87,20 @@ export class LocalSandbox implements AgentSandbox {
  * builds swap in the `@agent-infra/sandbox` SDK which adds SandboxClaim
  * lifecycle and warm-pool selection. Both expose the same `shell.exec`
  * surface, so the orchestrator is unchanged.
+ *
+ * Security note: every `kubectl` invocation below goes through `execFile`
+ * with an argv array, never through a host shell. That closes a HIGH-severity
+ * command-injection hole where `$()`, backticks, or `$VAR` in `input.command`
+ * used to be expanded by the HOST's `/bin/sh` (because the old code built one
+ * interpolated string and ran it through `promisify(exec)`) before `kubectl`
+ * ever saw it — i.e. a crafted command could escape the pod and run on the
+ * machine running the orchestrator. `execFile` does not spawn a shell to
+ * parse its argument list, so `input.command` reaches `kubectl` as a single
+ * literal argv element, unexpanded. This fixes the host escape only: the
+ * literal string is still handed to `/bin/sh -c` *inside the pod*, and that
+ * inner shell interprets it as a shell command same as before — this does
+ * not sandbox what runs inside the pod beyond whatever isolation
+ * `KubernetesSandbox` (i.e. the pod/cluster boundary) already gives you.
  */
 export class KubernetesSandbox implements AgentSandbox {
   constructor(
@@ -94,11 +109,21 @@ export class KubernetesSandbox implements AgentSandbox {
   ) {}
 
   private async pickPod(): Promise<string> {
-    const { stdout } = await exec(
-      `kubectl get pods -n ${this.namespace} -l ${this.labelSelector} ` +
-        `-o jsonpath='{.items[0].metadata.name}'`,
-    );
-    const name = stdout.replace(/^'|'$/g, "").trim();
+    // Hardened alongside shell.exec for consistency/defense-in-depth: namespace
+    // and labelSelector are constructor-supplied (not attacker-facing like
+    // `input.command`), but there's no reason to leave a second string-built
+    // `kubectl` invocation in the same file.
+    const { stdout } = await execFile("kubectl", [
+      "get",
+      "pods",
+      "-n",
+      this.namespace,
+      "-l",
+      this.labelSelector,
+      "-o",
+      "jsonpath={.items[0].metadata.name}",
+    ]);
+    const name = stdout.trim();
     if (!name) {
       throw new Error(
         `No sandbox pod available (namespace=${this.namespace} selector=${this.labelSelector}).`,
@@ -111,8 +136,22 @@ export class KubernetesSandbox implements AgentSandbox {
     exec: async (input: { command: string }): Promise<SandboxExecResult> => {
       const pod = await this.pickPod();
       try {
-        const { stdout, stderr } = await exec(
-          `kubectl exec -n ${this.namespace} ${pod} -- /bin/sh -c ${JSON.stringify(input.command)}`,
+        // See the class doc comment: `input.command` is one literal argv
+        // element here, never concatenated into a shell string, so it cannot
+        // reach a HOST shell. It is still executed by the pod's own
+        // `/bin/sh -c`, as intended.
+        const { stdout, stderr } = await execFile(
+          "kubectl",
+          [
+            "exec",
+            "-n",
+            this.namespace,
+            pod,
+            "--",
+            "/bin/sh",
+            "-c",
+            input.command,
+          ],
           { timeout: 30_000, maxBuffer: 1024 * 1024 },
         );
         return { stdout, stderr, exitCode: 0, tokensUsed: 0 };

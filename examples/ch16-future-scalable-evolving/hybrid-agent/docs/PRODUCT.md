@@ -1,6 +1,6 @@
 # Hybrid Agent — Product Design
 
-> Companion document for **Chapter 16 §16.7** of *Agentic AI Architectures: Multi-Agent Systems with TypeScript*. The repo's `README.md` carries the manuscript-verbatim PRD; this PRODUCT.md is the unified product view.
+> Companion document for **Chapter 16 §16.7** of _Agentic AI Architectures: Multi-Agent System Patterns with TypeScript_. The repo's `README.md` carries the manuscript-verbatim PRD; this PRODUCT.md is the unified product view.
 
 ## 1. Summary
 
@@ -38,16 +38,16 @@ The PRD lives verbatim in [`../README.md`](../README.md) (lifted from manuscript
 
 ## 4. User Stories
 
-1. *As an agent author, I want sandboxed code execution so that an LLM-generated `rm -rf` can never reach my host.*
+1. _As an agent author, I want sandboxed code execution so that an LLM-generated `rm -rf` can never reach my host._
    - Given a `step.kind === 'exec'`, when execution dispatches, the command runs inside the Kubernetes sandbox; the host file system is never touched.
 
-2. *As an agent author, I want localized data access via MCP so that the cloud model never reads my private data directly.*
+2. _As an agent author, I want localized data access via MCP so that the cloud model never reads my private data directly._
    - Given a `step.kind === 'tool'` with `tool: "query_orders"`, when the orchestrator routes, the MCP server (in-cluster) handles the SQLite read; the cloud model only sees structured results.
 
-3. *As a finance lead, I want token + iteration caps so that runaway agents don't burn unbounded budget.*
+3. _As a finance lead, I want token + iteration caps so that runaway agents don't burn unbounded budget._
    - Given `MAX_ITER` + `TOKEN_BUDGET`, when either cap is hit, the orchestrator stops, writes a reflection to `REFLECTIONS_PATH`, and returns `{ ok:false, iterations }`.
 
-4. *As an SRE, I want a kind-cluster fallback so that I can run the full pipeline locally without installing the agent-sandbox CRDs.*
+4. _As an SRE, I want a kind-cluster fallback so that I can run the full pipeline locally without installing the agent-sandbox CRDs._
    - Given a kind cluster, when `scripts/e2e/up.sh` runs and the CRDs are absent, `sandbox-fallback.yaml` provisions 3 alpine pods so the orchestrator's `pickPod()` resolves.
 
 ## 5. Architecture
@@ -66,15 +66,15 @@ The PRD lives verbatim in [`../README.md`](../README.md) (lifted from manuscript
 
 ## 6. Implementation Map
 
-| Chapter primitive (§) | Implementation |
-|------------------------|-----------------|
-| Hybrid scalability (§16.7) | Cloud LLM + sandbox + MCP composition |
-| Typed plan schema (§16.7.4) | `src/schemas.ts` Step/Plan |
-| Sandboxed execution (§16.7.5) | `src/sandbox.ts` + `infra/k8s/sandbox-template.yaml` (+ fallback) |
-| Localized MCP server (§16.7.7) | `mcp-server/server.ts` SQLite + `query_orders` |
-| Reflection on exhaustion (§16.4 / §6.4) | `src/reflection.ts` + `REFLECTIONS_PATH` |
-| Multi-stage Dockerfile (§16.7.5) | `infra/Dockerfile` (orchestrator) + `infra/mcp.Dockerfile` (server) |
-| Kubernetes manifests (§16.7.6) | `infra/k8s/*.yaml` (deployment + RBAC + sandbox + warm pool + fallback) |
+| Chapter primitive (§)                   | Implementation                                                          |
+| --------------------------------------- | ----------------------------------------------------------------------- |
+| Hybrid scalability (§16.7)              | Cloud LLM + sandbox + MCP composition                                   |
+| Typed plan schema (§16.7.4)             | `src/schemas.ts` Step/Plan                                              |
+| Sandboxed execution (§16.7.5)           | `src/sandbox.ts` + `infra/k8s/sandbox-template.yaml` (+ fallback)       |
+| Localized MCP server (§16.7.7)          | `mcp-server/server.ts` SQLite + `query_orders`                          |
+| Reflection on exhaustion (§16.4 / §6.4) | `src/reflection.ts` + `REFLECTIONS_PATH`                                |
+| Multi-stage Dockerfile (§16.7.5)        | `infra/Dockerfile` (orchestrator) + `infra/mcp.Dockerfile` (server)     |
+| Kubernetes manifests (§16.7.6)          | `infra/k8s/*.yaml` (deployment + RBAC + sandbox + warm pool + fallback) |
 
 ## 7. Summary
 

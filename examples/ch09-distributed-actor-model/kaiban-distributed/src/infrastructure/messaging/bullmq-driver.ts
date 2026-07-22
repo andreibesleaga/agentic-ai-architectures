@@ -1,6 +1,6 @@
 import { Queue, Worker, QueueOptions } from "bullmq";
 import { context as otelContext } from "@opentelemetry/api";
-import { IMessagingDriver, MessagePayload } from "./interfaces";
+import { IMessagingDriver, MessagePayload } from "../../application/ports/messaging";
 import {
   injectTraceContext,
   extractTraceContext,

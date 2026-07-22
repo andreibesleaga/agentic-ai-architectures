@@ -8,7 +8,7 @@ import {
   STATE_EVENT_REQUEST,
   HITL_CHANNEL,
   HITL_SOCKET_EVENT,
-} from "../../infrastructure/messaging/channels";
+} from "../../application/ports/channels";
 import { verifyBoardToken } from "../../infrastructure/security/board-auth";
 import {
   unwrapVerified,

@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { HeuristicFirewall } from "../../../src/infrastructure/security/heuristic-firewall";
-import type { MessagePayload } from "../../../src/infrastructure/messaging/interfaces";
+import type { MessagePayload } from "../../../src/application/ports/messaging";
 
 function makePayload(instruction: string, context = ""): MessagePayload {
   return {

@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { AgentStatePublisher } from "../../../src/adapters/state/agent-state-publisher";
-import type { MessagePayload } from "../../../src/infrastructure/messaging/interfaces";
+import type { MessagePayload } from "../../../src/application/ports/messaging";
 
 const mockPublish = vi.fn().mockResolvedValue(1);
 const mockQuit = vi.fn().mockResolvedValue("OK");

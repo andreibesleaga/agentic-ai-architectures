@@ -13,10 +13,13 @@ const DB_DIR =
   process.env.MCP_DB_DIR ?? path.resolve(import.meta.dirname, "../data");
 const DB_PATH = path.join(DB_DIR, "local.db");
 
+// zod 4's `.uuid()` enforces RFC 4122 version/variant nibbles (zod 3's was
+// looser and accepted these as plain "0000..." strings) — use the nil-UUID
+// convention of a version-4/variant-8 nibble pair so these still validate.
 const FIXED_CUSTOMERS = [
-  "00000000-0000-0000-0000-000000000001",
-  "00000000-0000-0000-0000-000000000002",
-  "00000000-0000-0000-0000-000000000003",
+  "00000000-0000-4000-8000-000000000001",
+  "00000000-0000-4000-8000-000000000002",
+  "00000000-0000-4000-8000-000000000003",
 ];
 
 const STATUSES = ["pending", "shipped", "delivered", "refunded"] as const;

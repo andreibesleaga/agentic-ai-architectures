@@ -1,7 +1,7 @@
 import { randomUUID } from "crypto";
 import { Result, ok } from "../../domain/result";
 import { DomainError } from "../../domain/errors/DomainError";
-import type { IMessagingDriver } from "../messaging/interfaces";
+import type { IMessagingDriver } from "../../application/ports/messaging";
 
 export interface AgentCard {
   name: string;

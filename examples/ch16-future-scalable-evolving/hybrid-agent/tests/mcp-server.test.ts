@@ -77,7 +77,7 @@ describe("mcp-server — real subprocess + real client", () => {
     const client = new HttpMcpClient(ENDPOINT);
     try {
       const r = (await client.callTool("query_orders", {
-        customerId: "00000000-0000-0000-0000-000000000001",
+        customerId: "00000000-0000-4000-8000-000000000001",
         limit: 3,
       })) as { content: Array<{ type: string; text: string }> };
 

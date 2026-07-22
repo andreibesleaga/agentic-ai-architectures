@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import jwt from "jsonwebtoken";
 
 // Dynamic import so env vars are read fresh each test
@@ -37,13 +37,18 @@ describe("board-auth", () => {
   });
 
   it("respects custom expiry (default 3600 s)", async () => {
-    const { issueBoardToken } = await getBoardAuth();
-    const before = Math.floor(Date.now() / 1000);
-    const token = issueBoardToken("bob", 7200);
-    const decoded = jwt.decode(token) as Record<string, unknown>;
-    const exp = decoded["exp"] as number;
-    expect(exp).toBeGreaterThanOrEqual(before + 7200 - 2);
-    expect(exp).toBeLessThanOrEqual(before + 7200 + 2);
+    // Fixed clock → exp is exactly iat + ttl, no wall-clock tolerance window.
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-01-01T00:00:00.000Z"));
+    try {
+      const { issueBoardToken } = await getBoardAuth();
+      const now = Math.floor(Date.now() / 1000);
+      const token = issueBoardToken("bob", 7200);
+      const decoded = jwt.decode(token) as Record<string, unknown>;
+      expect(decoded["exp"]).toBe(now + 7200);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("throws when BOARD_JWT_SECRET is not set", async () => {

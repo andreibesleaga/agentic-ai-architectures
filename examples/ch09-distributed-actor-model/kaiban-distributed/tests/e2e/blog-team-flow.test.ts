@@ -22,7 +22,7 @@ import { Redis } from "ioredis";
 import { BullMQDriver } from "../../src/infrastructure/messaging/bullmq-driver";
 import { AgentActor } from "../../src/application/actor/AgentActor";
 import { wrapSigned } from "../../src/infrastructure/security/channel-signing";
-import type { MessagePayload } from "../../src/infrastructure/messaging/interfaces";
+import type { MessagePayload } from "../../src/application/ports/messaging";
 
 const REDIS_URL = process.env["REDIS_URL"] ?? "redis://localhost:6379";
 

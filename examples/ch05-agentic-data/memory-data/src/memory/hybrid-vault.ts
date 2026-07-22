@@ -32,12 +32,14 @@ export interface RetrievedMemory {
 }
 
 // Decay constant lambda: matches ch05's pgvector formula exp(-0.00005 * ageInSeconds).
-const DECAY_LAMBDA = 0.00005;
+// Exported (read-only) so tests can assert the exact recency term with a fake clock
+// instead of duplicating the magic number.
+export const DECAY_LAMBDA = 0.00005;
 
 // Hyperparameters: same constants as ch05 5.4.
-const ALPHA = 0.70; // semantic relevance
-const BETA  = 0.20; // temporal recency
-const GAMMA = 0.10; // explicit importance
+export const ALPHA = 0.70; // semantic relevance
+export const BETA  = 0.20; // temporal recency
+export const GAMMA = 0.10; // explicit importance
 
 export function cosineSimilarity(a: number[], b: number[]): number {
   if (a.length !== b.length) throw new Error('Vector dimension mismatch');
@@ -54,6 +56,16 @@ export function cosineSimilarity(a: number[], b: number[]): number {
 export class HybridMemoryVault {
   private memories: MemoryEntry[] = [];
   private nextId = 1;
+  private readonly now: () => number;
+
+  /**
+   * @param now Clock seam — defaults to the wall clock (`Date.now`). Tests
+   * inject a fake/advanceable clock so recency decay can be asserted
+   * deterministically instead of depending on real elapsed wall-clock time.
+   */
+  constructor(now: () => number = Date.now) {
+    this.now = now;
+  }
 
   public store(
     content: string,
@@ -61,7 +73,7 @@ export class HybridMemoryVault {
     importance = 1
   ): string {
     const id = `mem_${this.nextId++}`;
-    this.memories.push({ id, content, embedding, importance, createdAt: Date.now() });
+    this.memories.push({ id, content, embedding, importance, createdAt: this.now() });
     return id;
   }
 
@@ -71,7 +83,7 @@ export class HybridMemoryVault {
    * Mirrors the SQL query in AgentMemoryVault.retrieveRelevantContext (ch05 5.4).
    */
   public retrieve(queryEmbedding: number[], limit = 5): RetrievedMemory[] {
-    const now = Date.now();
+    const now = this.now();
 
     const scored = this.memories.map(entry => {
       const ageInSeconds = (now - entry.createdAt) / 1000;

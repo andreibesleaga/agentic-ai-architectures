@@ -1,0 +1,6 @@
+[test]
+# Neutralizes OPENROUTER_API_KEY in the parent test process before any test
+# file runs, unless RUN_LIVE_TESTS=1 is set. See src/test-setup.ts and the
+# README's "Test" section for why this exists (default `bun test` must never
+# call the live OpenRouter API, even when a real key sits in `.env`).
+preload = ["./src/test-setup.ts"]

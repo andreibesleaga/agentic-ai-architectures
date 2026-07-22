@@ -28,6 +28,8 @@
 [![Node](https://img.shields.io/badge/node-%3E%3D22-green)](package.json)
 [![License](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
 
+> **Reading path.** The teaching core lives in [`src/`](./src) and [`examples/`](./examples) (~5.7k LOC): the actor model, messaging ports/drivers, security layer, and two end-to-end example teams. Start there. The [`board/`](./board) directory (~22.8k LOC React UI) is an **optional runnable demo** for real-time visualisation — run it to watch a workflow live, but it is not study material for the architecture.
+
 ## Product design
 
 See [`docs/PRODUCT.md`](./docs/PRODUCT.md) for the unified PRD / SPEC / user stories / architecture for **kaiban-distributed**.

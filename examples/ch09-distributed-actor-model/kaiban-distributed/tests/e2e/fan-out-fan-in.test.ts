@@ -24,7 +24,7 @@ import { describe, it, expect, afterEach } from "vitest";
 import { randomUUID } from "crypto";
 import { BullMQDriver } from "../../src/infrastructure/messaging/bullmq-driver";
 import { AgentActor } from "../../src/application/actor/AgentActor";
-import type { MessagePayload } from "../../src/infrastructure/messaging/interfaces";
+import type { MessagePayload } from "../../src/application/ports/messaging";
 
 // ── Shared setup ─────────────────────────────────────────────────────
 

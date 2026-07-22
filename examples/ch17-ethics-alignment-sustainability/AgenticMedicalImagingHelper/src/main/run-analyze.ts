@@ -10,6 +10,7 @@ import { createGeminiClient, createGeminiModelFromSdk } from "../infrastructure/
 import { writeReports } from "../infrastructure/report-writer.js";
 import { runMedicalImagingAgent } from "../adapters/langgraph-agent.js";
 import type { AnalyzeOptions } from "../domain/types.js";
+import type { GeminiClient } from "../infrastructure/gemini-client.js";
 
 export interface RunAnalyzeOpts {
   series?: string[];
@@ -17,10 +18,20 @@ export interface RunAnalyzeOpts {
   verbose: boolean;
 }
 
+export interface RunAnalyzeDeps {
+  /**
+   * Factory for the Gemini client. Defaults to the real `@google/genai`-backed
+   * client; tests inject a mock to exercise synthesis/evolution failure paths
+   * deterministically without live API calls.
+   */
+  createClient?: (apiKey: string, model: string) => GeminiClient;
+}
+
 export async function runAnalyze(
   inputDirArg: string,
   outputDirArg: string | undefined,
-  opts: RunAnalyzeOpts
+  opts: RunAnalyzeOpts,
+  deps: RunAnalyzeDeps = {}
 ): Promise<number> {
   const inputDir = path.resolve(inputDirArg);
   const outputDir = path.resolve(outputDirArg ?? "output");
@@ -71,24 +82,22 @@ export async function runAnalyze(
 
   let rootContextText: string | undefined;
   try {
-    const rootTxtFiles = (await fs.readdir(inputDir))
-      .filter((f) => f.endsWith(".txt"))
-      .sort();
+    const rootTxtFiles = (await fs.readdir(inputDir)).filter((f) => f.endsWith(".txt")).sort();
     if (rootTxtFiles[0]) {
-      rootContextText = await fs.readFile(
-        path.join(inputDir, rootTxtFiles[0]),
-        "utf-8"
-      );
+      rootContextText = await fs.readFile(path.join(inputDir, rootTxtFiles[0]), "utf-8");
       log(`Root context file loaded: ${rootTxtFiles[0]}`);
     }
   } catch {
     // Non-critical — proceed without root context
   }
 
+  const createClient =
+    deps.createClient ??
+    ((key: string, model: string) => createGeminiClient(createGeminiModelFromSdk(key, model)));
+
   let geminiClient;
   try {
-    const model = createGeminiModelFromSdk(apiKey, apiAIModel);
-    geminiClient = createGeminiClient(model);
+    geminiClient = createClient(apiKey, apiAIModel);
   } catch (err) {
     if (err instanceof MissingApiKeyError) {
       process.stderr.write(`Error: ${err.message}\n`);
@@ -113,6 +122,8 @@ export async function runAnalyze(
 
   const successCount = finalState.imageResults.filter((r) => r.status === "success").length;
   const failCount = finalState.imageResults.filter((r) => r.status === "error").length;
+  const synthesisFailures = finalState.seriesResults.filter((s) => s.synthesisFailed).length;
+  const evolutionFailed = finalState.evolutionResult?.evolutionFailed ?? false;
 
   process.stdout.write(
     `\nAnalysis complete!\n` +
@@ -128,5 +139,18 @@ export async function runAnalyze(
     );
   }
 
-  return failCount > 0 ? 4 : 0;
+  if (synthesisFailures > 0 || evolutionFailed) {
+    process.stderr.write(
+      `Warning: synthesis incomplete — ` +
+        `${synthesisFailures} series-synthesis failure(s)` +
+        `${evolutionFailed ? ", evolution analysis failed" : ""}. ` +
+        `Reports were written but reflect the failure.\n`
+    );
+  }
+
+  // Exit-code contract: 4 = per-image analysis failures; 5 = a series-synthesis
+  // or temporal-evolution step failed (previously masked as a normal exit 0).
+  if (failCount > 0) return 4;
+  if (synthesisFailures > 0 || evolutionFailed) return 5;
+  return 0;
 }

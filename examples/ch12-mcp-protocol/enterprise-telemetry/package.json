@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Ch12 §12.9 — Minimal MCP server (official SDK) running on Bun",
+  "description": "Ch12 \u00a712.9 \u2014 Minimal MCP server (official SDK) running on Bun",
   "author": "Andrei Besleaga",
   "license": "MIT",
   "scripts": {
@@ -15,14 +15,17 @@
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.29.0",
     "cross-spawn": "7.0.6",
-    "zod": "3.25.76"
+    "zod": "4.4.3"
   },
   "devDependencies": {
-    "@types/bun": "1.3.13",
-    "typescript": "5.9.3"
+    "@types/bun": "1.3.14",
+    "typescript": "7.0.2"
   },
   "engines": {
     "bun": ">=1.1.0",
-    "node": ">=20"
+    "node": ">=22"
+  },
+  "overrides": {
+    "@hono/node-server": "2.0.11"
   }
 }

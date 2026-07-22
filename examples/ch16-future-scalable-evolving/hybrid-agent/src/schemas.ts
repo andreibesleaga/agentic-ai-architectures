@@ -10,7 +10,7 @@ import { z } from "zod";
 export const StepSchema = z.object({
   kind: z.enum(["tool", "exec"]),
   tool: z.string().optional(),
-  args: z.record(z.unknown()).optional(),
+  args: z.record(z.string(), z.unknown()).optional(),
   command: z.string().optional(),
 });
 

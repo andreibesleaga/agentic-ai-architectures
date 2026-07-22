@@ -9,17 +9,10 @@ const nextConfig: NextConfig = {
     "@customer-support/adapters",
     "@customer-support/infrastructure",
   ],
+  // Keep native/heavy server-only modules out of the bundle. This also avoids
+  // the better-sqlite3 "Critical dependency" bundler warning without a
+  // bundler-specific webpack override (Next 16 builds with Turbopack).
   serverExternalPackages: ["better-sqlite3", "@langchain/langgraph"],
-  webpack: (config, { isServer }) => {
-    if (isServer) {
-      // Suppress "Critical dependency" warning for better-sqlite3 (native module)
-      config.ignoreWarnings = [
-        ...(config.ignoreWarnings ?? []),
-        { module: /better-sqlite3/ },
-      ];
-    }
-    return config;
-  },
 };
 
 export default nextConfig;

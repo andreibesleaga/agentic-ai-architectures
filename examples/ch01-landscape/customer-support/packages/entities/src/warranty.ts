@@ -12,9 +12,11 @@ export interface WarrantyRecord {
   status: "active" | "expired" | "claimed";
 }
 
-export function isWarrantyValid(warranty: WarrantyRecord): boolean {
+export function isWarrantyValid(
+  warranty: WarrantyRecord,
+  now: Date = new Date()
+): boolean {
   if (warranty.status !== "active") return false;
-  const now = new Date();
   const expiry = new Date(warranty.expiryDate);
   return expiry > now;
 }

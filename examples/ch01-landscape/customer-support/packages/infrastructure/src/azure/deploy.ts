@@ -1,3 +1,4 @@
+// Illustrative reference module: shows the Azure Container Apps alternative deployment target; not wired into the default Next.js runtime. Kept for the book's teaching value.
 /**
  * Azure Container Apps deployment helper.
  *

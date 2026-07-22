@@ -2,7 +2,7 @@ import { z } from "zod";
 
 const configSchema = z.object({
   port: z.coerce.number().int().min(1).default(8080),
-  upstreamUrl: z.string().url().default("https://api.openai.com"),
+  upstreamUrl: z.url().default("https://api.openai.com"),
   upstreamApiKey: z.string().min(1, "UPSTREAM_API_KEY is required"),
   jwtSecret: z.string().min(1, "JWT_SECRET is required"),
   policyFile: z.string().default("./policies.yml"),
@@ -21,7 +21,7 @@ const configSchema = z.object({
 
   if (hasTlsKey !== hasTlsCert) {
     ctx.addIssue({
-      code: z.ZodIssueCode.custom,
+      code: "custom",
       message: "TLS_KEY_FILE and TLS_CERT_FILE must be set together",
       path: hasTlsKey ? ["tlsCertFile"] : ["tlsKeyFile"],
     });

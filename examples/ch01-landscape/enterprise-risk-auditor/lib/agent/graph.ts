@@ -1,4 +1,4 @@
-import { StateGraph, END } from '@langchain/langgraph';
+import { StateGraph, END, type BaseCheckpointSaver } from '@langchain/langgraph';
 import { AIMessage, BaseMessage } from '@langchain/core/messages';
 import { VendorRiskState } from '../types';
 import { researchNode, complianceNode, analysisNode, approvalGateNode } from './nodes';
@@ -11,9 +11,16 @@ function routeApproval(state: VendorRiskState): string {
   return END;
 }
 
-export const createRiskGraph = () => {
-  return new StateGraph<VendorRiskState>({
+// When a `checkpointer` is supplied the graph interrupts *after* the approval
+// gate, persists the audited state under the run's thread_id, and can later be
+// resumed with the CISO's decision without re-executing research/compliance/
+// analysis. Without a checkpointer the graph simply halts at END (used by unit
+// tests, which exercise routing without persistence).
+export const createRiskGraph = (checkpointer?: BaseCheckpointSaver) => {
+  const workflow = new StateGraph<VendorRiskState>({
     channels: {
+      // Reducer accumulates the per-node message deltas; nodes must return ONLY
+      // their new message(s), never the full history, or messages duplicate.
       messages: {
         value: (p: BaseMessage[], n: BaseMessage[]) => [...p, ...n],
         default: () => [],
@@ -32,19 +39,13 @@ export const createRiskGraph = () => {
     .addNode('compliance', complianceNode)
     .addNode('analyze', analysisNode)
     .addNode('approval_gate', approvalGateNode)
-    .addNode('finalize', async (state: VendorRiskState) => ({
+    .addNode('finalize', async () => ({
       status: 'complete' as const,
-      messages: [
-        ...state.messages,
-        new AIMessage('CISO approved. Final vendor risk report generated.'),
-      ],
+      messages: [new AIMessage('CISO approved. Final vendor risk report generated.')],
     }))
-    .addNode('reject', async (state: VendorRiskState) => ({
+    .addNode('reject', async () => ({
       status: 'rejected' as const,
-      messages: [
-        ...state.messages,
-        new AIMessage('CISO rejected. Vendor flagged for manual security review.'),
-      ],
+      messages: [new AIMessage('CISO rejected. Vendor flagged for manual security review.')],
     }))
     .setEntryPoint('research')
     .addEdge('research', 'compliance')
@@ -56,6 +57,9 @@ export const createRiskGraph = () => {
       [END]: END,
     })
     .addEdge('finalize', END)
-    .addEdge('reject', END)
-    .compile();
+    .addEdge('reject', END);
+
+  return checkpointer
+    ? workflow.compile({ checkpointer, interruptAfter: ['approval_gate'] })
+    : workflow.compile();
 };

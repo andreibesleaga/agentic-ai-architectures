@@ -3,7 +3,7 @@ import { CompletionRouter } from "../../../src/shared";
 import type {
   IMessagingDriver,
   MessagePayload,
-} from "../../../src/infrastructure/messaging/interfaces";
+} from "../../../src/application/ports/messaging";
 
 type SubscribeHandler = (payload: MessagePayload) => Promise<void>;
 

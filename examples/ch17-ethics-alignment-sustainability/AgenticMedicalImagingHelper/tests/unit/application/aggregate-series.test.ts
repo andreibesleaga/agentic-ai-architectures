@@ -5,7 +5,7 @@ import * as path from "path";
 import { aggregateSeriesUseCase } from "../../../src/application/aggregate-series.use-case.js";
 import type { GraphState, ImageAnalysis, SeriesSummary } from "../../../src/domain/types.js";
 import type { GeminiClient } from "../../../src/infrastructure/gemini-client.js";
-import { DISCLAIMER } from "../../../src/domain/types.js";
+import { makeImageAnalysis, makeSeriesSummary } from "../../helpers/fixtures.js";
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
@@ -31,41 +31,6 @@ function makeMockClient(synthesizeFn?: AnyMock): GeminiClient {
     synthesizeSeries: synthFn,
     analyzeEvolution: jest.fn() as AnyMock,
   } as unknown as GeminiClient;
-}
-
-function makeImageAnalysis(
-  imagePath: string,
-  seriesId: string,
-  status: "success" | "error" = "success"
-): ImageAnalysis {
-  return {
-    imagePath,
-    seriesId,
-    status,
-    modality: "CT",
-    anatomyRegion: "Chest",
-    findings: ["clear lungs"],
-    processedAt: new Date().toISOString(),
-    disclaimer: DISCLAIMER,
-  };
-}
-
-function makeSeriesSummary(seriesId: string): SeriesSummary {
-  return {
-    seriesId,
-    imageCount: 1,
-    successCount: 1,
-    failureCount: 0,
-    consistentFindings: ["clear lungs"],
-    discrepancies: [],
-    primaryDiagnosis: "Normal",
-    differentialDiagnoses: [],
-    confidenceLevel: "High",
-    textContextUsed: false,
-    report: `Report for ${seriesId}`,
-    processedAt: new Date().toISOString(),
-    disclaimer: DISCLAIMER,
-  };
 }
 
 // ─── Tests ───────────────────────────────────────────────────────────────────

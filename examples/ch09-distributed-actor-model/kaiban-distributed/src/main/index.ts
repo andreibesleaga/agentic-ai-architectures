@@ -5,7 +5,7 @@ import { initTelemetry } from "../infrastructure/telemetry/telemetry";
 import { loadConfig } from "./config";
 import { BullMQDriver } from "../infrastructure/messaging/bullmq-driver";
 import { KafkaDriver } from "../infrastructure/messaging/kafka-driver";
-import { type IMessagingDriver } from "../infrastructure/messaging/interfaces";
+import { type IMessagingDriver } from "../application/ports/messaging";
 import { AgentActor } from "../application/actor/AgentActor";
 import { A2AConnector } from "../infrastructure/federation/a2a-connector";
 import { GatewayApp } from "../adapters/gateway/GatewayApp";

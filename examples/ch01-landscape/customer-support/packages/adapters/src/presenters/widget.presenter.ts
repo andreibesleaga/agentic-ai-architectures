@@ -1,3 +1,4 @@
+// Illustrative reference module: part of the reference clean-architecture adapter layer; not wired into the default Next.js runtime (the app routes use a thinner inline path). Kept for the book's teaching value.
 /**
  * Widget Presenter — maps domain tool calls to CopilotKit widget rendering events.
  */

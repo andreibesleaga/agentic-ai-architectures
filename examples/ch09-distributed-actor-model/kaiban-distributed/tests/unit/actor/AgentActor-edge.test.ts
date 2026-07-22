@@ -13,7 +13,7 @@ import { AgentActor } from "../../../src/application/actor/AgentActor";
 import type {
   IMessagingDriver,
   MessagePayload,
-} from "../../../src/infrastructure/messaging/interfaces";
+} from "../../../src/application/ports/messaging";
 import type { ICircuitBreaker } from "../../../src/domain/security/circuit-breaker";
 
 // ── helpers ───────────────────────────────────────────────────────────

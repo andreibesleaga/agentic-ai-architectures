@@ -9,7 +9,7 @@ import { AgentActor } from "../../../src/application/actor/AgentActor";
 import type {
   IMessagingDriver,
   MessagePayload,
-} from "../../../src/infrastructure/messaging/interfaces";
+} from "../../../src/application/ports/messaging";
 
 function makeCapturingDriver(): {
   driver: IMessagingDriver;

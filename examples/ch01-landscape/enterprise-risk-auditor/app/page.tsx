@@ -11,6 +11,7 @@ function riskColor(score: number): string {
 export default function EVRADashboard() {
   const [url, setUrl] = useState('');
   const [result, setResult] = useState<VendorRiskState | null>(null);
+  const [threadId, setThreadId] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -23,8 +24,10 @@ export default function EVRADashboard() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ vendorUrl: url }),
       });
-      if (!res.ok) throw new Error(`Server error: ${res.status}`);
-      setResult(await res.json());
+      const data = (await res.json()) as VendorRiskState & { threadId?: string; error?: string };
+      if (!res.ok) throw new Error(data.error ?? `Server error: ${res.status}`);
+      setThreadId(data.threadId ?? null);
+      setResult(data);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Audit failed. Check your API keys.');
     } finally {
@@ -33,17 +36,18 @@ export default function EVRADashboard() {
   };
 
   const submitApproval = async (approved: boolean) => {
-    if (!result) return;
+    if (!result || !threadId) return;
     setLoading(true);
     setError(null);
     try {
       const res = await fetch('/api/approve', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ state: result, approved }),
+        body: JSON.stringify({ threadId, approved }),
       });
-      if (!res.ok) throw new Error(`Server error: ${res.status}`);
-      setResult(await res.json());
+      const data = (await res.json()) as VendorRiskState & { error?: string };
+      if (!res.ok) throw new Error(data.error ?? `Server error: ${res.status}`);
+      setResult(data);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Approval submission failed.');
     } finally {

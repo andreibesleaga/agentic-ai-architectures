@@ -8,8 +8,8 @@
  * handler so the board sees IDLE → EXECUTING → DONE transitions in real-time.
  */
 import { Redis } from "ioredis";
-import type { MessagePayload } from "../../infrastructure/messaging/interfaces";
-import { STATE_CHANNEL } from "../../infrastructure/messaging/channels";
+import type { MessagePayload } from "../../application/ports/messaging";
+import { STATE_CHANNEL } from "../../application/ports/channels";
 import { wrapSigned } from "../../infrastructure/security/channel-signing";
 
 export interface AgentInfo {

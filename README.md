@@ -1,71 +1,81 @@
-# Agentic AI Architectures
+# Agentic AI Architectures — `updates` branch
 
-> **📘 This repository accompanies the Wiley book *Agentic AI Architectures* (2026).**
-> While the printed text aligns with stable core design patterns, this repository is
-> actively maintained to track ecosystem upgrades. Every dependency in this `main`
-> branch is **locked to an exact version** so the code clones, compiles, and runs
-> exactly as it was tested for print. Check the
-> [`updates`](https://github.com/andreibesleaga/agentic-ai-architectures/tree/updates)
-> branch for modern framework adaptations.
+> **📘 Companion code for the Wiley book *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript* (Andrei Besleaga, 2026).**
+>
+> **You are on the `updates` branch.** This branch tracks the ecosystem forward: latest-stable
+> dependencies, TypeScript 7 (where the toolchain supports it), and a Node 24 LTS baseline. It keeps
+> the *same examples and patterns as the book* — only the dependency versions and a few quality fixes
+> differ. For code that matches the **printed book exactly**, use the
+> [`main`](https://github.com/andreibesleaga/agentic-ai-architectures/tree/main) branch (tag `v0.1`).
+>
+> See [What differs from `main`](#what-differs-from-main) below and [`CHANGELOG.md`](./CHANGELOG.md) for the full change list.
 
-## Multi-Agent System Patterns with TypeScript
-
-Public supporting code for the book *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript* by Andrei Besleaga, to be published in 2026.
-
-Every example sits in its own folder under [`examples/`](./examples/), keyed to the chapter it accompanies. Each chapter has a README that explains what the example teaches and how to run it; theory chapters (3, 10, 17) carry a pattern dictionary or methodology README that summarises the chapter and points to related runnables in adjacent chapters.
+Public supporting code for the book. Every example lives in its own folder under [`examples/`](./examples/), keyed to the chapter it accompanies. Each chapter has a README explaining what the example teaches and how to run it.
 
 ## Quick map
 
 | Ch | Folder | Runnable | Stack / runtime |
 | -- | ------ | -------- | --------------- |
-| 1  | [`ch01-landscape`](examples/ch01-landscape/) | 3 sub-projects: `eco-pharma-redesigner`, `enterprise-risk-auditor`, `customer-support` | Bun + Vercel AI SDK · Next.js 15 + LangGraph.js · pnpm |
+| 1  | [`ch01-landscape`](examples/ch01-landscape/) | 3 sub-projects: `eco-pharma-redesigner`, `enterprise-risk-auditor`, `customer-support` | Bun + Vercel AI SDK · Next.js + LangGraph.js · pnpm + Turborepo |
 | 2  | [`ch02-environment`](examples/ch02-environment/) | Top-level pnpm + Turborepo workspace | Dev Container · Ollama · Continue YAML config |
-| 3  | [`ch03-agentic-patterns`](examples/ch03-agentic-patterns/) | Theory | README |
+| 3  | [`ch03-agentic-patterns`](examples/ch03-agentic-patterns/) | Theory + `patterns-sampler` (8 pattern demos) | README + Bun + `openai` via OpenRouter |
 | 4  | [`ch04-agentic-shift`](examples/ch04-agentic-shift/) | `research-loop` | Node + tsx + Anthropic SDK |
 | 5  | [`ch05-agentic-data`](examples/ch05-agentic-data/) | `memory-data` | Node + tsx + vitest + Vercel AI SDK + Zod + Valibot |
 | 6  | [`ch06-memory-patterns`](examples/ch06-memory-patterns/) | `experience-buffer` | Bun + Zod (SumTree + JSON persistence) |
-| 7  | [`ch07-reasoning-decision-patterns`](examples/ch07-reasoning-decision-patterns/) | `validation-reasoning-loop` | Bun + Zod (workspace dep on Ch 6 buffer) + optional OpenRouter |
+| 7  | [`ch07-reasoning-decision-patterns`](examples/ch07-reasoning-decision-patterns/) | `validation-reasoning-loop` | Bun + Zod (vendored copy of the Ch 6 buffer) + optional OpenRouter |
 | 8  | [`ch08-kanban-pattern`](examples/ch08-kanban-pattern/) | `multi-agent-etl` | KaibanJS playground + Node + tsx CLI variant |
-| 9  | [`ch09-distributed-actor-model`](examples/ch09-distributed-actor-model/) | `kaiban-distributed` (Global Research Swarm) | Node + Redis + BullMQ + Docker Compose + Kubernetes |
-| 10 | [`ch10-team-archetypes`](examples/ch10-team-archetypes/) | Theory | README |
+| 9  | [`ch09-distributed-actor-model`](examples/ch09-distributed-actor-model/) | `kaiban-distributed` (Global Research Swarm) | Node + Redis + BullMQ + Kafka + Docker Compose + Kubernetes |
+| 10 | [`ch10-team-archetypes`](examples/ch10-team-archetypes/) | Theory + `archetype-arena` (4 topologies + metrics compare) | README + Bun + `openai` via OpenRouter |
 | 11 | [`ch11-a2a-protocol`](examples/ch11-a2a-protocol/) | `concierge-vendor` | Node stdlib only (`node:http` + native `fetch`) |
 | 12 | [`ch12-mcp-protocol`](examples/ch12-mcp-protocol/) | `enterprise-telemetry` | Bun + `@modelcontextprotocol/sdk` |
 | 13 | [`ch13-advanced-agentic`](examples/ch13-advanced-agentic/) | `personal-agent` | Bun + Anthropic SDK + MCP filesystem + grammY (Telegram + CLI channels) |
-| 14 | [`ch14-observability-testing-economics`](examples/ch14-observability-testing-economics/) | `observable-agent` | Bun + OpenRouter + OpenTelemetry (ReAct + OTel + hard guardrails + circuit breaker + verifier) |
+| 14 | [`ch14-observability-testing-economics`](examples/ch14-observability-testing-economics/) | `observable-agent` | Bun + OpenRouter + OpenTelemetry (ReAct + OTel + guardrails + circuit breaker + verifier) |
 | 15 | [`ch15-governance`](examples/ch15-governance/) | `compliance-proxy` | Node + Fastify + JWT + YAML policy engine |
 | 16 | [`ch16-future-scalable-evolving`](examples/ch16-future-scalable-evolving/) | `hybrid-agent` | Bun + OpenRouter + Docker + kind + kubectl (three-tier tests: offline / live API / full E2E) |
-| 17 | [`ch17-ethics-alignment-sustainability`](examples/ch17-ethics-alignment-sustainability/) |  Theory | README |
+| 17 | [`ch17-ethics-alignment-sustainability`](examples/ch17-ethics-alignment-sustainability/) | Theory + `AgenticMedicalImagingHelper` | README + LangGraph.js + Gemini Vision |
 
-## Three runtime styles — why the mix
+## Runtime styles — why the mix
 
-Different chapters teach different stacks on purpose. You don't need every toolchain to read the book; pick the chapter you care about and use what its README asks for.
+Different chapters teach different stacks on purpose. You don't need every toolchain; pick the chapter you care about and use what its README asks for.
 
-- **Bun** (Chs 6, 7, 12, 13) — native TypeScript, built-in test runner, zero build step. Used for the smallest, most-recent examples.
-- **Node + tsx** (Chs 4, 5, 8, 9, 11, 15) — wider familiarity, more existing tooling. Used where third-party SDKs or vitest are central.
+- **Bun** (Chs 1 eco-pharma, 3, 6, 7, 10, 12, 13, 14, 16) — native TypeScript, built-in test runner, zero build step.
+- **Node + tsx / vitest** (Chs 4, 5, 8, 9, 11, 15, 17) — wider familiarity; used where third-party SDKs or vitest are central.
 - **pnpm + Turborepo workspace** (Chs 1 customer-support, 2) — used where the chapter demonstrates a real monorepo / production deploy shape.
 
 ## Conventions across the folders
 
-- Every example folder has its own `README.md` with how-to-run + tests; chapter-level READMEs are short pointers.
-- Theory chapters (3, 17) keep a longer pattern-dictionary style README — those *are* the deliverable.
-- Tests live next to source under each example. Where applicable, an `OPENROUTER_API_KEY` is optional with a deterministic offline fallback so CI tests stay green without an API key.
-- Cross-chapter composition is visible in `package.json` — e.g. Ch 7's loop declares `"@book/ch06-experience-buffer": "file:../../ch06-memory-patterns/experience-buffer"` so the dependency on the Ch 6 buffer is explicit.
+- Every example folder has its own `README.md` (how to run + tests) and a `docs/PRODUCT.md` product-design map.
+- Theory chapters (3, 10, 17) pair a condensed pattern-dictionary README with a minimal runnable sampler / bonus project.
+- Tests live next to source. Where applicable an API key is optional with a deterministic offline fallback, so the default suites stay green with no key.
+- Cross-chapter composition is shown by **vendoring** — e.g. Ch 7 keeps a byte-identical copy of the Ch 6 experience buffer in its own `src/buffer.ts`, so each example stays self-contained.
 
-## Status
+## What differs from `main`
 
-The repository is the active companion code for the book. Chapters 3, 10, and 17 are theory chapters and ship pattern-dictionary / methodology READMEs that summarise the chapter, PRODUCT.md for product design map, and link the relevant runnables in adjacent chapters; all other chapters ship at least one runnable example.
+`main` is the **print-locked** companion code (tag `v0.1`): the exact dependency versions the book was written and tested against (TypeScript 5.9.3), plus only the high/critical security & correctness fixes from the July 2026 audit. `updates` (this branch) carries the full forward-port. Nothing here changes the book's teaching content — same chapters, same examples, same patterns.
+
+| | `main` (tag `v0.1`) | `updates` (this branch) |
+| --- | --- | --- |
+| **Dependencies** | Exact as-printed pins | Latest-stable (Next 16, AI SDK v7, LangGraph.js 1.x, zod 4, MCP SDK, `@google/genai`, Fastify, better-sqlite3 13, …) |
+| **TypeScript** | 5.9.3 everywhere | **7.0.2** on 13 projects; **5.9.3** on 5 whose toolchains don't yet support TS 7 (ch01 customer-support & risk-auditor — Next's embedded checker; ch02 & ch09 — `typescript-eslint` caps `<6.1.0`; ch17 — `ts-jest` caps `<6`) |
+| **Node baseline** | ≥ 20 | Node 24 LTS; `engines` ≥ 22 across all projects |
+| **Security advisories** | Critical/high fixed (incl. the Next.js RCE) | Critical/high fixed; residual items are transitive-only (tracked in `CHANGELOG.md`) |
+| **Extra runnables** | ch3/ch10 theory + samplers, in-code pattern schemas | Same, on the modernized stack |
+| **Book fidelity** | Matches the printed listings | Same examples; a handful of one-line listing deltas (e.g. zod 4 `z.record(key, value)`) noted in the book's `Corrections` log |
+
+Full details: [`CHANGELOG.md`](./CHANGELOG.md).
 
 ## Verified build baseline
 
-Every example was last installed from a clean tree and verified on the toolchain below. Every dependency is locked to an exact version (no `^`/`~`) and each project commits exactly one lockfile, so a clone reproduces this baseline. Use a matching or newer runtime; node-using projects carry a `.nvmrc`.
+Every example was installed from a clean tree and verified on the toolchain below. Each project commits exactly one lockfile, so a clone reproduces this baseline. Use a matching or newer runtime; node-using projects carry a `.nvmrc`.
 
 | Tool | Version tested | Notes |
 | ---- | -------------- | ----- |
-| Node.js | 24.13.0 | LTS ≥ 20 required (`engines` + `.nvmrc`); `customer-support` pins Node 22 for prebuilt `better-sqlite3` |
-| Bun | 1.3.7 | Chapters 1 (eco-pharma), 6, 7, 12, 13, 14, 16 |
-| pnpm | 10.33 | Chapter 1 (customer-support) and Chapter 2 workspaces |
+| Node.js | 24.18.0 | LTS; `engines` require ≥ 22 across all projects; `.nvmrc` pins 24 |
+| Bun | 1.3.14 | Chapters 1 (eco-pharma), 3, 6, 7, 10, 12, 13, 14, 16 |
+| pnpm | 10.34 | Chapters 1 (customer-support) and 2 workspaces |
+| TypeScript | 7.0.2 (13 projects) / 5.9.3 (5) | See [What differs from `main`](#what-differs-from-main) for the five-project split and why |
 
-_Last full audit: 2026-05-22 — all unit/integration suites pass; Chapter 9 Docker E2E (Redis/Kafka/security) green._
+_Last full audit + modernization: 2026-07-22 — all 18 runnable projects pass their offline suites keyless from clean installs under Node 24 (~1,300 tests incl. Chapter 9's 751 at 100% coverage); the LLM scenarios were exercised live against real provider keys. Chapter 9 Docker E2E (Redis/Kafka/security) last verified green 2026-05-22._
 
 ## License
 

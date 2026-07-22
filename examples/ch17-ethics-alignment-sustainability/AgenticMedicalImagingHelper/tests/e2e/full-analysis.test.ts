@@ -22,12 +22,17 @@ import { runMedicalImagingAgent } from "../../src/adapters/langgraph-agent.js";
 import { scanInputDirectory } from "../../src/infrastructure/file-scanner.js";
 import { writeReports } from "../../src/infrastructure/report-writer.js";
 import {
-  DISCLAIMER,
   type ImageAnalysis,
   type SeriesSummary,
   type TemporalAnalysis,
 } from "../../src/domain/types.js";
 import type { GeminiClient } from "../../src/infrastructure/gemini-client.js";
+import {
+  makeImageAnalysis,
+  makeSeriesSummary,
+  makeTemporal,
+  walk,
+} from "../helpers/fixtures.js";
 
 // ─── Mock builders ───────────────────────────────────────────────────────────
 
@@ -39,67 +44,6 @@ interface ClientMocks {
   analyzeImage: AnyMock;
   synthesizeSeries: AnyMock;
   analyzeEvolution: AnyMock;
-}
-
-function makeImageAnalysis(
-  imagePath: string,
-  seriesId: string,
-  overrides: Partial<ImageAnalysis> = {}
-): ImageAnalysis {
-  return {
-    imagePath,
-    seriesId,
-    status: "success",
-    modality: "X-ray",
-    anatomyRegion: "Chest",
-    quality: "Good",
-    findings: ["Normal lung fields", "No acute abnormalities"],
-    abnormalities: [],
-    summary: "Routine chest x-ray, no abnormalities visualised.",
-    rawResponse: "### 1. Image Type & Region\nModality: X-ray\n### 4. Patient-Friendly Explanation\nLooks clear.",
-    processedAt: new Date().toISOString(),
-    disclaimer: DISCLAIMER,
-    ...overrides,
-  };
-}
-
-function makeSeriesSummary(
-  seriesId: string,
-  overrides: Partial<SeriesSummary> = {}
-): SeriesSummary {
-  return {
-    seriesId,
-    imageCount: 1,
-    successCount: 1,
-    failureCount: 0,
-    consistentFindings: ["Normal lung fields"],
-    discrepancies: [],
-    primaryDiagnosis: "Normal",
-    differentialDiagnoses: [],
-    confidenceLevel: "High",
-    textContextUsed: false,
-    report: `# Series ${seriesId}\n\nRoutine.`,
-    processedAt: new Date().toISOString(),
-    disclaimer: DISCLAIMER,
-    ...overrides,
-  };
-}
-
-function makeTemporal(
-  overrides: Partial<TemporalAnalysis> = {}
-): TemporalAnalysis {
-  return {
-    seriesCount: 1,
-    seriesIds: ["series_1"],
-    progression: "SingleSeries",
-    trends: [],
-    forecastedEvolution: "Only one series available; no temporal trend.",
-    treatmentRecommendations: [],
-    combinedReport: "# Combined diagnostic report\n\nSingle series, no trend.",
-    processedAt: new Date().toISOString(),
-    disclaimer: DISCLAIMER,
-    ...overrides,
-  };
 }
 
 function buildMockClient(): ClientMocks {
@@ -491,19 +435,8 @@ describe("E2E — full pipeline against tmp directories", () => {
     it("every JSON output file carries a non-empty `disclaimer` field", async () => {
       await runPipeline(inputDir, outputDir, mocks);
 
-      async function* walkJson(root: string): AsyncGenerator<string> {
-        for (const entry of await fs.readdir(root, { withFileTypes: true })) {
-          const full = path.join(root, entry.name);
-          if (entry.isDirectory()) {
-            yield* walkJson(full);
-          } else if (entry.name.endsWith(".json")) {
-            yield full;
-          }
-        }
-      }
-
       let count = 0;
-      for await (const file of walkJson(outputDir)) {
+      for await (const file of walk(outputDir, ".json")) {
         count++;
         const parsed = await readJson<{ disclaimer?: string }>(file);
         expect(parsed.disclaimer && parsed.disclaimer.length > 0).toBe(true);
@@ -514,19 +447,8 @@ describe("E2E — full pipeline against tmp directories", () => {
     it("every Markdown output file contains the phrase 'educational' (case-insensitive)", async () => {
       await runPipeline(inputDir, outputDir, mocks);
 
-      async function* walkMd(root: string): AsyncGenerator<string> {
-        for (const entry of await fs.readdir(root, { withFileTypes: true })) {
-          const full = path.join(root, entry.name);
-          if (entry.isDirectory()) {
-            yield* walkMd(full);
-          } else if (entry.name.endsWith(".md")) {
-            yield full;
-          }
-        }
-      }
-
       let count = 0;
-      for await (const file of walkMd(outputDir)) {
+      for await (const file of walk(outputDir, ".md")) {
         count++;
         const text = await fs.readFile(file, "utf-8");
         expect(text.toLowerCase()).toContain("educational");

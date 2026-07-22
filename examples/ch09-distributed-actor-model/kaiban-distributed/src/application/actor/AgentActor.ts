@@ -2,11 +2,11 @@ import { createHash } from "crypto";
 import {
   IMessagingDriver,
   MessagePayload,
-} from "../../infrastructure/messaging/interfaces";
+} from "../ports/messaging";
 import {
   COMPLETED_CHANNEL,
   DLQ_CHANNEL,
-} from "../../infrastructure/messaging/channels";
+} from "../ports/channels";
 import type { ISemanticFirewall } from "../../domain/security/semantic-firewall";
 import type { ICircuitBreaker } from "../../domain/security/circuit-breaker";
 

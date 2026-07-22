@@ -126,7 +126,7 @@ Covers schemas, orchestrator (happy + budget cap + iter cap + schema reject), re
 # In one shell:
 bun run mcp                                                     # starts the MCP server on :8080
 # In another:
-OPENROUTER_API_KEY=sk-or-... bun run dev "Call query_orders with customerId 00000000-0000-0000-0000-000000000001, limit 3. Return done."
+OPENROUTER_API_KEY=sk-or-... bun run dev "Call query_orders with customerId 00000000-0000-4000-8000-000000000001, limit 3. Return done."
 # Or the dedicated live test:
 OPENROUTER_API_KEY=sk-or-... bun run test:live
 ```

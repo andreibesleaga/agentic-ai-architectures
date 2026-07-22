@@ -78,7 +78,11 @@ function buildMedicalImagingGraph(geminiClient: GeminiClient, options: AnalyzeOp
       }
     }
 
-    // Fan-out: concurrent image analysis limited by options.concurrency
+    // Fan-out: concurrent image analysis limited by options.concurrency.
+    // Each task delegates to analyzeImageUseCase, keeping the clean-architecture
+    // application layer symmetric with aggregateSeries / analyzeEvolution.
+    // The GeminiClient.analyzeImage port never throws (errors become
+    // status="error" results), so the use-case likewise never throws.
     const imageResults = await Promise.all(
       tasks.map(({ imagePath, seriesId }) =>
         limit(() => analyzeImageUseCase(imagePath, seriesId, geminiClient))

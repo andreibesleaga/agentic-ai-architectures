@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { DistributedStateMiddleware } from "../../../src/adapters/state/distributedMiddleware";
-import { MessagePayload } from "../../../src/infrastructure/messaging/interfaces";
+import { MessagePayload } from "../../../src/application/ports/messaging";
 
 const mockRedis = {
   publish: vi.fn().mockResolvedValue(undefined),

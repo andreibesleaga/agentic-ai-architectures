@@ -1,5 +1,4 @@
-import { generateObject, embed } from 'ai';
-import { openai } from '@ai-sdk/openai';
+import { embedText, generateStructuredObject } from '../llm.js';
 import { randomUUID } from 'crypto';
 import {
   ResearchBriefSchema,
@@ -33,11 +32,7 @@ export async function ingestTopic(topic: string): Promise<NormalizedIngestionRes
  * Used to store and retrieve memories from HybridMemoryVault (ch05 5.4).
  */
 export async function getEmbedding(text: string): Promise<number[]> {
-  const { embedding } = await embed({
-    model: openai.embedding('text-embedding-3-small'),
-    value: text
-  });
-  return embedding;
+  return embedText(text);
 }
 
 function buildTelemetryEvent(
@@ -83,11 +78,10 @@ export async function researchTopic(topic: string): Promise<ResearchResult> {
   telemetry.push(buildTelemetryEvent('TOOL_INVOKED', Date.now() - pipelineStart));
   const llmStart = Date.now();
 
-  const { object, usage } = await generateObject({
-    model: openai('gpt-4o-mini'),
-    schema: ResearchBriefSchema,
-    prompt: `You are a research assistant. Produce a concise, accurate research brief about the following topic: "${topic}". Be factual and specific.`
-  });
+  const { object, usage } = await generateStructuredObject(
+    ResearchBriefSchema,
+    `You are a research assistant. Produce a concise, accurate research brief about the following topic: "${topic}". Be factual and specific.`
+  );
 
   const llmLatency = Date.now() - llmStart;
 

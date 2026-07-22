@@ -35,20 +35,28 @@ program
   .argument("<inputDir>", "Path to the input directory containing series sub-folders")
   .argument("[outputDir]", "Path to the output directory (default: ./output)")
   .option("-s, --series <ids...>", "Only process specified series IDs")
-  .option("-c, --concurrency <n>", "Max parallel Gemini API calls", "5")
+  .option(
+    "-c, --concurrency <n>",
+    "Max parallel Gemini API calls",
+    process.env.MAX_CONCURRENCY ?? "5"
+  )
   .option("-v, --verbose", "Print progress information to stderr", false)
-  .action(async (inputDirArg: string, outputDirArg: string | undefined, opts: {
-    series?: string[];
-    concurrency: string;
-    verbose: boolean;
-  }) => {
-    const exitCode = await runAnalyze(inputDirArg, outputDirArg, opts);
-    process.exit(exitCode);
-  });
+  .action(
+    async (
+      inputDirArg: string,
+      outputDirArg: string | undefined,
+      opts: {
+        series?: string[];
+        concurrency: string;
+        verbose: boolean;
+      }
+    ) => {
+      const exitCode = await runAnalyze(inputDirArg, outputDirArg, opts);
+      process.exit(exitCode);
+    }
+  );
 
 program.parseAsync(process.argv).catch((err: unknown) => {
-  process.stderr.write(
-    `Unexpected error: ${err instanceof Error ? err.message : String(err)}\n`
-  );
+  process.stderr.write(`Unexpected error: ${err instanceof Error ? err.message : String(err)}\n`);
   process.exit(99);
 });

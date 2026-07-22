@@ -2,7 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { loadCheckpoint, saveCheckpoint } from "./checkpoint.js";
 import { WEB_SEARCH_TOOL, WebSearchInput, webSearch } from "./tools.js";
 
-// Namespace-style access — SDK 0.51.0 exposes message types via `Anthropic.Messages.*`
+// Namespace-style access — the SDK exposes message types via `Anthropic.Messages.*`
 // rather than the deep subpath `@anthropic-ai/sdk/resources/messages.js`, whose
 // re-export at `./messages/index.js` is missing from the installed tarball.
 type ToolUseBlock = Anthropic.Messages.ToolUseBlock;
@@ -12,14 +12,64 @@ type TextBlock = Anthropic.Messages.TextBlock;
 export const MAX_ITER = 6;
 const MODEL = process.env.MODEL ?? "claude-sonnet-4-6";
 
-// Exported for testing — tests pass a mock client instead of hitting the real API.
-export let client = new Anthropic();
-export function _setClient(c: Anthropic) {
-  client = c;
+/**
+ * Minimal surface `runLoop` needs from the Anthropic SDK. Depending on this
+ * interface (rather than the concrete `Anthropic` class) lets tests inject a
+ * plain object mock without constructing the real client.
+ */
+export interface ChatClient {
+  messages: {
+    create(
+      params: Anthropic.Messages.MessageCreateParamsNonStreaming
+    ): Promise<Anthropic.Messages.Message>;
+  };
+}
+
+/**
+ * Factory/injectable client seam.
+ *
+ * The real `Anthropic` SDK is never constructed at import time — that would
+ * eagerly touch `ANTHROPIC_API_KEY` and other environment state just from
+ * `import "./loop.js"`, which is both surprising and untestable offline.
+ * Instead:
+ *   - `getClient()` lazily builds (and memoizes) a real client on first use.
+ *   - `setClient()` lets tests (or callers) inject a fake/mocked client.
+ *   - `resetClient()` clears the override, forcing the next `getClient()`
+ *     call to lazily construct fresh (mainly useful for test teardown).
+ */
+let clientOverride: ChatClient | undefined;
+let lazyClient: ChatClient | undefined;
+
+export function getClient(): ChatClient {
+  if (clientOverride) return clientOverride;
+  if (!lazyClient) lazyClient = new Anthropic();
+  return lazyClient;
+}
+
+export function setClient(c: ChatClient): void {
+  clientOverride = c;
+}
+
+export function resetClient(): void {
+  clientOverride = undefined;
+  lazyClient = undefined;
+}
+
+// Injectable clock seam — defaults to the wall clock, but tests (or callers
+// who want silent/deterministic output) can swap it so `log()` never touches
+// `Date.now()` and console output is reproducible offline.
+let clock: () => number = Date.now;
+
+export function setClock(fn: () => number): void {
+  clock = fn;
+}
+
+export function resetClock(): void {
+  clock = Date.now;
 }
 
 function log(tag: string, body: string) {
-  const ts = new Date().toISOString().substring(11, 19);
+  const ts = new Date(clock()).toISOString().substring(11, 19);
   console.log(`[${ts}] ${tag.padEnd(12)} ${body}`);
 }
 
@@ -53,7 +103,7 @@ export async function runLoop(
   }
 
   while (state.iter < MAX_ITER) {
-    const response = await client.messages.create({
+    const response = await getClient().messages.create({
       model: MODEL,
       max_tokens: 1024,
       tools: [WEB_SEARCH_TOOL],
@@ -97,7 +147,7 @@ export async function runLoop(
   }
 
   log("CEILING", `max iterations (${MAX_ITER}) reached; requesting best-effort answer`);
-  const final = await client.messages.create({
+  const final = await getClient().messages.create({
     model: MODEL,
     max_tokens: 1024,
     messages: [

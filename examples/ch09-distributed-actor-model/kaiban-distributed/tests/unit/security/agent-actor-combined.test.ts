@@ -6,7 +6,7 @@ import {
 import type {
   IMessagingDriver,
   MessagePayload,
-} from "../../../src/infrastructure/messaging/interfaces";
+} from "../../../src/application/ports/messaging";
 import type { ISemanticFirewall } from "../../../src/domain/security/semantic-firewall";
 import type { ICircuitBreaker } from "../../../src/domain/security/circuit-breaker";
 

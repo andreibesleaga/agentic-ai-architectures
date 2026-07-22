@@ -3,7 +3,7 @@
  */
 import { TriageResultSchema, type Domain } from "@customer-support/contracts";
 import type { LlmGateway } from "../types.js";
-import type { LanguageModelV1 } from "ai";
+import type { LanguageModelV4 } from "@ai-sdk/provider";
 
 const TRIAGE_SYSTEM_PROMPT = `You are a customer support triage agent for a consumer electronics company.
 
@@ -18,7 +18,7 @@ Respond with the domain classification, a confidence score (0-1), and a brief su
 export async function triageMessage(
   message: string,
   llm: LlmGateway,
-  model: LanguageModelV1
+  model: LanguageModelV4
 ): Promise<{ domain: Domain; confidence: number; summary: string }> {
   const result = await llm.generateStructured({
     model,

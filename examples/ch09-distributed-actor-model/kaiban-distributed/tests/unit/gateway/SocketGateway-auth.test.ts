@@ -180,15 +180,21 @@ describe("SocketGateway — JWT auth middleware", () => {
     });
 
     it("stores exp in socket.data for expiry enforcement", () => {
-      const sg = getGateway();
-      sg.initialize();
-      const token = makeToken();
-      const socket = makeMockSocket({ token });
-      capturedUseMiddleware!(socket, vi.fn());
-      expect(typeof socket.data["exp"]).toBe("number");
-      expect(socket.data["exp"] as number).toBeGreaterThan(
-        Math.floor(Date.now() / 1000),
-      );
+      // Fixed clock → exp is deterministic (iat + 3600) instead of wall-clock-bound.
+      vi.useFakeTimers();
+      vi.setSystemTime(new Date("2026-01-01T00:00:00.000Z"));
+      try {
+        const now = Math.floor(Date.now() / 1000);
+        const sg = getGateway();
+        sg.initialize();
+        const token = makeToken(); // default expiresIn = 3600
+        const socket = makeMockSocket({ token });
+        capturedUseMiddleware!(socket, vi.fn());
+        expect(typeof socket.data["exp"]).toBe("number");
+        expect(socket.data["exp"] as number).toBe(now + 3600);
+      } finally {
+        vi.useRealTimers();
+      }
     });
   });
 

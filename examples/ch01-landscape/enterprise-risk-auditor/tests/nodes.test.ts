@@ -15,14 +15,11 @@ vi.mock('../lib/services/compliance', () => ({
   ]),
 }));
 
-vi.mock('ai', () => ({
-  generateText: vi.fn().mockResolvedValue({
-    text: 'Risk Score: 72. The vendor has moderate exposure due to unclear MFA documentation.',
+vi.mock('../lib/services/scorer', () => ({
+  scoreVendorRisk: vi.fn().mockResolvedValue({
+    score: 72,
+    rationale: 'Moderate exposure due to unclear MFA documentation.',
   }),
-}));
-
-vi.mock('@ai-sdk/openai', () => ({
-  openai: vi.fn().mockReturnValue('mock-model'),
 }));
 
 import {
@@ -50,9 +47,11 @@ describe('researchNode', () => {
     expect(result.status).toBe('rag_check');
   });
 
-  it('appends a message to the messages array', async () => {
+  it('returns ONLY its own message delta (exactly one message, not the history)', async () => {
     const result = await researchNode(baseState);
-    expect(result.messages!.length).toBeGreaterThan(0);
+    // baseState already has 1 message; a delta-returning node must NOT echo it back.
+    expect(result.messages).toHaveLength(1);
+    expect(result.messages![0].content).toContain('acme.com');
   });
 });
 
@@ -63,10 +62,15 @@ describe('complianceNode', () => {
     expect(result.complianceGaps).toHaveLength(1);
     expect(result.status).toBe('analyzing');
   });
+
+  it('returns exactly one message delta', async () => {
+    const result = await complianceNode({ ...baseState, securityData: 'MFA supported.' });
+    expect(result.messages).toHaveLength(1);
+  });
 });
 
 describe('analysisNode', () => {
-  it('extracts numeric risk score 72 from LLM text', async () => {
+  it('uses the structured score from the scorer service', async () => {
     const state = {
       ...baseState,
       complianceGaps: ['MFA unclear'],
@@ -74,16 +78,13 @@ describe('analysisNode', () => {
     };
     const result = await analysisNode(state);
     expect(result.riskScore).toBe(72);
-    expect(result.status).toBe('complete');
+    expect(result.status).toBe('analyzing');
   });
 
-  it('clamps score to 0–100 range', async () => {
-    const { generateText } = await import('ai');
-    (generateText as ReturnType<typeof vi.fn>).mockResolvedValueOnce({
-      text: 'Risk Score: 999 — extreme risk.',
-    });
+  it('returns exactly one message delta containing the score', async () => {
     const result = await analysisNode({ ...baseState, complianceGaps: [], breachNews: '' });
-    expect(result.riskScore).toBeLessThanOrEqual(100);
+    expect(result.messages).toHaveLength(1);
+    expect(result.messages![0].content).toContain('72');
   });
 });
 
@@ -94,10 +95,10 @@ describe('approvalGateNode', () => {
     expect(result.status).toBe('awaiting_approval');
   });
 
-  it('includes the risk score in the message', async () => {
+  it('returns exactly one message delta that includes the risk score', async () => {
     const state = { ...baseState, riskScore: 72, status: 'complete' as const };
     const result = await approvalGateNode(state);
-    const lastMsg = result.messages![result.messages!.length - 1];
-    expect(lastMsg.content).toContain('72');
+    expect(result.messages).toHaveLength(1);
+    expect(result.messages![0].content).toContain('72');
   });
 });

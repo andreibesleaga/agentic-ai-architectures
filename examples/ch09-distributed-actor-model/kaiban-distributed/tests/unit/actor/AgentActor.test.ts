@@ -3,7 +3,7 @@ import { AgentActor } from "../../../src/application/actor/AgentActor";
 import {
   IMessagingDriver,
   MessagePayload,
-} from "../../../src/infrastructure/messaging/interfaces";
+} from "../../../src/application/ports/messaging";
 
 function makeMockDriver(): IMessagingDriver {
   return {

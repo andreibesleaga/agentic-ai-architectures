@@ -126,7 +126,7 @@ maybe("Tier-3 E2E — full hybrid on a real kind cluster", () => {
     // pipeline always emits a typed Result", not "the LLM always succeeds").
     // We just need the run.sh harness itself to complete.
     const r = await sh(
-      "bash scripts/e2e/run.sh 'Call the query_orders MCP tool with customerId 00000000-0000-0000-0000-000000000001 and limit 3. Return done.'",
+      "bash scripts/e2e/run.sh 'Call the query_orders MCP tool with customerId 00000000-0000-4000-8000-000000000001 and limit 3. Return done.'",
     );
     // The Job's logs must contain the orchestrator's Result JSON.
     const m = r.stdout.match(

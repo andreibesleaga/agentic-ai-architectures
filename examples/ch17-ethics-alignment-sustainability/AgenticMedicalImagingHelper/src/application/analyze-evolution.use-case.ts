@@ -2,17 +2,16 @@ import type { GraphState, TemporalAnalysis } from "../domain/types.js";
 import type { GeminiClient } from "../infrastructure/gemini-client.js";
 
 /**
- * Analyze temporal evolution across all series summaries.
- * Passes the optional root-level text context to the Gemini client.
+ * Application-layer adapter for the temporal-evolution step: it projects the
+ * LangGraph {@link GraphState} down to the two inputs the Gemini port needs
+ * (the per-series summaries and the optional root-level text context) and
+ * delegates. This mapping — not a pure pass-through — is why the layer earns
+ * its place: the graph node stays free of state-shape knowledge.
  */
 export async function analyzeEvolutionUseCase(
   state: GraphState,
   geminiClient: GeminiClient
 ): Promise<TemporalAnalysis> {
-  const { seriesResults } = state;
-
-  // Root context may be injected as an optional extension field
-  const rootContextText = (state as GraphState & { rootContextText?: string }).rootContextText;
-
+  const { seriesResults, rootContextText } = state;
   return geminiClient.analyzeEvolution(seriesResults, rootContextText);
 }

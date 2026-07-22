@@ -3,7 +3,7 @@
  * Uses the free model router by default.
  */
 import { createOpenAI } from "@ai-sdk/openai";
-import type { LanguageModelV1 } from "@ai-sdk/provider";
+import type { LanguageModelV4 } from "@ai-sdk/provider";
 
 const apiKey = process.env.OPENROUTER_API_KEY;
 if (!apiKey) {
@@ -20,9 +20,9 @@ export const openrouter = createOpenAI({
 });
 
 /** Free model for triage and lightweight tasks */
-export const freeModel: LanguageModelV1 = openrouter("openrouter/auto");
+export const freeModel: LanguageModelV4 = openrouter("openrouter/auto");
 
 /** Explicit model override if needed */
-export function getModel(modelId?: string): LanguageModelV1 {
+export function getModel(modelId?: string): LanguageModelV4 {
   return openrouter(modelId ?? "openrouter/auto");
 }

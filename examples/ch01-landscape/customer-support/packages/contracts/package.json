@@ -13,10 +13,12 @@
   },
   "scripts": {
     "build": "tsc",
-    "dev": "tsc --watch"
+    "dev": "tsc --watch",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "zod": "3.25.76"
+    "@ai-sdk/provider": "4.0.3",
+    "zod": "4.4.3"
   },
   "devDependencies": {
     "typescript": "5.9.3"

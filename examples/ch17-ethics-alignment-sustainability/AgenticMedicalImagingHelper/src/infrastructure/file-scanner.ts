@@ -13,21 +13,12 @@ export async function scanInputDirectory(
 ): Promise<SeriesInfo[]> {
   const resolvedInput = path.resolve(inputDir);
 
-  // Reject path traversal: input dir must exist as a real directory
+  // Input dir must exist as a real, readable directory.
   let entries;
   try {
     entries = await fs.readdir(resolvedInput, { withFileTypes: true });
   } catch {
-    throw new FileScanError(
-      `Input directory not found or not readable: ${inputDir}`
-    );
-  }
-
-  // Safety: reject if resolvedInput looks like it escaped via traversal
-  // (e.g., symlink resolution to parent directories outside expected scope)
-  const normalizedInput = path.normalize(resolvedInput);
-  if (normalizedInput !== resolvedInput && !resolvedInput.startsWith(path.sep)) {
-    throw new FileScanError(`Path traversal detected: ${inputDir}`);
+    throw new FileScanError(`Input directory not found or not readable: ${inputDir}`);
   }
 
   const series: SeriesInfo[] = [];

@@ -3,7 +3,7 @@ import { createKaibanTaskHandler } from "../../../src/infrastructure/kaibanjs/ka
 import type {
   IMessagingDriver,
   MessagePayload,
-} from "../../../src/infrastructure/messaging/interfaces";
+} from "../../../src/application/ports/messaging";
 import type { ITokenProvider } from "../../../src/domain/security/token-provider";
 
 const mockTeamStart = vi.fn();

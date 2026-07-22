@@ -98,7 +98,7 @@ maybe(
 
       try {
         const r = await runHybridAgent(
-          "Call the query_orders tool with customerId='00000000-0000-0000-0000-000000000001' and limit=3. Return done.",
+          "Call the query_orders tool with customerId='00000000-0000-4000-8000-000000000001' and limit=3. Return done.",
           {
             llm,
             sandbox,

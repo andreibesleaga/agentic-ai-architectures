@@ -23,7 +23,9 @@ describe('A2A Protocol Schema and Types', () => {
     const card: AgentCard = {
       name: 'Inventory Concierge',
       description: 'Finds inventory',
-      protocolVersion: '1.0',
+      // Matches the literal value vendor.ts's buildAgentCard() sets — see
+      // src/vendor.ts and manuscript §11.8's Agent Card listing (both "1.0.0").
+      protocolVersion: '1.0.0',
       url: 'http://localhost/a2a',
       capabilities: { streaming: true, pushNotifications: false },
       skills: [

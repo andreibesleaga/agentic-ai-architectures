@@ -14,16 +14,21 @@ dotenv.config();
 // ---------------------------------------------------------
 // 1. Enterprise Tool Initialization
 // ---------------------------------------------------------
-// The KaibanJS data tools (PdfSearch, Firecrawl) fetch their source over HTTP,
-// so the sample fixtures are referenced by their public raw-repo URL — not a
-// local filesystem path, which `fetch()` cannot open. Override INVOICE_PDF_PATH
-// / PRICING_XLS_URL in `.env` to point at your own hosted documents.
+// Tool source wiring. Under Node, `PdfSearch` reads a LOCAL file (it only
+// fetches over HTTP in a browser), so the invoice defaults to the bundled
+// sample resolved from this file — the demo runs out of the box, no hosting
+// needed. Override INVOICE_PDF_PATH to point at your own PDF. `Firecrawl`
+// (the XLS leg) genuinely fetches a URL, so PRICING_XLS_URL must be a
+// reachable endpoint; it defaults to the sample's public raw-repo URL (set
+// your own hosted URL, or make the sample repo public, to run that leg live).
+import { fileURLToPath } from 'node:url';
+const SAMPLES_DIR = fileURLToPath(new URL('../samples', import.meta.url));
 const SAMPLE_BASE_URL =
     'https://raw.githubusercontent.com/andreibesleaga/agentic-ai-architectures/main/examples/ch08-kanban-pattern/multi-agent-etl/samples';
 
 // Initialize the PDF Semantic Search Tool for unstructured invoices.
 const pdfSearchTool = new PdfSearch({
-    file: process.env.INVOICE_PDF_PATH || `${SAMPLE_BASE_URL}/batch_001.pdf`
+    file: process.env.INVOICE_PDF_PATH || `${SAMPLES_DIR}/batch_001.pdf`
 });
 
 // Initialize a Web/Data scraping tool to act as our tabular data
@@ -132,17 +137,39 @@ const enterpriseEtlTeam = new Team({
 // ---------------------------------------------------------
 // 5. Execution and Real-Time State Monitoring
 // ---------------------------------------------------------
+// Auto-approve the HITL validation gate after a short delay so the demo
+// completes without interactive input. Set AUTO_APPROVE=0 to disable and
+// require a real operator to call `enterpriseEtlTeam.validateTask(taskId)`.
+const AUTO_APPROVE = process.env.AUTO_APPROVE !== '0';
+const AUTO_APPROVE_DELAY_MS = Number(process.env.AUTO_APPROVE_DELAY_MS ?? 3000);
+
+// Every auto-approve setTimeout is wrapped in a promise and collected here so
+// the pipeline can await all pending timers instead of leaving dangling,
+// un-awaited timer handles once the workflow reports completion.
+const pendingAutoApprovals: Promise<void>[] = [];
+
 enterpriseEtlTeam.onWorkflowStatusChange((status) => {
     if (status === 'BLOCKED') {
         const pendingTasks = enterpriseEtlTeam.getTasksByStatus('AWAITING_VALIDATION');
         pendingTasks.forEach(task => {
             console.log(` Mandatory Human Intervention required for: ${task?.title}`);
             console.log(`Please review the payload before approving the database load.`);
-            // In a real CLI environment, you would prompt the user here. For this script, we'll auto-aprove after a short delay to demonstrate moving forward, or leave it blocked.
-            console.log(`[Auto-Approve Demo] Triggering validation approval automatically in 3 seconds...`);
-            setTimeout(() => {
-                enterpriseEtlTeam.validateTask(task.id);
-            }, 3000);
+
+            if (!AUTO_APPROVE) {
+                console.log(`[Manual Mode] AUTO_APPROVE=0 — call enterpriseEtlTeam.validateTask('${task.id}') to unblock.`);
+                return;
+            }
+
+            // In a real CLI environment, you would prompt the user here. For this script, we
+            // auto-approve after a short delay to demonstrate moving forward, or leave it blocked.
+            console.log(`[Auto-Approve Demo] Triggering validation approval automatically in ${AUTO_APPROVE_DELAY_MS}ms...`);
+            const approval = new Promise<void>((resolve) => {
+                setTimeout(() => {
+                    enterpriseEtlTeam.validateTask(task.id);
+                    resolve();
+                }, AUTO_APPROVE_DELAY_MS);
+            });
+            pendingAutoApprovals.push(approval);
         });
     }
 });
@@ -150,7 +177,12 @@ enterpriseEtlTeam.onWorkflowStatusChange((status) => {
 console.log('Starting Extract, Transform, Load (ETL) pipeline...');
 
 enterpriseEtlTeam.start()
-   .then((output) => {
+   .then(async (output) => {
+        // Ensure every auto-approve timer has actually fired (and its
+        // validateTask() call landed) before treating the run as finished —
+        // no dangling setTimeout handles left behind.
+        await Promise.all(pendingAutoApprovals);
+
         console.log('--- ETL Pipeline Execution Complete ---');
         console.log('Final Database Payload:\n', output.result);
         // Fail loudly: an empty payload means the pipeline did not actually

@@ -5,7 +5,7 @@
  */
 import { describe, it, expect, afterEach } from "vitest";
 import { KafkaDriver } from "../../src/infrastructure/messaging/kafka-driver";
-import type { MessagePayload } from "../../src/infrastructure/messaging/interfaces";
+import type { MessagePayload } from "../../src/application/ports/messaging";
 
 const KAFKA_BROKERS = (process.env["KAFKA_BROKERS"] ?? "localhost:9092").split(
   ",",

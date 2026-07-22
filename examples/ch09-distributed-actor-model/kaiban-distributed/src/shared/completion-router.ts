@@ -15,7 +15,7 @@
  *   const raw = await router.wait(taskId, 120_000, 'research');
  *   const results = await router.waitAll([id1, id2, id3], 120_000, 'search');
  */
-import type { IMessagingDriver } from "../infrastructure/messaging/interfaces";
+import type { IMessagingDriver } from "../application/ports/messaging";
 import { createLogger } from "./logger";
 
 const COMPLETED_QUEUE = "kaiban-events-completed";

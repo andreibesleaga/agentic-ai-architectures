@@ -9,7 +9,7 @@ describe('createEnvironmentReport', () => {
   it('uses the documented local-first defaults', () => {
     const report = createEnvironmentReport();
 
-    expect(report.packageManager).toBe('pnpm@10.33.0');
+    expect(report.packageManager).toBe('pnpm@10.34.5');
     expect(report.workspaceLayout).toEqual(['apps/*', 'agents/*']);
     expect(report.models.chat).toBe('qwen2.5-coder:7b');
     expect(report.models.autocomplete).toBe('qwen2.5-coder:1.5b');

@@ -6,7 +6,7 @@ cd "$(dirname "$0")/../.."
 export PATH="$(pwd)/bin:$PATH"
 
 NS="${E2E_NAMESPACE:-default}"
-GOAL="${1:-Call the query_orders MCP tool with customerId 00000000-0000-0000-0000-000000000001 and limit 3. Then return done.}"
+GOAL="${1:-Call the query_orders MCP tool with customerId 00000000-0000-4000-8000-000000000001 and limit 3. Then return done.}"
 JOB="orchestrator-run-$(date +%s)"
 
 if [ -z "${OPENROUTER_API_KEY:-}" ]; then

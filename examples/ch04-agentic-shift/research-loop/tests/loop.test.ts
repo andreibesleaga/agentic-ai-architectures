@@ -16,10 +16,10 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 
-import { runLoop, _setClient, MAX_ITER } from "../src/loop.ts";
+import { runLoop, setClient, resetClient, MAX_ITER } from "../src/loop.ts";
+import type { ChatClient } from "../src/loop.ts";
 import { saveCheckpoint } from "../src/checkpoint.ts";
 import type { Checkpoint } from "../src/checkpoint.ts";
-import type Anthropic from "@anthropic-ai/sdk";
 
 // ── helpers ───────────────────────────────────────────────────────────────────
 
@@ -69,7 +69,7 @@ function mockClient(responses: unknown[]) {
         return r;
       }),
     },
-  } as unknown as Anthropic;
+  } as unknown as ChatClient;
 }
 
 // ── test fixtures ─────────────────────────────────────────────────────────────
@@ -85,26 +85,27 @@ afterEach(() => {
   delete process.env.CHECKPOINT_DIR;
   rmSync(tmpDir, { recursive: true, force: true });
   vi.restoreAllMocks();
+  resetClient();
 });
 
 // ── golden path: immediate answer (no tool call) ──────────────────────────────
 
 describe("runLoop — immediate answer", () => {
   it("returns the answer text when the LLM answers on the first turn", async () => {
-    _setClient(mockClient([textResponse("The answer is 42.")]));
+    setClient(mockClient([textResponse("The answer is 42.")]));
     const result = await runLoop("t-immediate", "What is 6 × 7?");
     expect(result).toBe("The answer is 42.");
   });
 
   it("creates a checkpoint file after answering", async () => {
-    _setClient(mockClient([textResponse("Done.")]));
+    setClient(mockClient([textResponse("Done.")]));
     await runLoop("t-ck-created", "Hello");
     const ck = (await import("../src/checkpoint.ts")).loadCheckpoint("t-ck-created");
     expect(ck.messages.length).toBeGreaterThan(0);
   });
 
   it("leaves iter at 0 when no tool calls were made", async () => {
-    _setClient(mockClient([textResponse("No search needed.")]));
+    setClient(mockClient([textResponse("No search needed.")]));
     await runLoop("t-iter-zero", "Simple question");
     const ck = (await import("../src/checkpoint.ts")).loadCheckpoint("t-iter-zero");
     expect(ck.iter).toBe(0);
@@ -115,7 +116,7 @@ describe("runLoop — immediate answer", () => {
 
 describe("runLoop — single tool call", () => {
   it("returns the final answer after one search + response", async () => {
-    _setClient(
+    setClient(
       mockClient([
         toolResponse("tu_1", "EU AI Act GPAI timeline"),
         textResponse("The enforcement starts in August 2025."),
@@ -126,7 +127,7 @@ describe("runLoop — single tool call", () => {
   });
 
   it("increments iter to 1 after one tool call", async () => {
-    _setClient(
+    setClient(
       mockClient([
         toolResponse("tu_2", "some query"),
         textResponse("Answer after search."),
@@ -138,7 +139,7 @@ describe("runLoop — single tool call", () => {
   });
 
   it("appends tool_result to messages in correct Anthropic format", async () => {
-    _setClient(
+    setClient(
       mockClient([
         toolResponse("tu_3", "test query here"),
         textResponse("Done."),
@@ -160,7 +161,7 @@ describe("runLoop — single tool call", () => {
 
 describe("runLoop — multiple tool calls", () => {
   it("handles two sequential searches (one per turn) before answering", async () => {
-    _setClient(
+    setClient(
       mockClient([
         toolResponse("tu_a", "first search query"),
         toolResponse("tu_b", "second search query"),
@@ -190,7 +191,7 @@ describe("runLoop — multiple tool calls", () => {
       usage: { input_tokens: 20, output_tokens: 10 },
     };
 
-    _setClient(
+    setClient(
       mockClient([
         parallelToolResponse,
         textResponse("Combined answer from both searches."),
@@ -238,7 +239,7 @@ describe("runLoop — checkpoint resume", () => {
     saveCheckpoint(preSeeded);
 
     const create = vi.fn(async () => textResponse("Resumed answer."));
-    _setClient({ messages: { create } } as unknown as Anthropic);
+    setClient({ messages: { create } } as unknown as ChatClient);
 
     const result = await runLoop("t-resume", "Original question");
     expect(result).toBe("Resumed answer.");
@@ -270,7 +271,7 @@ describe("runLoop — checkpoint resume", () => {
 
     // mock should never be called
     const create = vi.fn();
-    _setClient({ messages: { create } } as unknown as Anthropic);
+    setClient({ messages: { create } } as unknown as ChatClient);
 
     const result = await runLoop("t-cached", "Original question");
     expect(result).toBe("Cached answer text.");
@@ -297,7 +298,7 @@ describe("runLoop — checkpoint resume", () => {
     saveCheckpoint(pendingCk);
 
     const create = vi.fn(async () => textResponse("Continued answer."));
-    _setClient({ messages: { create } } as unknown as Anthropic);
+    setClient({ messages: { create } } as unknown as ChatClient);
 
     const result = await runLoop("t-pending-tool", "Question");
     expect(result).toBe("Continued answer.");
@@ -312,7 +313,7 @@ describe("runLoop — checkpoint resume", () => {
     };
     saveCheckpoint(preSeeded);
 
-    _setClient(mockClient([textResponse("OK")]));
+    setClient(mockClient([textResponse("OK")]));
     await runLoop("t-no-double-push", "Already there");
 
     const ck = (await import("../src/checkpoint.ts")).loadCheckpoint("t-no-double-push");
@@ -333,7 +334,7 @@ describe("runLoop — iteration ceiling", () => {
       ),
       textResponse("Best effort answer given limited iterations."),
     ];
-    _setClient(mockClient(responses));
+    setClient(mockClient(responses));
 
     const result = await runLoop("t-ceiling", "Hard question");
     expect(result).toBe("Best effort answer given limited iterations.");
@@ -346,7 +347,7 @@ describe("runLoop — iteration ceiling", () => {
       ),
       textResponse("Best effort."),
     ];
-    _setClient(mockClient(responses));
+    setClient(mockClient(responses));
     await runLoop("t-ceiling-iter", "Question");
     const ck = (await import("../src/checkpoint.ts")).loadCheckpoint("t-ceiling-iter");
     expect(ck.iter).toBe(MAX_ITER);
@@ -357,7 +358,7 @@ describe("runLoop — iteration ceiling", () => {
 
 describe("runLoop — Zod ACI boundary", () => {
   it("throws a ZodError when the LLM emits a query shorter than 3 chars", async () => {
-    _setClient(
+    setClient(
       mockClient([
         // Deliberately bad input — query is too short
         {
@@ -372,7 +373,7 @@ describe("runLoop — Zod ACI boundary", () => {
   });
 
   it("throws when the LLM emits a tool call with no query field", async () => {
-    _setClient(
+    setClient(
       mockClient([
         {
           ...toolResponse("tu_no_query", "placeholder"),
@@ -390,14 +391,14 @@ describe("runLoop — Zod ACI boundary", () => {
 
 describe("runLoop — message accumulation", () => {
   it("starts messages with the user goal on a fresh thread", async () => {
-    _setClient(mockClient([textResponse("Hi")]));
+    setClient(mockClient([textResponse("Hi")]));
     await runLoop("t-start-msg", "The question");
     const ck = (await import("../src/checkpoint.ts")).loadCheckpoint("t-start-msg");
     expect(ck.messages[0]).toEqual({ role: "user", content: "The question" });
   });
 
   it("final message is from the assistant", async () => {
-    _setClient(mockClient([textResponse("Final answer")]));
+    setClient(mockClient([textResponse("Final answer")]));
     await runLoop("t-last-msg", "Anything");
     const ck = (await import("../src/checkpoint.ts")).loadCheckpoint("t-last-msg");
     expect(ck.messages.at(-1)?.role).toBe("assistant");

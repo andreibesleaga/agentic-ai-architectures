@@ -1,25 +1,12 @@
 /**
  * LLM Gateway — wraps Vercel AI SDK with OpenRouter.
  * Adapters layer: translates between use-cases and infrastructure.
+ *
+ * The `LlmGateway` interface lives in @customer-support/contracts so this
+ * concrete implementation and the use-cases consumers share one definition.
  */
 import { generateObject, generateText } from "ai";
-import type { LanguageModelV1 } from "ai";
-import type { ZodSchema } from "zod";
-
-export interface LlmGateway {
-  generateStructured<T>(opts: {
-    model: LanguageModelV1;
-    schema: ZodSchema<T>;
-    prompt: string;
-    system?: string;
-  }): Promise<T>;
-
-  generateText(opts: {
-    model: LanguageModelV1;
-    prompt: string;
-    system?: string;
-  }): Promise<string>;
-}
+import type { LlmGateway } from "@customer-support/contracts";
 
 export const llmGateway: LlmGateway = {
   async generateStructured({ model, schema, prompt, system }) {

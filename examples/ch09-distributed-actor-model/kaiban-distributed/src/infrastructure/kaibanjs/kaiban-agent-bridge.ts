@@ -1,6 +1,6 @@
 import { Agent, Task, Team } from "kaibanjs";
 import type { IAgentParams } from "kaibanjs";
-import type { MessagePayload, IMessagingDriver } from "../messaging/interfaces";
+import type { MessagePayload, IMessagingDriver } from "../../application/ports/messaging";
 import type { ITokenProvider } from "../../domain/security/token-provider";
 
 export type KaibanAgentConfig = IAgentParams;
@@ -144,30 +144,13 @@ function toNonEmptyString(value: unknown): string | undefined {
   return trimmed.length > 0 ? trimmed : undefined;
 }
 
-function extractNestedErrorMessageFromRecord(
-  record: Record<string, unknown>,
-  depth: number,
-): string | undefined {
-  const nestedKeys = [
-    "originalError",
-    "rootError",
-    "cause",
-    "error",
-    "details",
-  ];
-  for (const key of nestedKeys) {
-    const nestedMessage = extractNestedErrorMessage(record[key], depth + 1);
-    if (nestedMessage) {
-      return nestedMessage;
-    }
-  }
-
-  return (
-    toNonEmptyString(record["message"]) ??
-    toNonEmptyString(record["blockReason"]) ??
-    toNonEmptyString(record["logDescription"])
-  );
-}
+const NESTED_ERROR_KEYS = [
+  "originalError",
+  "rootError",
+  "cause",
+  "error",
+  "details",
+] as const;
 
 function toErrorRecord(value: unknown): Record<string, unknown> | undefined {
   if (value instanceof Error) {
@@ -189,9 +172,35 @@ function toErrorRecord(value: unknown): Record<string, unknown> | undefined {
   return undefined;
 }
 
-function extractRootCauseMessage(
+/**
+ * Recursively walks an error-like value along {@link NESTED_ERROR_KEYS},
+ * returning the first non-empty message found.
+ *
+ * @param fallbackKeys record keys tried (in order) once no nested cause yields
+ *   a message.
+ * @param rootFallback when false, the fallback keys are only consulted for
+ *   nested records (depth > 0), never the top-level value — this is how the
+ *   "root cause" walk skips the outermost wrapper's own message.
+ */
+function firstNonEmptyKey(
+  record: Record<string, unknown>,
+  keys: readonly string[],
+): string | undefined {
+  for (const key of keys) {
+    const message = toNonEmptyString(record[key]);
+    if (message) {
+      return message;
+    }
+  }
+
+  return undefined;
+}
+
+function walkErrorMessage(
   value: unknown,
-  depth = 0,
+  depth: number,
+  fallbackKeys: readonly string[],
+  rootFallback: boolean,
 ): string | undefined {
   if (depth > 4 || value == null) {
     return undefined;
@@ -206,40 +215,42 @@ function extractRootCauseMessage(
     return undefined;
   }
 
-  const nestedKeys = [
-    "originalError",
-    "rootError",
-    "cause",
-    "error",
-    "details",
-  ];
-  for (const key of nestedKeys) {
-    const nestedMessage = extractRootCauseMessage(record[key], depth + 1);
+  for (const key of NESTED_ERROR_KEYS) {
+    const nestedMessage = walkErrorMessage(
+      record[key],
+      depth + 1,
+      fallbackKeys,
+      rootFallback,
+    );
     if (nestedMessage) {
       return nestedMessage;
     }
   }
 
-  return depth > 0 ? toNonEmptyString(record["message"]) : undefined;
+  if (!rootFallback && depth === 0) {
+    return undefined;
+  }
+
+  return firstNonEmptyKey(record, fallbackKeys);
 }
+
+function extractRootCauseMessage(
+  value: unknown,
+  depth = 0,
+): string | undefined {
+  return walkErrorMessage(value, depth, ["message"], false);
+}
+
 function extractNestedErrorMessage(
   value: unknown,
   depth = 0,
 ): string | undefined {
-  if (depth > 4 || value == null) {
-    return undefined;
-  }
-
-  if (typeof value === "string") {
-    return toNonEmptyString(value);
-  }
-
-  const record = toErrorRecord(value);
-  if (!record) {
-    return undefined;
-  }
-
-  return extractNestedErrorMessageFromRecord(record, depth);
+  return walkErrorMessage(
+    value,
+    depth,
+    ["message", "blockReason", "logDescription"],
+    true,
+  );
 }
 
 function extractWorkflowFailureReason(

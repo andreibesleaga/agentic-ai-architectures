@@ -13,9 +13,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it, expect, beforeEach, afterEach, beforeAll } from "vitest";
 
-import { runLoop, _setClient } from "../src/loop.ts";
+import { runLoop, resetClient } from "../src/loop.ts";
 import { loadCheckpoint } from "../src/checkpoint.ts";
-import Anthropic from "@anthropic-ai/sdk";
 
 beforeAll(() => {
   if (!process.env.ANTHROPIC_API_KEY) {
@@ -23,8 +22,9 @@ beforeAll(() => {
       "ANTHROPIC_API_KEY is not set — integration tests require a real API key."
     );
   }
-  // Restore the real client in case a unit test run left a mock in place
-  _setClient(new Anthropic());
+  // Clear any override left by a prior unit test run so the next getClient()
+  // call lazily constructs a real Anthropic client from ANTHROPIC_API_KEY.
+  resetClient();
 });
 
 let tmpDir: string;

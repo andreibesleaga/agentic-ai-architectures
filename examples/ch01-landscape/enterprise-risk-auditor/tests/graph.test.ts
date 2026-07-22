@@ -48,6 +48,14 @@ describe('createRiskGraph', () => {
     expect(result.status).toBe('awaiting_approval');
   });
 
+  it('accumulates message deltas without duplication', async () => {
+    const graph = createRiskGraph();
+    const result = await graph.invoke(initialState);
+    // 1 initial HumanMessage + one delta each from research, compliance,
+    // analyze, approval_gate = 5. A node echoing state.messages would blow this up.
+    expect(result.messages).toHaveLength(5);
+  });
+
   it('routes to complete when CISO approves', async () => {
     const graph = createRiskGraph();
     const result = await graph.invoke({

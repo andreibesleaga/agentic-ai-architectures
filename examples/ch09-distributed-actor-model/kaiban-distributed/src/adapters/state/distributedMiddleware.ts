@@ -1,6 +1,6 @@
 import { Redis } from "ioredis";
-import type { MessagePayload } from "../../infrastructure/messaging/interfaces";
-import { STATE_CHANNEL } from "../../infrastructure/messaging/channels";
+import type { MessagePayload } from "../../application/ports/messaging";
+import { STATE_CHANNEL } from "../../application/ports/channels";
 
 const PII_DENYLIST: ReadonlySet<string> = new Set([
   "email",

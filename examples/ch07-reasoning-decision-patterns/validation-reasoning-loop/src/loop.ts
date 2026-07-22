@@ -13,7 +13,7 @@ import type { ExperienceBuffer } from "./buffer.ts";
 export const StepSchema = z.object({
   id: z.string(),
   tool: z.string(),
-  args: z.record(z.unknown()),
+  args: z.record(z.string(), z.unknown()),
   evidence: z.array(z.string()).min(1, "every step must cite evidence"),
 });
 export type Step = z.infer<typeof StepSchema>;

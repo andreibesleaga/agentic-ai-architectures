@@ -4,9 +4,9 @@
  */
 import { StateGraph, MemorySaver, Annotation } from "@langchain/langgraph";
 import { randomUUID } from "crypto";
-import type { Domain, Message } from "@customer-support/contracts";
-import type { LlmGateway, McpToolCaller, EventEmitter } from "../types.js";
-import type { LanguageModelV1 } from "ai";
+import type { Domain } from "@customer-support/contracts";
+import type { LlmGateway, McpToolCaller, EventEmitter, WorkerContext } from "../types.js";
+import type { LanguageModelV4 } from "@ai-sdk/provider";
 import { triageMessage } from "./triage.js";
 import { runHardwareWorkflow } from "../workers/hardware.workflow.js";
 import { runBillingWorkflow } from "../workers/billing.workflow.js";
@@ -19,22 +19,55 @@ const SupervisorState = Annotation.Root({
   domain: Annotation<Domain | null>({ reducer: (_, b) => b, default: () => null }),
   clientId: Annotation<string>({ reducer: (_, b) => b, default: () => "" }),
   userMessage: Annotation<string>({ reducer: (_, b) => b, default: () => "" }),
-  confidence: Annotation<number>({ reducer: (_, b) => b, default: () => 0 }),
   result: Annotation<Record<string, unknown> | null>({
     reducer: (_, b) => b,
     default: () => null,
   }),
 });
 
+type SupervisorStateType = typeof SupervisorState.State;
+
 export interface SupervisorDeps {
   llm: LlmGateway;
-  model: LanguageModelV1;
+  model: LanguageModelV4;
   mcpTool: McpToolCaller;
   emit: EventEmitter;
 }
 
 export function buildSupervisorGraph(deps: SupervisorDeps) {
   const { llm, model, mcpTool, emit } = deps;
+
+  /**
+   * Factory for the four near-identical domain worker nodes: announce the
+   * agent/step, run the domain workflow inside an error boundary, and always
+   * settle the graph in the "resolved" step.
+   */
+  const workerNode =
+    (
+      agentName: string,
+      step: string,
+      runWorkflow: (ctx: WorkerContext) => Promise<Record<string, unknown>>
+    ) =>
+    async (state: SupervisorStateType) => {
+      emit({
+        type: "AGENT_STATE_MESSAGE",
+        data: { agentName, currentStep: step },
+      });
+      try {
+        const result = await runWorkflow({
+          clientId: state.clientId,
+          message: state.userMessage,
+          llm,
+          model,
+          mcpTool,
+          emit,
+        });
+        return { result, currentStep: "resolved" };
+      } catch (err) {
+        emitWorkerError(emit, agentName, err);
+        return { result: { status: "error", error: String(err) }, currentStep: "resolved" };
+      }
+    };
 
   const graph = new StateGraph(SupervisorState)
     // --- Triage Node ---
@@ -57,98 +90,15 @@ export function buildSupervisorGraph(deps: SupervisorDeps) {
 
       return {
         domain: triage.domain,
-        confidence: triage.confidence,
         currentStep: `${triage.domain}_worker`,
       };
     })
 
-    // --- Hardware Worker Node ---
-    .addNode("hardware_worker", async (state) => {
-      emit({
-        type: "AGENT_STATE_MESSAGE",
-        data: { agentName: "Hardware Specialist", currentStep: "hardware_diag" },
-      });
-      try {
-        const result = await runHardwareWorkflow({
-          clientId: state.clientId,
-          message: state.userMessage,
-          llm,
-          model,
-          mcpTool,
-          emit,
-        });
-        return { result, currentStep: "resolved" };
-      } catch (err) {
-        emitWorkerError(emit, "Hardware Specialist", err);
-        return { result: { status: "error", error: String(err) }, currentStep: "resolved" };
-      }
-    })
-
-    // --- Billing Worker Node ---
-    .addNode("billing_worker", async (state) => {
-      emit({
-        type: "AGENT_STATE_MESSAGE",
-        data: { agentName: "Billing Specialist", currentStep: "billing_check" },
-      });
-      try {
-        const result = await runBillingWorkflow({
-          clientId: state.clientId,
-          message: state.userMessage,
-          llm,
-          model,
-          mcpTool,
-          emit,
-        });
-        return { result, currentStep: "resolved" };
-      } catch (err) {
-        emitWorkerError(emit, "Billing Specialist", err);
-        return { result: { status: "error", error: String(err) }, currentStep: "resolved" };
-      }
-    })
-
-    // --- Scheduling Worker Node ---
-    .addNode("scheduling_worker", async (state) => {
-      emit({
-        type: "AGENT_STATE_MESSAGE",
-        data: { agentName: "Scheduling Specialist", currentStep: "scheduling" },
-      });
-      try {
-        const result = await runSchedulingWorkflow({
-          clientId: state.clientId,
-          message: state.userMessage,
-          llm,
-          model,
-          mcpTool,
-          emit,
-        });
-        return { result, currentStep: "resolved" };
-      } catch (err) {
-        emitWorkerError(emit, "Scheduling Specialist", err);
-        return { result: { status: "error", error: String(err) }, currentStep: "resolved" };
-      }
-    })
-
-    // --- FAQ Worker Node ---
-    .addNode("faq_worker", async (state) => {
-      emit({
-        type: "AGENT_STATE_MESSAGE",
-        data: { agentName: "FAQ Specialist", currentStep: "faq_lookup" },
-      });
-      try {
-        const result = await runFaqWorkflow({
-          clientId: state.clientId,
-          message: state.userMessage,
-          llm,
-          model,
-          mcpTool,
-          emit,
-        });
-        return { result, currentStep: "resolved" };
-      } catch (err) {
-        emitWorkerError(emit, "FAQ Specialist", err);
-        return { result: { status: "error", error: String(err) }, currentStep: "resolved" };
-      }
-    })
+    // --- Domain Worker Nodes (built from a shared factory) ---
+    .addNode("hardware_worker", workerNode("Hardware Specialist", "hardware_diag", runHardwareWorkflow))
+    .addNode("billing_worker", workerNode("Billing Specialist", "billing_check", runBillingWorkflow))
+    .addNode("scheduling_worker", workerNode("Scheduling Specialist", "scheduling", runSchedulingWorkflow))
+    .addNode("faq_worker", workerNode("FAQ Specialist", "faq_lookup", runFaqWorkflow))
 
     // --- Edges ---
     .addEdge("__start__", "triage")

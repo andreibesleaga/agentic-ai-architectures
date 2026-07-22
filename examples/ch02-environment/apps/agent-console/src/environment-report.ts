@@ -27,7 +27,7 @@ export function createEnvironmentReport(
 
   return {
     nodeVersion,
-    packageManager: 'pnpm@10.33.0',
+    packageManager: 'pnpm@10.34.5',
     workspaceLayout: ['apps/*', 'agents/*'],
     ollamaHost,
     models: {

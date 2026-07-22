@@ -11,7 +11,7 @@
  */
 import { BullMQDriver } from "../infrastructure/messaging/bullmq-driver";
 import { KafkaDriver } from "../infrastructure/messaging/kafka-driver";
-import type { IMessagingDriver } from "../infrastructure/messaging/interfaces";
+import type { IMessagingDriver } from "../application/ports/messaging";
 import { createLogger } from "./logger";
 
 export type DriverType = "bullmq" | "kafka";

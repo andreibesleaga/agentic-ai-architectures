@@ -8,7 +8,7 @@ import { readFileSync, writeFileSync, existsSync } from "node:fs";
 // 1. Schema for a single experience record.
 export const ExperienceSchema = z.object({
   id: z.string(),
-  state: z.record(z.unknown()),
+  state: z.record(z.string(), z.unknown()),
   action: z.string(),
   reward: z.number(),
   outcome: z.enum(["success", "failure"]),

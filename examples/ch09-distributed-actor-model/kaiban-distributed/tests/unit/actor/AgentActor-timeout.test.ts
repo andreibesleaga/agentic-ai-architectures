@@ -12,7 +12,7 @@ import { AgentStatePublisher } from "../../../src/adapters/state/agent-state-pub
 import type {
   IMessagingDriver,
   MessagePayload,
-} from "../../../src/infrastructure/messaging/interfaces";
+} from "../../../src/application/ports/messaging";
 
 // ── ioredis mock ─────────────────────────────────────────────────────────────
 const mockPublish = vi.fn().mockResolvedValue(1);

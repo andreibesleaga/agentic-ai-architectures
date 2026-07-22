@@ -3,7 +3,7 @@ import { Redis } from 'ioredis';
 import { AgentActor } from '../../src/application/actor/AgentActor';
 import { createKaibanTaskHandler } from '../../src/infrastructure/kaibanjs/kaiban-agent-bridge';
 import { AgentStatePublisher } from '../../src/adapters/state/agent-state-publisher';
-import type { MessagePayload } from '../../src/infrastructure/messaging/interfaces';
+import type { MessagePayload } from '../../src/application/ports/messaging';
 import { createDriver } from '../../src/shared';
 import { searcherConfig, SEARCHER_QUEUE } from './team-config';
 import { buildSecurityDeps } from '../../src/shared';

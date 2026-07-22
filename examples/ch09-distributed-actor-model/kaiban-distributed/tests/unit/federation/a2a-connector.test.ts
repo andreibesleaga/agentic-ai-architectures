@@ -4,7 +4,7 @@ import {
   type AgentCard,
   type JsonRpcRequest,
 } from "../../../src/infrastructure/federation/a2a-connector";
-import type { IMessagingDriver } from "../../../src/infrastructure/messaging/interfaces";
+import type { IMessagingDriver } from "../../../src/application/ports/messaging";
 
 const testCard: AgentCard = {
   name: "kaiban-worker",

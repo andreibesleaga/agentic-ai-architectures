@@ -11,6 +11,10 @@ import {
   isValidClientId,
 } from "@customer-support/entities";
 
+// Pinned "current time" so the clock-dependent entity helpers stay
+// deterministic regardless of when the suite runs.
+const NOW = new Date("2026-07-01T00:00:00.000Z");
+
 describe("Warranty Entity", () => {
   const activeWarranty = {
     id: 1,
@@ -29,15 +33,15 @@ describe("Warranty Entity", () => {
   };
 
   it("validates active warranty", () => {
-    expect(isWarrantyValid(activeWarranty)).toBe(true);
+    expect(isWarrantyValid(activeWarranty, NOW)).toBe(true);
   });
 
   it("rejects expired warranty", () => {
-    expect(isWarrantyValid(expiredWarranty)).toBe(false);
+    expect(isWarrantyValid(expiredWarranty, NOW)).toBe(false);
   });
 
   it("rejects warranty with non-active status", () => {
-    expect(isWarrantyValid({ ...activeWarranty, status: "claimed" })).toBe(false);
+    expect(isWarrantyValid({ ...activeWarranty, status: "claimed" }, NOW)).toBe(false);
   });
 
   it("returns correct coverage text", () => {
@@ -85,19 +89,19 @@ describe("Appointment Entity", () => {
   });
 
   it("checks future dates", () => {
-    expect(isDateInFuture("2030-01-01")).toBe(true);
-    expect(isDateInFuture("2020-01-01")).toBe(false);
+    expect(isDateInFuture("2030-01-01", NOW)).toBe(true);
+    expect(isDateInFuture("2020-01-01", NOW)).toBe(false);
   });
 
   it("filters booked slots", () => {
     const booked = ["09:00-11:00"];
-    const available = getAvailableSlots(booked, "2030-01-01");
+    const available = getAvailableSlots(booked, "2030-01-01", NOW);
     expect(available).not.toContain("09:00-11:00");
     expect(available).toContain("11:00-13:00");
   });
 
   it("returns empty for past dates", () => {
-    expect(getAvailableSlots([], "2020-01-01")).toEqual([]);
+    expect(getAvailableSlots([], "2020-01-01", NOW)).toEqual([]);
   });
 });
 

@@ -51,6 +51,8 @@ export interface SeriesSummary {
   confidenceLevel: string;
   textContextUsed: boolean;
   textContextPath?: string;
+  /** True when the series-synthesis Gemini call failed (report holds the error). */
+  synthesisFailed: boolean;
   report: string;
   processedAt: string;
   disclaimer: string;
@@ -78,6 +80,8 @@ export interface TemporalAnalysis {
   trends: TrendItem[];
   forecastedEvolution: string;
   treatmentRecommendations: string[];
+  /** True when the temporal-evolution Gemini call failed (combinedReport holds the error). */
+  evolutionFailed: boolean;
   combinedReport: string;
   processedAt: string;
   disclaimer: string;

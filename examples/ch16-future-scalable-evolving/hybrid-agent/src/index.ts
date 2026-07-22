@@ -17,7 +17,7 @@ import {
 import { runHybridAgent } from "./orchestrator.ts";
 
 const DEFAULT_GOAL =
-  "Use the query_orders MCP tool to list 3 orders for customer 00000000-0000-0000-0000-000000000001. Then return done.";
+  "Use the query_orders MCP tool to list 3 orders for customer 00000000-0000-4000-8000-000000000001. Then return done.";
 
 async function main(): Promise<number> {
   const goal = process.argv.slice(2).join(" ").trim() || DEFAULT_GOAL;

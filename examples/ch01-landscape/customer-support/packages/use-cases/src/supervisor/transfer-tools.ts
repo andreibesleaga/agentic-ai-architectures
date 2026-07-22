@@ -1,3 +1,4 @@
+// Illustrative reference module: shows the supervisor handoff-tools pattern; not wired into the default Next.js runtime (the app's supervisor routes via inline triage). Kept for the book's teaching value.
 /**
  * Transfer tools — the supervisor uses these to route to domain workers.
  * Each tool represents a handoff to a specialized subordinate.
