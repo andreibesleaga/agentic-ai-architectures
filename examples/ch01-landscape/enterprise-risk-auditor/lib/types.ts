@@ -10,7 +10,6 @@ export interface VendorRiskState {
   riskScore: number;
   status:
     | 'scanning'
-    | 'searching'
     | 'rag_check'
     | 'analyzing'
     | 'awaiting_approval'

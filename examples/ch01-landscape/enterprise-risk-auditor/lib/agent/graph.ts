@@ -1,13 +1,20 @@
-import { StateGraph, END } from '@langchain/langgraph';
+import { StateGraph, END, MemorySaver } from '@langchain/langgraph';
 import { AIMessage, BaseMessage } from '@langchain/core/messages';
 import { VendorRiskState } from '../types';
 import { researchNode, complianceNode, analysisNode, approvalGateNode } from './nodes';
 
-// Routes after the approval gate based on the CISO's decision
+// Shared, process-wide checkpointer. The agent route persists the pre-approval
+// state under a thread_id; the approve route resumes that exact checkpoint —
+// research/compliance/analysis never re-run. A module-level singleton so both
+// API routes (which import this module) see the same saved threads.
+const checkpointer = new MemorySaver();
+
+// Routes after the approval gate based on the CISO's decision.
 function routeApproval(state: VendorRiskState): string {
   if (state.approved === true) return 'finalize';
   if (state.approved === false) return 'reject';
-  // No decision yet — graph halts here until re-invoked with approved: true/false
+  // No decision recorded — nothing to route to (the real halt is the
+  // interruptAfter below, which stops the run before we reach here).
   return END;
 }
 
@@ -32,19 +39,15 @@ export const createRiskGraph = () => {
     .addNode('compliance', complianceNode)
     .addNode('analyze', analysisNode)
     .addNode('approval_gate', approvalGateNode)
-    .addNode('finalize', async (state: VendorRiskState) => ({
+    // Nodes return ONLY the delta message; the `messages` reducer accumulates.
+    // Returning the whole array here would duplicate the history quadratically.
+    .addNode('finalize', async (_state: VendorRiskState) => ({
       status: 'complete' as const,
-      messages: [
-        ...state.messages,
-        new AIMessage('CISO approved. Final vendor risk report generated.'),
-      ],
+      messages: [new AIMessage('CISO approved. Final vendor risk report generated.')],
     }))
-    .addNode('reject', async (state: VendorRiskState) => ({
+    .addNode('reject', async (_state: VendorRiskState) => ({
       status: 'rejected' as const,
-      messages: [
-        ...state.messages,
-        new AIMessage('CISO rejected. Vendor flagged for manual security review.'),
-      ],
+      messages: [new AIMessage('CISO rejected. Vendor flagged for manual security review.')],
     }))
     .setEntryPoint('research')
     .addEdge('research', 'compliance')
@@ -57,5 +60,7 @@ export const createRiskGraph = () => {
     })
     .addEdge('finalize', END)
     .addEdge('reject', END)
-    .compile();
+    // Real HITL: pause AFTER approval_gate has posted the score, then wait for
+    // the CISO decision to be written via updateState before resuming.
+    .compile({ checkpointer, interruptAfter: ['approval_gate'] });
 };

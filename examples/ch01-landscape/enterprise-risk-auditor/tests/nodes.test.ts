@@ -50,9 +50,16 @@ describe('researchNode', () => {
     expect(result.status).toBe('rag_check');
   });
 
-  it('appends a message to the messages array', async () => {
-    const result = await researchNode(baseState);
-    expect(result.messages!.length).toBeGreaterThan(0);
+  it('returns exactly one delta message (no history duplication)', async () => {
+    // The `messages` channel reducer accumulates, so each node must return ONLY
+    // its own new message. Returning [...state.messages, msg] here caused
+    // quadratic duplication — lock it to exactly 1.
+    const stateWithHistory = {
+      ...baseState,
+      messages: [new HumanMessage('a'), new HumanMessage('b'), new HumanMessage('c')],
+    };
+    const result = await researchNode(stateWithHistory);
+    expect(result.messages).toHaveLength(1);
   });
 });
 
@@ -62,6 +69,16 @@ describe('complianceNode', () => {
     const result = await complianceNode(state);
     expect(result.complianceGaps).toHaveLength(1);
     expect(result.status).toBe('analyzing');
+  });
+
+  it('returns exactly one delta message', async () => {
+    const state = {
+      ...baseState,
+      securityData: 'MFA supported.',
+      messages: [new HumanMessage('a'), new HumanMessage('b')],
+    };
+    const result = await complianceNode(state);
+    expect(result.messages).toHaveLength(1);
   });
 });
 
@@ -85,6 +102,17 @@ describe('analysisNode', () => {
     const result = await analysisNode({ ...baseState, complianceGaps: [], breachNews: '' });
     expect(result.riskScore).toBeLessThanOrEqual(100);
   });
+
+  it('returns exactly one delta message', async () => {
+    const state = {
+      ...baseState,
+      complianceGaps: ['MFA unclear'],
+      breachNews: 'None.',
+      messages: [new HumanMessage('a'), new HumanMessage('b')],
+    };
+    const result = await analysisNode(state);
+    expect(result.messages).toHaveLength(1);
+  });
 });
 
 describe('approvalGateNode', () => {
@@ -99,5 +127,16 @@ describe('approvalGateNode', () => {
     const result = await approvalGateNode(state);
     const lastMsg = result.messages![result.messages!.length - 1];
     expect(lastMsg.content).toContain('72');
+  });
+
+  it('returns exactly one delta message', async () => {
+    const state = {
+      ...baseState,
+      riskScore: 72,
+      status: 'complete' as const,
+      messages: [new HumanMessage('a'), new HumanMessage('b')],
+    };
+    const result = await approvalGateNode(state);
+    expect(result.messages).toHaveLength(1);
   });
 });

@@ -14,7 +14,7 @@ export async function researchNode(state: VendorRiskState): Promise<Partial<Vend
     breachNews: data.news,
     vendorName,
     status: 'rag_check',
-    messages: [...state.messages, new AIMessage(`Collected security artifacts for ${vendorName}.`)],
+    messages: [new AIMessage(`Collected security artifacts for ${vendorName}.`)],
   };
 }
 
@@ -24,7 +24,7 @@ export async function complianceNode(state: VendorRiskState): Promise<Partial<Ve
   return {
     complianceGaps: gaps,
     status: 'analyzing',
-    messages: [...state.messages, new AIMessage(`Identified ${gaps.length} policy deviation(s).`)],
+    messages: [new AIMessage(`Identified ${gaps.length} policy deviation(s).`)],
   };
 }
 
@@ -44,7 +44,7 @@ export async function analysisNode(state: VendorRiskState): Promise<Partial<Vend
   return {
     riskScore: score,
     status: 'complete',
-    messages: [...state.messages, new AIMessage(text)],
+    messages: [new AIMessage(text)],
   };
 }
 
@@ -53,7 +53,6 @@ export async function approvalGateNode(state: VendorRiskState): Promise<Partial<
   return {
     status: 'awaiting_approval',
     messages: [
-      ...state.messages,
       new AIMessage(
         `Audit complete. Risk Score: ${state.riskScore}/100. Awaiting CISO approval to finalize report.`
       ),

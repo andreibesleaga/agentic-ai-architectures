@@ -1,7 +1,10 @@
 import { describe, it, expect, vi } from 'vitest';
 import { AIMessage, HumanMessage } from '@langchain/core/messages';
 
-// Mock all node functions — graph routing is what we're testing here
+// Mock all node functions — graph routing + HITL resume is what we test here.
+// Each node returns ONLY its delta message (matches the real nodes); the graph's
+// `messages` reducer accumulates. This lets us assert exact message counts and
+// catch the quadratic-duplication regression.
 vi.mock('../lib/agent/nodes', () => ({
   researchNode: vi.fn().mockResolvedValue({
     securityData: 'MFA supported. SOC2 certified.',
@@ -37,38 +40,53 @@ const initialState = {
   messages: [new HumanMessage('Start audit')],
 };
 
+let threadSeq = 0;
+const nextConfig = () => ({ configurable: { thread_id: `test-thread-${threadSeq++}` } });
+
 describe('createRiskGraph', () => {
   it('builds without throwing', () => {
     expect(() => createRiskGraph()).not.toThrow();
   });
 
-  it('first invocation reaches awaiting_approval status', async () => {
+  it('first invocation interrupts at awaiting_approval status', async () => {
     const graph = createRiskGraph();
-    const result = await graph.invoke(initialState);
+    const result = await graph.invoke(initialState, nextConfig());
     expect(result.status).toBe('awaiting_approval');
   });
 
-  it('routes to complete when CISO approves', async () => {
+  it('accumulates exactly one message per node (no duplication)', async () => {
     const graph = createRiskGraph();
-    const result = await graph.invoke({
-      ...initialState,
-      vendorName: 'acme.com',
-      riskScore: 25,
-      status: 'awaiting_approval' as const,
-      approved: true,
-    });
-    expect(result.status).toBe('complete');
+    const result = await graph.invoke(initialState, nextConfig());
+    // 1 initial human + research + compliance + analyze + approval_gate = 5.
+    expect(result.messages).toHaveLength(5);
   });
 
-  it('routes to rejected when CISO rejects', async () => {
+  it('HITL resume routes to complete when CISO approves (nodes do NOT re-run)', async () => {
+    const nodes = await import('../lib/agent/nodes');
+    (nodes.researchNode as ReturnType<typeof vi.fn>).mockClear();
     const graph = createRiskGraph();
-    const result = await graph.invoke({
-      ...initialState,
-      vendorName: 'acme.com',
-      riskScore: 25,
-      status: 'awaiting_approval' as const,
-      approved: false,
-    });
+    const config = nextConfig();
+
+    await graph.invoke(initialState, config);
+    expect(nodes.researchNode).toHaveBeenCalledTimes(1);
+
+    await graph.updateState(config, { approved: true });
+    const result = await graph.invoke(null, config);
+
+    expect(result.status).toBe('complete');
+    // research/compliance/analysis are NOT re-executed on resume.
+    expect(nodes.researchNode).toHaveBeenCalledTimes(1);
+    // 5 pre-approval messages + 1 finalize = 6, no re-accumulation.
+    expect(result.messages).toHaveLength(6);
+  });
+
+  it('HITL resume routes to rejected when CISO rejects', async () => {
+    const graph = createRiskGraph();
+    const config = nextConfig();
+    await graph.invoke(initialState, config);
+    await graph.updateState(config, { approved: false });
+    const result = await graph.invoke(null, config);
     expect(result.status).toBe('rejected');
+    expect(result.messages).toHaveLength(6);
   });
 });

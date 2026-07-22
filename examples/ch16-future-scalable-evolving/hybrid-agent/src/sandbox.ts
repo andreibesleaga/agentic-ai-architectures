@@ -15,13 +15,14 @@
  *                        demo does not depend on @agent-infra/sandbox being
  *                        published; the production swap is one constructor.
  */
-import { exec as execCb } from "node:child_process";
+import { exec as execCb, execFile as execFileCb } from "node:child_process";
 import { promisify } from "node:util";
 import * as fs from "node:fs/promises";
 import * as os from "node:os";
 import * as path from "node:path";
 
 const exec = promisify(execCb);
+const execFile = promisify(execFileCb);
 
 export interface SandboxExecResult {
   stdout: string;
@@ -94,10 +95,18 @@ export class KubernetesSandbox implements AgentSandbox {
   ) {}
 
   private async pickPod(): Promise<string> {
-    const { stdout } = await exec(
-      `kubectl get pods -n ${this.namespace} -l ${this.labelSelector} ` +
-        `-o jsonpath='{.items[0].metadata.name}'`,
-    );
+    // Argv array via execFile — no host shell, so a hostile namespace/selector
+    // value can never be interpreted by /bin/sh on the orchestrator host.
+    const { stdout } = await execFile("kubectl", [
+      "get",
+      "pods",
+      "-n",
+      this.namespace,
+      "-l",
+      this.labelSelector,
+      "-o",
+      "jsonpath={.items[0].metadata.name}",
+    ]);
     const name = stdout.replace(/^'|'$/g, "").trim();
     if (!name) {
       throw new Error(
@@ -111,8 +120,14 @@ export class KubernetesSandbox implements AgentSandbox {
     exec: async (input: { command: string }): Promise<SandboxExecResult> => {
       const pod = await this.pickPod();
       try {
-        const { stdout, stderr } = await exec(
-          `kubectl exec -n ${this.namespace} ${pod} -- /bin/sh -c ${JSON.stringify(input.command)}`,
+        // Constraint: execFile with an argv array runs NO host shell, so `$(...)`,
+        // backticks and $VAR in input.command cannot expand on the orchestrator
+        // host — this closes the host-shell escape. The command is still handed
+        // as one literal argument to the pod's own /bin/sh, which is the
+        // intended sandbox boundary (the payload executes inside the pod).
+        const { stdout, stderr } = await execFile(
+          "kubectl",
+          ["exec", "-n", this.namespace, pod, "--", "/bin/sh", "-c", input.command],
           { timeout: 30_000, maxBuffer: 1024 * 1024 },
         );
         return { stdout, stderr, exitCode: 0, tokensUsed: 0 };

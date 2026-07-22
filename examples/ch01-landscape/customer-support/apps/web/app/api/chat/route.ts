@@ -69,7 +69,7 @@ export async function POST(req: NextRequest) {
 
       await graph.invoke(
         { clientId, userMessage: message },
-        { configurable: { thread_id: randomUUID() } }
+        { signal: abortController.signal, configurable: { thread_id: randomUUID() } }
       );
     } catch (err) {
       const msgId = randomUUID();
