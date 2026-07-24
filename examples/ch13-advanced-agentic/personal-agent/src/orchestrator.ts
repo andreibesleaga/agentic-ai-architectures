@@ -1,6 +1,6 @@
-// Ch13 §13.8 orchestrator — the load-bearing component.
+// Ch13 §13.10 orchestrator — the load-bearing component.
 //
-// One function: `run(msg, deps)`. It implements the §13.8 state machine:
+// One function: `run(msg, deps)`. It implements the §13.10.4 state machine:
 //
 //   pairing.check
 //      ├─ not approved → pairing_required (no LLM call, no FS read)
@@ -100,7 +100,7 @@ export async function run(
   const model = deps.model ?? DEFAULT_MODEL;
   const budget = new Budget(deps.budgetOptions);
 
-  // ── §13.8 (a): pairing gate. No LLM/FS calls until the sender is approved.
+  // ── §13.10.1 (a): pairing gate. No LLM/FS calls until the sender is approved.
   const approved = await telemetry.span(
     "pairing.check",
     { channel: msg.channel, fromId: msg.fromId },
@@ -135,7 +135,7 @@ export async function run(
       };
     }
 
-    // ── §13.8 (c) (e): LLM call with vision-capable model and budget tracking.
+    // ── §13.10.1 (c) (e): LLM call with vision-capable model and budget tracking.
     let response;
     try {
       response = await telemetry.span(
@@ -170,7 +170,7 @@ export async function run(
       return { ok: true, output: text, trace: telemetry.trace() };
     }
 
-    // ── §13.8 (b): every tool_use must produce a tool_result; FS reads route
+    // ── §13.10.1 (b): every tool_use must produce a tool_result; FS reads route
     //    through the MCP server bound to AGENT_HOME (the sandbox boundary).
     const toolResults: LlmContentBlock[] = await Promise.all(
       toolUses.map(async (tu) => {

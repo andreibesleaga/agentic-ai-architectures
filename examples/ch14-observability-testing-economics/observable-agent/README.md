@@ -14,7 +14,7 @@ See [`docs/PRODUCT.md`](./docs/PRODUCT.md) for the unified PRD / SPEC / user sto
 
 ---
 
-## PRD (verbatim from §14.9.1)
+## PRD (§14.9.1)
 
 | Field          | Specification                                                                                                                                                                                                                                                                                                                                                                                                             |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -23,7 +23,27 @@ See [`docs/PRODUCT.md`](./docs/PRODUCT.md) for the unified PRD / SPEC / user sto
 | **Inputs**     | A user goal in natural language; a tool catalog (not exercised in this minimal example — the manuscript explicitly defers tool dispatch).                                                                                                                                                                                                                                                                                 |
 | **Outputs**    | A typed `Result` (`{ ok: true, output, iterations, totalTokens }` or `{ ok: false, reason, iterations, totalTokens }`) plus an OTel trace tree on stdout (or to your configured OTLP endpoint).                                                                                                                                                                                                                           |
 | **Non-goals**  | AP2 / x402 / AgentKit integration; multi-agent orchestration; durable suspension. Those build on this chassis but are out of scope for the simplest example.                                                                                                                                                                                                                                                              |
-| **Acceptance** | (a) Every step emits an OTel span with GenAI semantic-convention attributes. (b) `MAX_TOKENS`, `MAX_ITERATIONS`, and `MAX_WALL_CLOCK_MS` are enforced as hard runtime guards. (c) On 75 % budget consumption the loop degrades to a smaller model. (d) The Verifier Agent gates the final answer; rejection returns `{ ok: false, reason: "verifier-rejected: …" }`. (e) Conforms to the OTel GenAI semantic conventions. |
+| **Acceptance** | (a) Every step emits an OTel span with GenAI semantic-convention attributes. (b) `MAX_TOKENS`, `MAX_ITERATIONS`, and `MAX_WALL_CLOCK_MS` are enforced as hard runtime guards. (c) On 75 % budget consumption the loop degrades to a smaller model. (d) The Verifier Agent gates the final answer; rejection returns `{ ok: false, reason: "verifier-rejected: …" }`. (e) The instrumentation pins to OTel (SemConv v1.36.0+) with the `gen_ai_latest_experimental` opt-in and is regression-tested against the current spec. |
+
+> **Fidelity note.** The table above reproduces the manuscript's PRD; the
+> *Users*, *Inputs*, and *Outputs* rows are lightly reworded for this Bun /
+> OpenRouter port, and criterion (d)'s rejection reason carries the verifier's
+> explanation here (`"verifier-rejected: …"`). It is therefore close to, but not
+> strictly, verbatim.
+>
+> **Criterion (e) is not implemented here.** It is the one acceptance criterion
+> this sampler does not meet. `src/agent.ts` and `src/verifier.ts` set GenAI-style
+> span attributes by hand (`gen_ai.system`, `gen_ai.operation.name`,
+> `gen_ai.request.model`, `gen_ai.usage.input_tokens` /
+> `gen_ai.usage.output_tokens`), but the project does **not** take a direct,
+> version-pinned dependency on `@opentelemetry/semantic-conventions`, does **not**
+> set the `gen_ai_latest_experimental` opt-in
+> (`OTEL_SEMCONV_STABILITY_OPT_IN=gen_ai_latest_experimental`), and has **no test**
+> that regression-checks the emitted attribute names against the current SemConv
+> release. That is deliberate scope for a teaching example: the skeleton shows the
+> shape of GenAI telemetry, while pinning the convention version and regression-
+> testing against it is production hygiene left to the reader.
+
 
 ---
 
@@ -86,7 +106,7 @@ tests/
 ├── circuit-breaker.test.ts   # degrade-at-75 % behaviour
 ├── verifier.test.ts          # PASS / REJECT parsing
 ├── agent.test.ts             # full loop: happy path + verifier reject + multi-iter
-└── live.test.ts              # opt-in real OpenRouter smoke
+└── live/live.test.ts         # opt-in real OpenRouter smoke
 ```
 
 ---
@@ -182,4 +202,4 @@ The chapter is explicit about its scope. These belong in larger projects:
 
 ## License
 
-MIT — see the chapter folder LICENSE.
+MIT — see the [repository LICENSE](../../LICENSE).

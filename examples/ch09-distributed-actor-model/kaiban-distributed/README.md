@@ -21,7 +21,7 @@
 - Integrates with existing KaibanJS agents, external agentic systems, or any service that can publish via A2A / MCP / Redis / Kafka — connecting them into actor-model team flows or peer-to-peer coordination.
 
 
-[![Tests](https://img.shields.io/badge/tests-482%20passing-brightgreen)](#testing)
+[![Tests](https://img.shields.io/badge/tests-751%20passing-brightgreen)](#testing)
 [![Coverage](https://img.shields.io/badge/coverage-100%25-brightgreen)](#testing)
 [![Security](https://img.shields.io/badge/security-audit%20complete-brightgreen)](#security--compliance)
 [![TypeScript](https://img.shields.io/badge/TypeScript-strict-blue)](tsconfig.json)
@@ -835,7 +835,7 @@ Authentication and signing features are **env-var gated**: when the relevant sec
 | **SOC2 — Secrets** | All secrets via env vars; `.env` gitignored; `.env.example` has no real values |
 | **ISO 27001 — Encryption** | mTLS for Redis/Kafka; HTTPS for LLM APIs; `scripts/generate-dev-certs.sh` for staging |
 | **Observability** | OpenTelemetry; W3C `traceparent` across BullMQ/Kafka hops; `recordAnomalyEvent()` OTLP spans |
-| **Known CVE** | `kaibanjs ≥ 0.3.0` — 6 moderate CVEs via `@langchain/community` transitives; unfixable without breaking downgrade |
+| **Known advisories** | ~47 transitive advisories (0 critical, 8 high, 39 moderate) inside the pinned `kaibanjs` 0.23.1 dependency tree; none are reachable from the offline examples, and none are fixable without a breaking downgrade |
 
 ---
 
@@ -846,7 +846,7 @@ Authentication and signing features are **env-var gated**: when the relevant sec
 ```bash
 npm run build          # tsc → dist/src/ and dist/examples/
 npm run dev            # node dist/src/main/index.js (build first)
-npm run test           # 482 unit tests (no external deps)
+npm run test           # 751 unit tests (no external deps)
 npm run test:coverage  # 100% coverage — all metrics
 npm run test:e2e       # BullMQ E2E (Docker Redis auto-started)
 npm run test:e2e:kafka # Kafka E2E (Docker Kafka + Zookeeper required)
@@ -860,7 +860,7 @@ npm run lint:arch      # madge --circular src/ — no circular imports
 
 | Suite | Command | Count | Infrastructure |
 |-------|---------|-------|----------------|
-| Unit | `npm test` | 482 tests, 51 files | None (all mocked) |
+| Unit | `npm test` | 751 tests, 74 files | None (all mocked) |
 | BullMQ E2E | `npm run test:e2e` | 15 tests, 4 files | Docker Redis (auto-managed by globalSetup) |
 | Kafka E2E | `npm run test:e2e:kafka` | 3 tests, 2 files | Docker Kafka + Zookeeper |
 
@@ -919,7 +919,7 @@ kaiban-distributed/
 │       ├── index.ts    # Composition root: wires all layers + security deps, starts HTTP + actors
 │       └── config.ts   # loadConfig(); TLS config; security feature flags
 ├── tests/
-│   ├── unit/           # 482 unit tests — mirrors src/ structure, 100% coverage
+│   ├── unit/           # 751 unit tests — mirrors src/ structure, 100% coverage
 │   └── e2e/
 │       ├── distributed-execution.test.ts      # BullMQ: execution, fault tolerance, state sync
 │       ├── fan-out-fan-in.test.ts             # Parallel fan-out/fan-in workflow (7 scenarios)

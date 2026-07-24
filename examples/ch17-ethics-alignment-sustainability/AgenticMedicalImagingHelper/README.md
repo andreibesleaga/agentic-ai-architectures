@@ -62,7 +62,7 @@ output/
 
 ## Prerequisites
 
-- Node.js 20+
+- Node.js 22+
 - Google Gemini API key with access to `gemini-2.5-pro`
 
 ## Installation
@@ -138,7 +138,7 @@ Options:
 ## Development
 
 ```bash
-# Run the mocked test suite (default — 85 tests, no network)
+# Run the mocked test suite (default — 91 tests, no network)
 npm test
 
 # Same, with coverage report
@@ -228,11 +228,11 @@ This project is positioned as the bonus applied-governance example for Chapter 1
 
 | Gate                                                               | Result                                                                                        |
 | ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
-| `npm test` (default, 10 suites of mocked tests)                    | **85 / 85 pass** — coverage **97.28 % stmts · 91.52 % branches · 95 % funcs · 97.57 % lines** |
+| `npm test` (default, 10 suites of mocked tests)                    | **91 / 91 pass** — coverage **97.28 % stmts · 91.52 % branches · 95 % funcs · 97.57 % lines** |
 | `npm run test:live` (opt-in, real Gemini API via `tsx` subprocess) | **6 / 6 pass** in ~12 s using `gemini-2.5-flash`                                              |
 | `tsc --noEmit`                                                     | clean                                                                                         |
 | `eslint src tests --max-warnings 0`                                | clean                                                                                         |
-| Total tests across both gates                                      | **91 / 91**                                                                                   |
+| Total tests across both gates                                      | **97 / 97**                                                                                   |
 
 Skip behaviour: with no `GOOGLE_API_KEY` / `GEMINI_API_KEY` exported, the live suite passes a guard test and console-warns how to enable the real-API run. Default `npm test` excludes `tests/live/` via `testPathIgnorePatterns`.
 

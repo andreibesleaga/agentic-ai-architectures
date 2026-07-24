@@ -2,7 +2,7 @@
 
 > A local CLI medical-imaging analysis tool powered by Google Gemini, using a LangGraph.js fan-out / fan-in graph to analyse image series in parallel and track findings across imaging sessions. Educational use only — not a medical device.
 
-Chapter 17 companion example for *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript* (Besleaga, Wiley). Node + LangGraph.js + `@google/generative-ai`; run with `npm run dev`.
+Chapter 17 companion example for *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript* (Besleaga, Wiley). Node + LangGraph.js + `@google/genai` 2.13.0; run with `npm run dev`.
 
 ## Docs
 - [README.md](README.md): setup, run, input/output structure, and the disclaimer

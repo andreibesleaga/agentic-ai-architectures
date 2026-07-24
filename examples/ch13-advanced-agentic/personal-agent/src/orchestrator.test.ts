@@ -1,5 +1,5 @@
 // End-to-end orchestrator tests. Mocks the LLM, FS, and pairing dependencies
-// so the suite runs offline and fast. Each test pins one of the §13.8
+// so the suite runs offline and fast. Each test pins one of the §13.10.1
 // acceptance criteria listed in the plan.
 
 import { describe, test, expect } from "bun:test";
@@ -98,10 +98,10 @@ function msg(overrides: Partial<ChannelMessage> = {}): ChannelMessage {
 }
 
 // ───────────────────────────────────────────────────────────────────────────
-// §13.8 acceptance criteria
+// §13.10.1 acceptance criteria
 // ───────────────────────────────────────────────────────────────────────────
 
-describe("§13.8 acceptance criteria", () => {
+describe("§13.10.1 acceptance criteria", () => {
   test("(a) Pairing gate — unknown sender → pairing_required, no LLM/FS calls", async () => {
     const llm = makeLlm(() => {
       throw new Error("LLM must not be called before pairing");

@@ -2,7 +2,7 @@
 
 Notes for Chapter 8 of *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript*.
 
-The Kanban pattern makes a multi-agent workflow **visible**: each agent owns a column, tasks move card-by-card across the board, and a Human-in-the-Loop (HITL) gate can pause the flow before any irreversible action. This folder is a small multi-agent ETL pipeline built on KaibanJS.
+The Kanban pattern makes a multi-agent workflow **visible**: each column is a task state (`TODO` → `DOING` → `BLOCKED` → `AWAITING_VALIDATION` → `REVISE` → `VALIDATED` → `DONE`), cards move across the board as agents work them, and a Human-in-the-Loop (HITL) gate can pause the flow before any irreversible action. This folder is a small multi-agent ETL pipeline built on KaibanJS.
 
 ## Examples
 

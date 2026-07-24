@@ -20,8 +20,8 @@ Agents call `localhost:8080/v1/chat/completions` instead of `api.openai.com` dir
 | 2 | **Circuit Breaker** | Sliding-window protection against upstream cascading failures (adapted from Ch 9) |
 | 3 | **Semantic Firewall** | Detects prompt injection + blocked patterns: jailbreaks, `rm -rf /`, `curl|sh`, destructive SQL, secret exfiltration, SSRF metadata pivots |
 | 4 | **Policy Engine** | Evaluates YAML rules: model allowlists, token limits, tool restrictions, PII blocking, encryption posture |
-| 5 | **Upstream Proxy** | Forwards to OpenAI with the real API key |
-| 6 | **Audit Logger** | Append-only JSONL with a SHA-256 hash chain (EU AI Act Article 12) |
+| 5 | **Audit Logger** | Append-only JSONL with a SHA-256 hash chain (EU AI Act Article 12) — written *before* the request leaves the process |
+| 6 | **Upstream Proxy** | Forwards to OpenAI with the real API key |
 
 If any gate rejects, the proxy returns a local `403` or `503` and the upstream connection is never opened. Every request — forwarded or blocked — is audit-logged.
 

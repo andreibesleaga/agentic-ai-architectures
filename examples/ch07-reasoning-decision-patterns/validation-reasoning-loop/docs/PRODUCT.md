@@ -28,7 +28,7 @@ A propose-validate-score-execute-reflect loop that gates every model proposal th
 **Non-functional**
 
 - Strict TypeScript; Bun runtime; tests pass without API keys via the scripted proposer.
-- Local file dependency on the Ch6 buffer: `"@book/ch06-experience-buffer": "file:../../ch06-memory-patterns/experience-buffer"`.
+- Vendored byte-identical copy of the Ch6 buffer at `src/buffer.ts` (deliberate copy — no workspace/file dependency; only runtime dep is `zod`).
 
 **Out-of-scope**
 

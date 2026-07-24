@@ -13,4 +13,4 @@ Chapter 7 (§7.11) companion example for *Agentic AI Architectures: Multi-Agent 
 - [src/](src/): proposer, validator, scorer, executor modules
 
 ## Optional
-- [package.json](package.json): the `file:` workspace link to Chapter 6's `experience-buffer`
+- [package.json](package.json): a single runtime dependency (`zod`) — the Chapter 6 buffer is vendored into `src/buffer.ts`, not linked

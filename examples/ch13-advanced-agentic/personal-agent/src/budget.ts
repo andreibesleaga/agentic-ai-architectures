@@ -1,4 +1,4 @@
-// Per-run budget enforcement. Implements the manuscript §13.8.5 `runConfig`
+// Per-run budget enforcement. Implements the manuscript §13.10.5 `runConfig`
 // fields (maxTokens / maxIterations / maxWallClockMs) as a single small class
 // so the orchestrator can ask one question — `b.exceeded()` — after every step.
 

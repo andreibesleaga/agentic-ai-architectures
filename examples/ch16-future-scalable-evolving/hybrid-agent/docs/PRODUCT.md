@@ -30,7 +30,7 @@ The PRD lives verbatim in [`../README.md`](../README.md) (lifted from manuscript
 
 - Strict TS, Bun runtime, two Dockerfiles (`infra/Dockerfile` for orchestrator, `infra/mcp.Dockerfile` for MCP server).
 - Three test tiers: offline / live API / full K8s E2E (the last spins up Docker images on a real `kind` cluster).
-- gVisor-isolated sandbox runtime for the executed code.
+- Sandboxed runtime for the executed code: `KubernetesSandbox` runs each `exec` in its own pod, gVisor-isolated **when the gVisor RuntimeClass/CRDs are installed on the cluster** (the fallback is a plain alpine Deployment). The `LocalSandbox` used for offline runs provides no isolation at all.
 
 **Out-of-scope**
 

@@ -1,4 +1,4 @@
-// DM-pairing manager. The manuscript §13.7.1 / §13.8.1 describes this gate:
+// DM-pairing manager. The manuscript §13.7.1 / §13.10.1 (a) describes this gate:
 // a new sender on any channel must be approved before the orchestrator spends
 // LLM tokens on them. We persist the allowlist (and pending codes) to a JSON
 // file so approvals survive restarts.

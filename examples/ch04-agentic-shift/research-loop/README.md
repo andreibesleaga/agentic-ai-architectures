@@ -19,7 +19,7 @@ See [`docs/PRODUCT.md`](./docs/PRODUCT.md) for the unified PRD / SPEC / user sto
 
 ## Prerequisites
 
-- Node.js ≥ 20
+- Node.js ≥ 22
 - An Anthropic API key
 
 ```bash

@@ -43,16 +43,16 @@ A staging area between perception and long-term memory; in agentic systems it al
 | **ABBEL** (Lidayan et al. 2025, arXiv:2512.20111) | Belief state expressed in natural language; agent acts on the posterior alone |
 | **ReasoningBank** (Ouyang et al. 2025, arXiv:2509.25140) | Failure mining → preventative guardrails + Memory-Aware Test-Time Scaling |
 | **G-Memory** (Zhang et al. NeurIPS 2025, arXiv:2506.07398) | 3-tier hierarchical graph for multi-agent systems |
-| **HiMem** (Wang et al. 2026, arXiv:2601.06377) | Topic-aware event-surprise dual-channel segmentation |
+| **HiMem** (Zhang, Yang, Tan, et al. 2026, arXiv:2601.06377) | Topic-aware event-surprise dual-channel segmentation |
 | **Mnemosyne** (Jonelagadda et al. 2025, arXiv:2510.08601) | Probabilistic temporal decay + core summary; edge-compatible |
 | **MemPalace** (lhl 2025) | Method-of-Loci spatial hierarchy; deterministic write path |
 | **Karpathy LLM Wiki** | Pre-compiled Markdown KB; immutable Raw Sources layer + `CLAUDE.md`/`AGENTS.md` schema |
 | **Amazon Bedrock AgentCore Memory** | GA 2026; episodic store + cross-episodic reflection |
 | **GABBE** (Besleaga 2026) | 4-layer memory + 10-Gate enforcement for coding agents |
 
-**Enterprise managed-memory** (§6.5.9) — pick a platform rather than rebuilding the substrate: **Mem0** (vector + graph + key-value composite; SOC 2), **Zep + Graphiti** (temporal knowledge graph with `valid_at`/`invalid_at`; SOC 2 Type II + HIPAA BAA), **LangMem** (LangChain-native), **Microsoft Agent Framework** (Azure-native), with **Qdrant** / **Pinecone** as vector substrates.
+**Enterprise managed-memory** (§6.5.10) — pick a platform rather than rebuilding the substrate: **Mem0** (vector + graph + key-value composite; SOC 2), **Zep + Graphiti** (temporal knowledge graph with `valid_at`/`invalid_at`; SOC 2 Type II + HIPAA BAA), **LangMem** (LangChain-native), **Microsoft Agent Framework** (Azure-native), with **Qdrant** / **Pinecone** as vector substrates.
 
-**Memory poisoning** (§6.5.10) is the new attack surface: an adversary plants instructions the agent stores; the poison alters behaviour on every future retrieval and persists across sessions. Mitigations: **audit logging** (hash-chained), **RBAC at retrieval time** (not just at write time), **shadow-agent discovery**, **multi-tenancy + dual-gate access**. These threats are why the Conscience Layer below is *structural*, not prompt-engineered.
+**Memory poisoning** (§6.5.12) is the new attack surface: an adversary plants instructions the agent stores; the poison alters behaviour on every future retrieval and persists across sessions. Mitigations: **audit logging** (hash-chained), **RBAC at retrieval time** (not just at write time), **shadow-agent discovery**, **multi-tenancy + dual-gate access**. These threats are why the Conscience Layer below is *structural*, not prompt-engineered.
 
 ## §6.6 — The Conscience Layer
 
@@ -68,10 +68,10 @@ Long sessions suffer **instruction drift**: foundational ethical and operational
 cd experience-buffer
 bun install
 bun run dev    # 10 experiences in; failures (priority 1.0) replayed ~5× more than successes (priority 0.2)
-bun test       # strict typecheck + (a)–(d) acceptance criteria
+bun run test   # strict typecheck + (a)–(d) acceptance criteria
 ```
 
-Ch 7's `validation-reasoning-loop` imports this as `@book/ch06-experience-buffer` so rejected plans + reflections land in the same buffer.
+Ch 7's `validation-reasoning-loop` vendors a byte-identical copy of this buffer (`src/buffer.ts`) so rejected plans + reflections land in the same buffer while the example stays self-contained.
 
 **Bottom line.** A 2026 agent isn't powerful because its context window is bigger. It's powerful because it has a tagged, managed, prioritized, decaying, auditable memory substrate underneath it, plus a Conscience Layer that re-injects the rules the rolling buffer forgets.
 

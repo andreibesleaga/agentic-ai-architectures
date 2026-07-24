@@ -1,6 +1,6 @@
 # Observable Agent — Product Design
 
-> Companion document for **Chapter 14 §14.9** of *Agentic AI Architectures: Multi-Agent Systems with TypeScript*. The project's `README.md` already carries the manuscript-verbatim PRD; this PRODUCT.md is the unified product view.
+> Companion document for **Chapter 14 §14.9** of *Agentic AI Architectures: Multi-Agent Systems with TypeScript*. The project's `README.md` already carries the manuscript PRD (with a note on the one acceptance criterion this sampler does not implement); this PRODUCT.md is the unified product view.
 
 ## 1. Summary
 
@@ -8,7 +8,7 @@ The simplest observable autonomous agent: a ReAct-shaped loop with full OTel tel
 
 ## 2. PRD — see README.md
 
-The PRD lives verbatim in [`../README.md`](../README.md) (lifted from manuscript §14.9.1). Summary:
+The PRD lives in [`../README.md`](../README.md) (from manuscript §14.9.1, with a fidelity note). Summary:
 
 - **Audience.** Single developer locally; production target is Node 22 / Bun + any OTel-compliant backend.
 - **Goals.** Hard budget caps; OTel coverage; circuit breaker; Verifier Agent for final-output gating.

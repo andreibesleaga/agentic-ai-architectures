@@ -17,7 +17,7 @@ bun install
 
 bun run dev      # 10 experiences in, 1000-trial sampling out; shows failures (priority 1.0) replayed ~5× more often than successes (priority 0.2)
 
-bun test         # strict typecheck + acceptance suite (a)–(d)
+bun run test     # strict typecheck + acceptance suite (a)–(d)
 ```
 
 Expected demo output:
@@ -47,16 +47,16 @@ The five §6.7 primitives the snippet exposes — all in `src/buffer.ts`:
 
 | # | Criterion | How it's verified |
 | - | --------- | ----------------- |
-| (a) | add / sample / updatePriority in O(log N) | `(a)` test: 1024 adds + 8192 samples complete in ~1s |
+| (a) | `sample` in O(log N); `add` / `updatePriority` are O(N) bounded by capacity (they `findIndex` a slot) | `(a)` test: 1024 adds + 8192 samples complete in ~1s |
 | (b) | High-priority surfaced more than uniform | `(b)` test: priority-1.0 entries selected ~10× more than priority-0.1 |
 | (c) | Reflections persist across restarts | `(c)` test: write, then new ExperienceBuffer reloads the same reflection |
 | (d) | Eviction preserves top-k | `(d)` test: lowest-priority entry is always the one evicted |
 
 ## How Ch 7 uses this
 
-The Ch 7 `validation-reasoning-loop` example imports this package as `@book/ch06-experience-buffer`. When the loop's validator rejects a plan or a tool throws, the failure is written here with a verbalized reflection so the next reasoning pass can learn from it.
+The Ch 7 `validation-reasoning-loop` example vendors a byte-identical copy of this buffer into its own `src/buffer.ts` (deliberate copy, not a workspace dependency, so each example stays self-contained). When the loop's validator rejects a plan or a tool throws, the failure is written here with a verbalized reflection so the next reasoning pass can learn from it.
 
 ## Differences from the manuscript snippet (§6.7.4)
 
-- `SumTree.sample` returns `-1` when the tree is empty (manuscript snippet returns an out-of-range slot in that case — the README guards both call sites accordingly).
+- `SumTree.sample` returns `-1` when the tree is empty, exactly as in the manuscript listing; `ExperienceBuffer.sample()` checks for that sentinel before indexing `items`.
 - Strict TypeScript means we use non-null assertions (`nodes[idx]!`) and explicit type guards in `list()` — purely structural, no behaviour change.

@@ -13,7 +13,7 @@ Kahneman's split: **System 1** is fast, pattern-matching; **System 2** is slow, 
 ## §7.3 — Adding deliberation
 
 - **Test-time compute** — buy deliberation at inference time, not in pre-training. The architect chooses how much to spend per turn.
-- **Project Aletheia** (Du et al. 2026, arXiv:2601.14290) — distil the *process of error repair* into a small model via verifier-guided fine-tuning on traces that include explicit self-corrections. Makes System 2 tractable on the edge.
+- **Project Aletheia** (Dixit, Liang, Telang, et al. 2026, arXiv:2601.14290) — distil the *process of error repair* into a small model via verifier-guided fine-tuning on traces that include explicit self-corrections. Makes System 2 tractable on the edge.
 
 ## §7.4 — The Reflection family
 
@@ -37,7 +37,7 @@ The chapter's central artefact and the §7.11 runnable. Six steps: (1) state ini
 
 ## §7.9 — GABBE RARV + 10-Gate Quality System
 
-GABBE (Besleaga 2026) is §7.6 applied to AI software engineering. **RARV** = Reason → Act (via MCP) → Reflect → Verify (linters + types + TDD). The **10-Gate Quality System** sequences every feature through S01 Requirements → S05 Implementation → S06 Testing → S07 Security → S08 Code Review → S09 Staging → S10 Production with HITL at critical junctions.
+GABBE (Besleaga 2026) is §7.6 applied to AI software engineering. **RARV** = Reason → Act (via MCP) → Reflect → Verify (linters + types + TDD). The **10-Gate Quality System** sequences every feature through S01 Requirements → S02 Design → S03 Specification → S04 Tasks → S05 Implementation → S06 Testing → S07 Security → S08 Code Review → S09 Staging → S10 Production with HITL at critical junctions.
 
 ## §7.10 — REMem (reasoning + episodic memory)
 
@@ -47,7 +47,7 @@ A reasoning loop that can't consult its own past is doomed to repeat it. **REMem
 
 ## Runnable: validation-reasoning-loop
 
-📦 **[`validation-reasoning-loop/`](./validation-reasoning-loop/)** — Bun example that imports `@book/ch06-experience-buffer` as a workspace dep. Composes the Ch 4 Loop + Ch 4 Evaluator-Optimizer + Ch 6 Experience Buffer into the §7.8 flow. OpenRouter proposer with deterministic scripted fallback; **6/6 tests pass** covering all §7.11 acceptance criteria.
+📦 **[`validation-reasoning-loop/`](./validation-reasoning-loop/)** — Bun example that vendors a byte-identical copy of the Ch 6 experience buffer into `src/buffer.ts` (deliberate copy, not a workspace dep). Composes the Ch 4 Loop + Ch 4 Evaluator-Optimizer + Ch 6 Experience Buffer into the §7.8 flow. OpenRouter proposer with deterministic scripted fallback; **6/6 tests pass** covering all §7.11 acceptance criteria.
 
 ```bash
 cd validation-reasoning-loop
@@ -63,7 +63,7 @@ bun test       # strict typecheck + (a)–(d) acceptance criteria
 - Shinn et al., *Reflexion: Language Agents with Verbal RL*, NeurIPS 2023. [arXiv:2303.11366](https://arxiv.org/abs/2303.11366)
 - Zhou et al., *Language Agent Tree Search (LATS)*, 2024. [arXiv:2310.04406](https://arxiv.org/abs/2310.04406)
 - Kim, *Structured Cognitive Loop / R-CCAM*, 2025. [arXiv:2511.17673](https://arxiv.org/abs/2511.17673)
-- Du et al., *Project Aletheia*, 2026. [arXiv:2601.14290](https://arxiv.org/abs/2601.14290)
+- Dixit, Liang, Telang, et al., *Project Aletheia*, 2026. [arXiv:2601.14290](https://arxiv.org/abs/2601.14290)
 - Wei, Li, Jiang, *SLOW Framework*, 2026. [arXiv:2603.28062](https://arxiv.org/abs/2603.28062)
 - Shu et al., *REMem*, ICLR 2026. [arXiv:2602.13530](https://arxiv.org/abs/2602.13530)
 - Besleaga, *GABBE*, 2026. <https://github.com/andreibesleaga/GABBE>

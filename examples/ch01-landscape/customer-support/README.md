@@ -108,7 +108,7 @@ packages/
   use-cases/                    Supervisor graph, triage, 4 workflows, HITL gate
   adapters/                     LLM gateway, MCP client, AG-UI presenters, controllers
   infrastructure/               SQLite, MCP server (9 tools), OpenRouter, LangSmith
-tests/unit/                     36 unit tests · 9 files
+tests/unit/                     69 unit tests · 15 files
 tests/integration/              E2E tests · 5 files (Docker)
 docs/PRODUCT.md                  Unified product/design summary
 ```
