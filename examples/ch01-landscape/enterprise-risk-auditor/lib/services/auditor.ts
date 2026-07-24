@@ -1,12 +1,24 @@
 import { tavily } from '@tavily/core';
 import FirecrawlApp from '@mendable/firecrawl-js';
 
-const firecrawl = new FirecrawlApp({ apiKey: process.env.FIRECRAWL_API_KEY! });
-const search = tavily({ apiKey: process.env.TAVILY_API_KEY! });
+// Built on first use, not at import time: these SDKs throw when their key is
+// missing, and `next build` imports every route module to collect page data.
+let firecrawlClient: FirecrawlApp | undefined;
+let searchClient: ReturnType<typeof tavily> | undefined;
+
+function getFirecrawl(): FirecrawlApp {
+  firecrawlClient ??= new FirecrawlApp({ apiKey: process.env.FIRECRAWL_API_KEY! });
+  return firecrawlClient;
+}
+
+function getSearch(): ReturnType<typeof tavily> {
+  searchClient ??= tavily({ apiKey: process.env.TAVILY_API_KEY! });
+  return searchClient;
+}
 
 export async function gatherIntelligence(url: string): Promise<{ docs: string; news: string }> {
-  const scrape = await firecrawl.scrapeUrl(`${url}/security`, { formats: ['markdown'] });
-  const newsResult = await search.search(
+  const scrape = await getFirecrawl().scrapeUrl(`${url}/security`, { formats: ['markdown'] });
+  const newsResult = await getSearch().search(
     `security breaches or data leaks for ${url}`,
     { searchDepth: 'advanced' }
   );
