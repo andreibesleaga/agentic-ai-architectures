@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+title: >-
+  Agentic AI Architectures: Multi-Agent System Patterns with TypeScript —
+  companion code
+message: >-
+  If you use this companion code, please cite the book it accompanies
+  (see preferred-citation below).
+type: software
+authors:
+  - family-names: Besleaga
+    given-names: Andrei Nicolae
+    alias: andreibesleaga
+repository-code: 'https://github.com/andreibesleaga/agentic-ai-architectures'
+abstract: >-
+  Runnable companion code for the book "Agentic AI Architectures: Multi-Agent
+  System Patterns with TypeScript". Nineteen self-contained TypeScript example
+  projects, one or more per chapter, covering agentic patterns, memory and
+  reasoning loops, the Kanban and distributed actor models, team archetypes,
+  the A2A and MCP protocols, observability, governance, and ethics. Every
+  project runs offline and deterministically with no API keys.
+keywords:
+  - agentic-ai
+  - multi-agent-systems
+  - typescript
+  - llm
+  - ai-agents
+  - design-patterns
+  - model-context-protocol
+  - agent2agent
+license: MIT
+version: v0.2
+preferred-citation:
+  type: book
+  title: 'Agentic AI Architectures: Multi-Agent System Patterns with TypeScript'
+  authors:
+    - family-names: Besleaga
+      given-names: Andrei Nicolae
+  publisher:
+    name: Wiley
+  year: 2026

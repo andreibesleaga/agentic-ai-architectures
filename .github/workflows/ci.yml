@@ -73,8 +73,9 @@ jobs:
         run: npm test
 
   # ---------------------------------------------------------------------------
-  # pnpm + turbo workspaces. Node 22 because customer-support builds
-  # better-sqlite3 (prebuilt binaries land on 22) and ch02 pins engines >=22.
+  # pnpm + turbo workspaces. Node 24 to match both projects' .nvmrc and the
+  # branch baseline. (pnpm 10 blocks lifecycle scripts by default, so
+  # better-sqlite3 installs from its prebuilt binary — no compile step.)
   # ---------------------------------------------------------------------------
   pnpm-group:
     name: pnpm / ${{ matrix.name }}
@@ -95,7 +96,7 @@ jobs:
           version: 10
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: pnpm
           cache-dependency-path: ${{ matrix.dir }}/pnpm-lock.yaml
       - name: install
