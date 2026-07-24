@@ -12,7 +12,7 @@ A standalone Node + Fastify reverse proxy that sits between AI agents and LLM pr
 - **Problem.** Per-agent governance is unauditable and inconsistent; a network-layer policy boundary unifies enforcement, logging, and incident response across every agent.
 - **Goals.** (a) policy enforcement as a proxy hop, not a library; (b) YAML-driven role / model / tool / PII / encryption rules; (c) tamper-evident audit; (d) OWASP LLM-Top-10 coverage (LLM01 / 02 / 06 / 10).
 - **Non-goals.** Replacing the agent's own guardrails; SLO-grade availability beyond the breaker; full proxy feature parity with NGINX.
-- **Acceptance criteria.** Every guard rejects locally before the upstream socket opens; the audit log is hash-chain-verifiable; policy reload needs no restart; the full unit + integration suite passes (`npm test`).
+- **Acceptance criteria.** Every guard rejects locally before the upstream socket opens; the audit log is hash-chain-verifiable; `policies.yml` is loaded once at startup, so editing it requires a proxy restart to take effect; the full unit + integration suite passes (`npm test`).
 
 ## 3. Surfaces
 
@@ -25,7 +25,7 @@ A standalone Node + Fastify reverse proxy that sits between AI agents and LLM pr
 ## 4. User Stories
 
 1. *As a platform owner, I want one policy file for all agents so that I don't ship policy in every agent's code.*
-   - Given `policies.yml`, when the proxy reloads, every subsequent request is gated against the new rules without restart.
+   - Given an edited `policies.yml`, when the proxy is restarted, every subsequent request is gated against the new rules. (Policy is read once in the `YamlPolicyEngine` constructor; there is no hot reload.)
 
 2. *As a security engineer, I want PII to never leave the perimeter so that prompt-injection can't exfiltrate secrets.*
    - Given a request body containing an SSN regex, when the firewall + policy engine run, the request returns 403 with `code: "pii-blocked"` and never reaches the upstream.

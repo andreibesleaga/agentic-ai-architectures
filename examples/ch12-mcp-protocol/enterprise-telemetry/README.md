@@ -61,7 +61,7 @@ bun test
 
 Runs `tsc --noEmit` (strict typecheck) followed by `bun test src/server.test.ts`,
 which spawns the MCP server as a subprocess via the SDK's `StdioClientTransport`
-and asserts every §12.9 acceptance criterion (Table 12-4):
+and asserts every §12.9 acceptance criterion (Table 12-5):
 
 - **(a)** Tool is registered with a Zod-validated input schema. The JSON-Schema
   the host advertises includes `customerId: { type: "string", minLength: 5 }`
@@ -73,7 +73,7 @@ and asserts every §12.9 acceptance criterion (Table 12-4):
   test reads the server's stderr stream and confirms both startup and per-call
   log lines arrived there.
 - **(d)** The project compiles under `strict: true` (chained `tsc --noEmit`)
-  and pins `@modelcontextprotocol/sdk` to the current stable major (`^1.x`).
+  and pins `@modelcontextprotocol/sdk` to an exact version (`1.29.0`).
 - **Live LLM mode (conditional).** If `OPENROUTER_API_KEY` is set, the
   happy-path test asserts the summary text differs from the template fallback
   (proving the LLM path executed). Otherwise it asserts the fallback was used.
@@ -100,16 +100,11 @@ host take an equivalent stdio launch entry.
 
 The standard-library port makes a few deliberate, small changes:
 
-1. **`inputSchema` shape (correction).** §12.9.4 writes
-   `inputSchema: z.object({ … })`. The SDK's `registerTool` actually expects a
-   `ZodRawShape` — the raw `{ key: ZodType }` map, *not* wrapped in `z.object()`.
-   This example uses the unwrapped form so it actually compiles. Behaviour is
-   identical; the SDK wraps the shape internally.
-2. **Bun runtime.** Manuscript references `node`; this example launches with
+1. **Bun runtime.** Manuscript references `node`; this example launches with
    `bun` so the TypeScript source can be the artifact (no build step).
-3. **Graceful shutdown.** The server installs `SIGINT` / `SIGTERM` handlers so
+2. **Graceful shutdown.** The server installs `SIGINT` / `SIGTERM` handlers so
    the test runner can spawn and tear down the process cleanly.
-4. **Out of scope (deliberately).** OAuth 2.1 / PKCE, Streamable HTTP transport,
+3. **Out of scope (deliberately).** OAuth 2.1 / PKCE, Streamable HTTP transport,
    elicitation, dynamic resource templates, tool pinning. The chapter's §12.5,
    §12.6, and §12.8 describe the production posture; this example is the
    minimal chassis those features layer on top of.

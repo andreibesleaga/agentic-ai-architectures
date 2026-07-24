@@ -1,8 +1,8 @@
 #!/usr/bin/env bun
 // MCP server for Ch12 §12.9 — exposes a single tool, `fetch_customer_telemetry`.
-// Matches the manuscript snippet (§12.9.4) with one small correction: the SDK's
-// `inputSchema` accepts a ZodRawShape (the raw `{ key: ZodType }` map), not a
-// `z.object()` wrapper. The behaviour is identical; the type is just unwrapped.
+// Matches the manuscript snippet (§12.9.4): `inputSchema` is a ZodRawShape
+// (the raw `{ key: ZodType }` map), which is what the SDK's `registerTool`
+// expects — it wraps the shape internally and emits the JSON Schema.
 
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";

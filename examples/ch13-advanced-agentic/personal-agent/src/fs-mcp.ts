@@ -1,5 +1,5 @@
 // MCP filesystem client. Spawns @modelcontextprotocol/server-filesystem over
-// stdio with `agentHome` as the only allowed directory — the §13.8 sandbox
+// stdio with `agentHome` as the only allowed directory — the §13.10 sandbox
 // boundary. The server itself enforces path containment (no `..` escapes).
 
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";

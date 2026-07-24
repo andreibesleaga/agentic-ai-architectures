@@ -114,8 +114,14 @@ export class MockLlm implements Llm {
  * The selection point: a live `OpenRouterLlm` when `OPENROUTER_API_KEY` is set,
  * otherwise a `MockLlm` driven by the caller's script. Every archetype module
  * exports its own script, so an offline run is fully deterministic.
+ *
+ * Under `bun test` (which sets NODE_ENV=test) the mock always wins unless the
+ * run explicitly opts in with RUN_LIVE_TESTS=1 — the same gate `tests/live/`
+ * uses. Without that guard a contributor with a key in `.env` would silently
+ * turn the deterministic suite into a live, rate-limited, timing-dependent one.
  */
 export function makeLlm(script: string[]): Llm {
-  const apiKey = process.env.OPENROUTER_API_KEY;
+  const underTest = process.env.NODE_ENV === "test" && process.env.RUN_LIVE_TESTS !== "1";
+  const apiKey = underTest ? undefined : process.env.OPENROUTER_API_KEY;
   return apiKey ? new OpenRouterLlm(apiKey) : new MockLlm(script);
 }

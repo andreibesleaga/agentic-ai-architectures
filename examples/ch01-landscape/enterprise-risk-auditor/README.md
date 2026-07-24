@@ -55,7 +55,7 @@ npm run dev                   # http://localhost:3000
 npm test
 ```
 
-4 test files, 21 tests covering compliance, auditor services, graph nodes, and HITL routing.
+4 test files, 25 tests covering compliance, auditor services, graph nodes, and HITL routing.
 
 ## Deployment
 

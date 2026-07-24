@@ -1,5 +1,5 @@
 // Acceptance criteria from §6.7.1 Table 6-4:
-//   (a) Add/sample/update each in O(log N).
+//   (a) Sample in O(log N); add/update are O(N) bounded by capacity (slot lookup via findIndex).
 //   (b) High-reward and high-error events are surfaced more often than uniform sampling.
 //   (c) Reflections persist across process restarts (file-backed state).
 //   (d) Buffer eviction preserves the top-_k_ priority entries when capacity is reached.

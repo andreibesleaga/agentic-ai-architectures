@@ -115,10 +115,10 @@ $EDITOR .env    # set OPENROUTER_API_KEY
 ```bash
 bun install
 bun run typecheck
-bun test
+bun run test
 ```
 
-Covers schemas, orchestrator (happy + budget cap + iter cap + schema reject), reflection JSONL invariants, and a real-subprocess MCP smoke test against a temp SQLite database. ~15 assertions, all in-process.
+Covers schemas, orchestrator (happy + budget cap + iter cap + schema reject), reflection JSONL invariants, and a real-subprocess MCP smoke test against a temp SQLite database. 19 tests / 58 `expect()` assertions, all in-process.
 
 ## Tier 2 — live (real OpenRouter + real MCP, no K8s)
 
@@ -189,4 +189,4 @@ Free-remote alternates (Civo + GitHub Actions) are documented in [`infra/k8s/REA
 
 ## License
 
-MIT — see the chapter folder LICENSE.
+MIT — see the [repository LICENSE](../../LICENSE).

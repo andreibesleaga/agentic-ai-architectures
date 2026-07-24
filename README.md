@@ -48,7 +48,7 @@ Every example sits in its own folder under [`examples/`](./examples/), keyed to 
 Different chapters teach different stacks on purpose. You don't need every toolchain to read the book; pick the chapter you care about and use what its README asks for.
 
 - **Bun** (Chs 1 eco-pharma-redesigner, 3, 6, 7, 10, 12, 13, 14, 16) — native TypeScript, built-in test runner, zero build step. Used for the smallest, most-recent examples.
-- **Node + tsx** (Chs 4, 5, 8, 9, 11, 15) — wider familiarity, more existing tooling. Used where third-party SDKs or vitest are central.
+- **Node + npm** (Chs 1 enterprise-risk-auditor, 4, 5, 8, 9, 11, 15, 17) — wider familiarity, more existing tooling. Used where third-party SDKs, Next.js or vitest/Jest are central; `tsx` is added wherever a CLI entrypoint runs TypeScript directly.
 - **pnpm + Turborepo workspace** (Chs 1 customer-support, 2) — used where the chapter demonstrates a real monorepo / production deploy shape.
 
 ## Conventions across the folders
@@ -68,12 +68,12 @@ Every example was last installed from a clean tree and verified on the toolchain
 
 | Tool | Version tested | Notes |
 | ---- | -------------- | ----- |
-| Node.js | 24.13.0 | LTS ≥ 20 required (`engines` + `.nvmrc`); `customer-support` pins Node 22 for prebuilt `better-sqlite3` |
-| Bun | 1.3.7 | Chapters 1 (eco-pharma), 6, 7, 12, 13, 14, 16 |
+| Node.js | 24.13.0 | LTS ≥ 20 is the floor; eight projects require ≥ 22 (see each `engines`); `customer-support` pins Node 22 for prebuilt `better-sqlite3` |
+| Bun | 1.3.7 | Chapters 1 (eco-pharma), 3, 6, 7, 10, 12, 13, 14, 16 |
 | pnpm | 10.33 | Chapter 1 (customer-support) and Chapter 2 workspaces |
-| TypeScript | 5.9.3 | All projects, exact-pinned (print-locked baseline). TS 7.0.2 was evaluated 2026-07-16: Chs 2, 5, 6, 7, 8, 13, 14, 16 and the Ch 9 board UI pass typecheck + tests on it; blocked elsewhere by Next.js builds (Ch 1), ts-jest (Ch 17), removed `node10`/`baseUrl` options (Ch 9 backend, Ch 15), and a Node ambient-types regression (Chs 4, 11). Adoption deferred to the `updates` branch to keep `main` print-locked |
+| TypeScript | 5.9.3 | Exact-pinned on every project that declares it (print-locked baseline); `eco-pharma-redesigner` declares none and relies on Bun's native TypeScript. TS 7 adoption lives on the [`updates`](https://github.com/andreibesleaga/agentic-ai-architectures/tree/updates) branch, which runs 7.0.2 on 14 of the 19 projects — the other 5 stay on 5.9.3 because Next.js's embedded checker, `typescript-eslint` and `ts-jest` still cap it. `main` stays on 5.9.3 so the printed listings stay reproducible |
 
-_Last full audit: 2026-07-21 — all unit/integration suites pass offline from clean `npm ci`/frozen installs (19 projects, ~1,200 tests, incl. the ch03/ch10 samplers verified offline and live against OpenRouter). Chapter 9 Docker E2E (Redis/Kafka/security) last verified green 2026-05-22._
+_Last full audit: 2026-07-24 — all unit/integration suites pass offline from clean `npm ci`/frozen installs (19 projects, ~1,200 tests, incl. the ch03/ch10 samplers verified offline and live against OpenRouter). Chapter 9 Docker E2E (Redis/Kafka/security) last verified green 2026-05-22._
 
 ## License
 

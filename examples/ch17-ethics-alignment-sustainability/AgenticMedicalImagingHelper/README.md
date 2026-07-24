@@ -62,7 +62,7 @@ output/
 
 ## Prerequisites
 
-- Node.js 20+
+- Node.js 22+
 - Google Gemini API key with access to `gemini-2.5-pro`
 
 ## Installation

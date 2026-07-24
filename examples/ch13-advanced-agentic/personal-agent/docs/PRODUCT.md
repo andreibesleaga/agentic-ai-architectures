@@ -1,6 +1,6 @@
 # Local Multi-Modal Personal Agent — Product Design
 
-> Companion document for **Chapter 13 §13.8** of *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript*.
+> Companion document for **Chapter 13 §13.10** of *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript*.
 
 ## 1. Summary
 
@@ -67,22 +67,22 @@ The simplest local personal agent that exhibits every Ch13 primitive: a Bun-runt
 
 | Chapter primitive (§) | Implementation |
 |------------------------|-----------------|
-| State-machine orchestrator (§13.8.4) | `src/orchestrator.ts` `run(msg, deps)` |
-| Pairing gate (§13.8.2) | `src/pairing.ts` + pairing.check transition |
-| MCP filesystem sandbox (§13.8.3) | `src/fs-mcp.ts` spawning server-filesystem |
-| Budget (§13.8.5) | `src/budget.ts` Budget + BudgetReason |
-| Channel abstraction (§13.8.1) | `src/channel-{cli,telegram}.ts` + `ChannelMessage` type |
-| OTel-shaped spans (§13.8.6) | `src/telemetry.ts` stderr JSON lines |
-| Vision-capable model (§13.8.7) | Anthropic `messages.create` with image content parts |
+| State-machine orchestrator (§13.10.5) | `src/orchestrator.ts` `run(msg, deps)` |
+| Pairing gate (§13.10.1 (a)) | `src/pairing.ts` + pairing.check transition |
+| MCP filesystem sandbox (§13.10.1 (b)) | `src/fs-mcp.ts` spawning server-filesystem |
+| Budget (§13.10.1 (e)) | `src/budget.ts` Budget + BudgetReason |
+| Channel abstraction (§13.10.2) | `src/channel-{cli,telegram}.ts` + `ChannelMessage` type |
+| OTel-shaped spans (§13.10.1 (d)) | `src/telemetry.ts` stderr JSON lines |
+| Vision-capable model (§13.10.1 (c)) | Anthropic `messages.create` with image content parts |
 | Sandbox-root fixture | `agent-home/` directory (default for `AGENT_HOME`) |
 
 ## 7. Summary
 
-This is the **operating-system-level personal agent** — the simplest project that exhibits filesystem sandboxing, sender approval, budgets, and tracing under one orchestrator. The repo deliberately implements its own state machine over `@anthropic-ai/sdk` rather than depending on a higher-level agent SDK; the manuscript snippet at §13.8.5 uses `@openai/agents` for educational clarity, and the NOTE there explains the divergence. Ch14 swaps `telemetry.ts` for a real OTel SDK; Ch15 wraps the LLM call in a compliance proxy; Ch16 takes this and scales it across cloud + edge.
+This is the **operating-system-level personal agent** — the simplest project that exhibits filesystem sandboxing, sender approval, budgets, and tracing under one orchestrator. The repo deliberately implements its own state machine over `@anthropic-ai/sdk` rather than depending on a higher-level agent SDK; the manuscript snippet at §13.10.5 uses `@openai/agents` for educational clarity, and the NOTE there explains the divergence. Ch14 swaps `telemetry.ts` for a real OTel SDK; Ch15 wraps the LLM call in a compliance proxy; Ch16 takes this and scales it across cloud + edge.
 
 ## 8. References
 
-- Manuscript: Ch13 §13.8 entire (orchestrator + state machine + listing).
+- Manuscript: Ch13 §13.10 entire (orchestrator + state machine + listing).
 - Code: `src/{orchestrator,budget,pairing,fs-mcp,llm,telemetry,types,channel-cli,channel-telegram,main,pair-cli}.ts`; `src/orchestrator.test.ts`; `agent-home/`.
 - External: `@anthropic-ai/sdk`, `@modelcontextprotocol/sdk`, `@modelcontextprotocol/server-filesystem`, `grammy`.
 - Cross-chapter: Ch12 (MCP servers), Ch14 (real OTel), Ch15 (governance proxy), Ch16 (cloud + edge scaling).

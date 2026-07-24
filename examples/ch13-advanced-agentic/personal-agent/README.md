@@ -1,4 +1,4 @@
-# Ch13 §13.8 — Local Multi-Modal, Multi-Channel Bun Agent
+# Ch13 §13.10 — Local Multi-Modal, Multi-Channel Bun Agent
 
 Notes for Chapter 13 of *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript*.
 
@@ -67,7 +67,7 @@ bun test
 ```
 
 Runs `tsc --noEmit` (strict) then `bun test src/orchestrator.test.ts`, which
-mocks the LLM, FS, and pairing dependencies and pins every §13.8 acceptance
+mocks the LLM, FS, and pairing dependencies and pins every §13.10.1 acceptance
 criterion:
 
 - **(a)** Pairing gate — an un-paired sender returns `pairing_required` and
@@ -84,7 +84,7 @@ criterion:
 - **(e)** Budget cap — an always-`tool_use` LLM stub is halted at
   `maxIterations` with `reason: "budget_exceeded"`.
 
-## Architecture (mirrors the §13.8 state diagram)
+## Architecture (mirrors the §13.10.4 state diagram)
 
 ```
 ChannelMessage ─► pairing.check ─► (rejected) pairing_required
@@ -119,7 +119,7 @@ in [src/orchestrator.ts](src/orchestrator.ts).
 | [src/types.ts](src/types.ts) | Shared `ChannelMessage`, `AgentResult`, `Span`. |
 | [src/orchestrator.test.ts](src/orchestrator.test.ts) | Acceptance suite (a)–(e). |
 
-## Differences from the manuscript snippet (§13.8.5)
+## Differences from the manuscript snippet (§13.10.5)
 
 The manuscript's 50-line skeleton uses `@openai/agents` as the orchestration
 SDK. This port makes a few deliberate, small substitutions:
@@ -157,7 +157,7 @@ SDK. This port makes a few deliberate, small substitutions:
 8. **Out of scope.** OmniParser screen-parsing (§13.5.2), Anthropic
    Computer Use, NVIDIA OpenShell sandbox creation, evolutionary swarms,
    AP2 wallet — those build on this chassis but are out of scope for the
-   simplest example, as the §13.8 PRD explicitly states.
+   simplest example, as the §13.10.1 PRD explicitly states.
 
 ## Telegram setup, end to end
 

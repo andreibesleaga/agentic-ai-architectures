@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Ch13 §13.8 — Local multi-modal, multi-channel Bun agent (Telegram + CLI, MCP filesystem, Anthropic vision + tool-use)",
+  "description": "Ch13 §13.10 — Local multi-modal, multi-channel Bun agent (Telegram + CLI, MCP filesystem, Anthropic vision + tool-use)",
   "author": "Andrei Besleaga",
   "license": "MIT",
   "scripts": {

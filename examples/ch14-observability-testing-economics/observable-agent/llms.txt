@@ -13,4 +13,4 @@ Chapter 14 (§14.9) companion example for *Agentic AI Architectures: Multi-Agent
 - [src/](src/): guardrails, circuit breaker, budget tracker, verifier, OTel setup
 
 ## Optional
-- [tests/](tests/): vitest suites — budget, circuit breaker, verifier, agent
+- [tests/](tests/): `bun test` suites — budget, circuit breaker, verifier, agent

@@ -5,7 +5,7 @@
 //   `imageBase64` + `imageMime`. We grab the largest PhotoSize, resolve its
 //   file_path via `ctx.api.getFile`, fetch the bytes from the Telegram CDN,
 //   and base64-encode them so the orchestrator can pass an Anthropic
-//   `image` content block to a vision-capable model (§13.8 acceptance (c)).
+//   `image` content block to a vision-capable model (§13.10.1 acceptance (c)).
 // - Outbound: `msg.reply(text)` wraps `ctx.reply(text)`.
 
 import { Bot } from "grammy";
