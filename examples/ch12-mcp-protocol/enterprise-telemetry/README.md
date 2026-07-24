@@ -78,6 +78,16 @@ and asserts every §12.9 acceptance criterion (Table 12-5):
   happy-path test asserts the summary text differs from the template fallback
   (proving the LLM path executed). Otherwise it asserts the fallback was used.
 
+**Offline-safety guarantee.** `bun test` never calls OpenRouter, even if a
+real `OPENROUTER_API_KEY` is sitting in your local `.env`. A `bunfig.toml`
+preload (`src/test-setup.ts`) strips the key from the parent test process
+before any test runs, and `server.test.ts` explicitly pins the spawned
+server's own `OPENROUTER_API_KEY` env var to match — because the child
+process is itself launched via `bun`, which auto-loads `.env` independently,
+an explicit empty string is required to stop it from re-populating the key
+from disk. Set `RUN_LIVE_TESTS=1 bun test` to opt into exercising the real
+OpenRouter call end-to-end.
+
 ## Connect to a real MCP host
 
 For Claude Desktop, add to `claude_desktop_config.json`:

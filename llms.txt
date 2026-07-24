@@ -6,6 +6,9 @@
 - [README.md](README.md): repository overview, runtime styles, license
 - [examples/README.md](examples/README.md): chapter index, per-runtime quickstarts, conventions
 - [LICENSE](LICENSE): MIT (sub-projects with their own LICENSE override for their folder)
+- [CONTRIBUTING.md](CONTRIBUTING.md): branch policy — `main` is print-locked, PRs go to `updates`
+- [SECURITY.md](SECURITY.md): what is intentionally unhardened for teaching, and how to report
+- [CITATION.cff](CITATION.cff): how to cite the book
 - Post-publication framework adaptations live on the `updates` branch (see `UPDATES.md` there)
 
 ## Chapters

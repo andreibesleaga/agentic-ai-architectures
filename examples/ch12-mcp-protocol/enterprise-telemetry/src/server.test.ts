@@ -3,7 +3,10 @@
 
 import { describe, test, expect, beforeAll, afterAll } from "bun:test";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
-import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
+import {
+  StdioClientTransport,
+  getDefaultEnvironment,
+} from "@modelcontextprotocol/sdk/client/stdio.js";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 import { templateSummary } from "./llm.ts";
@@ -20,6 +23,24 @@ beforeAll(async () => {
     command: "bun",
     args: [serverPath],
     stderr: "pipe",
+    // The SDK's default child env only inherits a small allowlist (HOME,
+    // LOGNAME, PATH, SHELL, TERM, USER) — it does NOT pass OPENROUTER_API_KEY
+    // through. But the child is itself launched via `bun`, which independently
+    // auto-loads `.env` from its own cwd at startup, and Bun's dotenv loader
+    // only fills variables that are completely ABSENT from the child's env —
+    // a pre-existing value, even "", wins over the file. So we must set
+    // OPENROUTER_API_KEY explicitly here rather than merely deleting it in the
+    // parent (src/test-setup.ts): by the time this runs, test-setup.ts has
+    // already deleted it from process.env unless RUN_LIVE_TESTS=1, so
+    // `process.env.OPENROUTER_API_KEY ?? ""` is "" in the default case,
+    // which — because it's an explicit "" and not an absence — blocks the
+    // child's own `.env` auto-load from repopulating it with the real key.
+    // When RUN_LIVE_TESTS=1, the real key survives test-setup.ts untouched
+    // and flows through here too, so live-mode testing still works end-to-end.
+    env: {
+      ...getDefaultEnvironment(),
+      OPENROUTER_API_KEY: process.env.OPENROUTER_API_KEY ?? "",
+    },
   });
   client = new Client({ name: "telemetry-test-client", version: "0.0.1" });
   await client.connect(transport);

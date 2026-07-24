@@ -75,6 +75,16 @@ Every example was last installed from a clean tree and verified on the toolchain
 
 _Last full audit: 2026-07-24 — all unit/integration suites pass offline from clean `npm ci`/frozen installs (19 projects, ~1,200 tests, incl. the ch03/ch10 samplers verified offline and live against OpenRouter). Chapter 9 Docker E2E (Redis/Kafka/security) last verified green 2026-05-22._
 
+## Contributing & security
+
+`main` is print-locked — pull requests belong on the [`updates`](https://github.com/andreibesleaga/agentic-ai-architectures/tree/updates) branch. See [CONTRIBUTING.md](./CONTRIBUTING.md) for the branch policy and what a good change looks like.
+
+Some examples are **intentionally unhardened** so the book can discuss why (most notably `hybrid-agent`'s `LocalSandbox`, which runs commands with no isolation). [SECURITY.md](./SECURITY.md) lists them and explains how to report a genuine vulnerability privately.
+
+## Citation
+
+If you cite this work, please cite the book — [CITATION.cff](./CITATION.cff) has the metadata.
+
 ## License
 
-MIT — see [LICENSE](./LICENSE). Some sub-projects carry their own LICENSE; that file overrides this one for the code in its folder.
+MIT — see [LICENSE](./LICENSE). Two sub-projects are GPL-3.0 and ship their own LICENSE, which governs the code in their folder: `examples/ch09-distributed-actor-model/kaiban-distributed/` and `examples/ch17-ethics-alignment-sustainability/AgenticMedicalImagingHelper/`.
