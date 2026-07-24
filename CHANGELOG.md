@@ -1,6 +1,6 @@
 # Changelog — `updates` branch
 
-All notable changes on the `updates` branch relative to the print-locked `main` branch (tag `v0.1`).
+All notable changes on the `updates` branch relative to the print-locked `main` branch (tag `v0.2`).
 This branch keeps the book's examples and patterns intact; it forward-ports dependencies, adopts
 TypeScript 7 where the toolchain supports it, and applies the July 2026 audit fixes. The book text is
 unaffected except for the minimal deltas recorded in the book's `Corrections` log.
@@ -30,7 +30,7 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/). 
 
 ### Changed — dependency modernization (latest-stable, `updates`-only)
 
-- **TypeScript 7.0.2** on 13 projects (the native `tsgo` compiler); the other 5 stay on 5.9.3 because
+- **TypeScript 7.0.2** on 14 projects (the native `tsgo` compiler); the other 5 stay on 5.9.3 because
   their toolchains don't yet support TS 7 cleanly (see the README's *What differs from `main`* table).
 - **Node 24 LTS** baseline; `engines` raised to `>= 22` across all projects.
 - **AI / LLM SDKs:** Vercel AI SDK v7 (`ai@7`, `@ai-sdk/*@4`); `@langchain/langgraph` 1.x +
@@ -46,7 +46,7 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/). 
   stays at the book version 0.23.1** (the standalone kaiban 2.0 is a separate project — this repo
   tracks the book). tailwind held at 3.x on the board (Tailwind 4's CSS-first model breaks the build).
 
-### Added (also present on `main` as part of v0.1)
+### Added (also present on `main`)
 
 - **ch03 `patterns-sampler`** — 8 minimal, offline-deterministic agentic-pattern demos with in-code
   logical-schema comments (Five-Step Loop, Reflection, Tool Use, Planning-DAG, Supervisor,
@@ -80,4 +80,4 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/). 
 
 ---
 
-For the print-exact companion code, check out the [`main`](https://github.com/andreibesleaga/agentic-ai-architectures/tree/main) branch (tag `v0.1`).
+For the print-exact companion code, check out the [`main`](https://github.com/andreibesleaga/agentic-ai-architectures/tree/main) branch (tag `v0.2`).

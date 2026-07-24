@@ -1,6 +1,6 @@
 # Local Multi-Modal Personal Agent
 
-> The simplest agent that exhibits every primitive in the chapter: a local, multi-channel (Telegram + CLET) personal agent with an MCP filesystem tool, Zod-typed schemas, pairing approval, and per-message runtime budgets.
+> The simplest agent that exhibits every primitive in the chapter: a local, multi-channel (Telegram + CLI) personal agent with an MCP filesystem tool, Zod-typed schemas, pairing approval, and per-message runtime budgets.
 
 Chapter 13 (§13.8) companion example for *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript* (Besleaga, Wiley). Bun + Anthropic SDK + MCP filesystem + grammY; run with `bun src/main.ts`.
 

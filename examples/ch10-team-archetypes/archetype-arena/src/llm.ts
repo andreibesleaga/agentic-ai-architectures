@@ -1,0 +1,121 @@
+/**
+ * The LLM seam (ch10 §10.x runnable) — the single boundary between the
+ * archetypes and the model. Keeping it this thin is what makes offline
+ * determinism trivial: `MockLlm` is a plain ordered queue of canned strings.
+ *
+ * Structured outputs are JSON-in-text, parsed with zod `safeParse` at the
+ * boundary (see `agent.ts`), NOT native tool-calling — one less API surface,
+ * and the mock stays a string queue.
+ */
+import OpenAI from "openai";
+
+export interface LlmRequest {
+  system: string;
+  user: string;
+  model?: string;
+  json?: boolean;
+}
+
+export interface Usage {
+  promptTokens: number;
+  completionTokens: number;
+}
+
+export interface LlmResponse {
+  text: string;
+  usage: Usage;
+}
+
+export interface Llm {
+  complete(req: LlmRequest): Promise<LlmResponse>;
+  readonly live: boolean;
+}
+
+export const OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1";
+
+/** Model tiers — all overridable via env, defaulting to the Gemini 2.5 family. */
+export const MODEL = process.env.OPENROUTER_MODEL ?? "google/gemini-2.5-flash";
+export const MODEL_SMALL =
+  process.env.OPENROUTER_MODEL_SMALL ?? "google/gemini-2.5-flash-lite";
+export const MODEL_FRONTIER =
+  process.env.OPENROUTER_MODEL_FRONTIER ?? "google/gemini-2.5-pro";
+
+/** Deterministic token estimate for the mock: ~4 characters per token. */
+export function estimateTokens(text: string): number {
+  return Math.ceil(text.length / 4);
+}
+
+/** Live LLM: the `openai` SDK pointed at OpenRouter's OpenAI-compatible API. */
+export class OpenRouterLlm implements Llm {
+  readonly live = true;
+  private readonly client: OpenAI;
+
+  constructor(
+    apiKey: string,
+    private readonly defaultModel: string = MODEL,
+  ) {
+    this.client = new OpenAI({ apiKey, baseURL: OPENROUTER_BASE_URL });
+  }
+
+  async complete(req: LlmRequest): Promise<LlmResponse> {
+    const r = await this.client.chat.completions.create({
+      model: req.model ?? this.defaultModel,
+      max_tokens: 1024,
+      ...(req.json ? { response_format: { type: "json_object" } } : {}),
+      messages: [
+        { role: "system", content: req.system },
+        { role: "user", content: req.user },
+      ],
+    });
+    return {
+      text: r.choices[0]?.message?.content ?? "",
+      usage: {
+        promptTokens: r.usage?.prompt_tokens ?? 0,
+        completionTokens: r.usage?.completion_tokens ?? 0,
+      },
+    };
+  }
+}
+
+/**
+ * Offline LLM: an ordered script of canned responses. Each `complete()` shifts
+ * the next one; if the script runs dry it throws a clear error — a drained
+ * script is a test bug, never silent wrong behaviour. The shift happens
+ * synchronously, so even `Promise.all` fan-out consumes the queue in the order
+ * the calls were created (deterministic parallelism).
+ */
+export class MockLlm implements Llm {
+  readonly live = false;
+  private readonly script: string[];
+
+  constructor(script: string[]) {
+    this.script = [...script];
+  }
+
+  async complete(req: LlmRequest): Promise<LlmResponse> {
+    if (this.script.length === 0) {
+      throw new Error(
+        "MockLlm script drained: no scripted response for the next request. " +
+          "The script is out of sync with the code path under test.",
+      );
+    }
+    const text = this.script.shift()!;
+    return {
+      text,
+      usage: {
+        promptTokens: estimateTokens(req.system + req.user),
+        completionTokens: estimateTokens(text),
+      },
+    };
+  }
+}
+
+/**
+ * The selection point: a live `OpenRouterLlm` when `OPENROUTER_API_KEY` is set,
+ * otherwise a `MockLlm` driven by the caller's script. Every archetype module
+ * exports its own script, so an offline run is fully deterministic.
+ */
+export function makeLlm(script: string[]): Llm {
+  const apiKey = process.env.OPENROUTER_API_KEY;
+  return apiKey ? new OpenRouterLlm(apiKey) : new MockLlm(script);
+}

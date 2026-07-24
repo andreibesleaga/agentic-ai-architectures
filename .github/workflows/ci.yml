@@ -11,11 +11,12 @@ name: examples-offline-ci
 # offline default suite only. Jobs are grouped by toolchain so a red job points
 # straight at the project (and runtime) that failed.
 #
-# Baseline: Node 24 LTS, TypeScript 7 repo-wide. Two projects (ch09, ch17) commit
-# an `.npmrc` with `legacy-peer-deps=true` so `npm ci` resolves under TS 7 while
-# `typescript-eslint`/`madge` still peer-cap older TS — `npm ci` honors that file,
-# so no CI change is needed. `lint` is intentionally NOT in this offline gate
-# (typecheck + test + build are); those projects lint via a `tsc6` side-by-side alias.
+# Baseline: Node 24 LTS. TypeScript 7.0.2 on 14 projects; 5 stay on 5.9.3 because
+# their toolchains still cap TS (ch01 customer-support & risk-auditor — Next's
+# embedded checker; ch02 & ch09 — `typescript-eslint` caps `<6.1.0`; ch17 —
+# `ts-jest` caps `<6`). Those five resolve normally, so no `.npmrc` overrides or
+# compiler aliases are needed anywhere. `lint` is intentionally NOT in this
+# offline gate (typecheck + test + build are).
 
 on:
   push:

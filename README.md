@@ -6,7 +6,7 @@
 > dependencies, TypeScript 7 (where the toolchain supports it), and a Node 24 LTS baseline. It keeps
 > the *same examples and patterns as the book* — only the dependency versions and a few quality fixes
 > differ. For code that matches the **printed book exactly**, use the
-> [`main`](https://github.com/andreibesleaga/agentic-ai-architectures/tree/main) branch (tag `v0.1`).
+> [`main`](https://github.com/andreibesleaga/agentic-ai-architectures/tree/main) branch (tag `v0.2`).
 >
 > See [What differs from `main`](#what-differs-from-main) below and [`CHANGELOG.md`](./CHANGELOG.md) for the full change list.
 
@@ -51,12 +51,12 @@ Different chapters teach different stacks on purpose. You don't need every toolc
 
 ## What differs from `main`
 
-`main` is the **print-locked** companion code (tag `v0.1`): the exact dependency versions the book was written and tested against (TypeScript 5.9.3), plus only the high/critical security & correctness fixes from the July 2026 audit. `updates` (this branch) carries the full forward-port. Nothing here changes the book's teaching content — same chapters, same examples, same patterns.
+`main` is the **print-locked** companion code (tag `v0.2`): the exact dependency versions the book was written and tested against (TypeScript 5.9.3), plus only the high/critical security & correctness fixes from the July 2026 audit. `updates` (this branch) carries the full forward-port. Nothing here changes the book's teaching content — same chapters, same examples, same patterns.
 
-| | `main` (tag `v0.1`) | `updates` (this branch) |
+| | `main` (tag `v0.2`) | `updates` (this branch) |
 | --- | --- | --- |
 | **Dependencies** | Exact as-printed pins | Latest-stable (Next 16, AI SDK v7, LangGraph.js 1.x, zod 4, MCP SDK, `@google/genai`, Fastify, better-sqlite3 13, …) |
-| **TypeScript** | 5.9.3 everywhere | **7.0.2** on 13 projects; **5.9.3** on 5 whose toolchains don't yet support TS 7 (ch01 customer-support & risk-auditor — Next's embedded checker; ch02 & ch09 — `typescript-eslint` caps `<6.1.0`; ch17 — `ts-jest` caps `<6`) |
+| **TypeScript** | 5.9.3 everywhere | **7.0.2** on 14 projects; **5.9.3** on 5 whose toolchains don't yet support TS 7 (ch01 customer-support & risk-auditor — Next's embedded checker; ch02 & ch09 — `typescript-eslint` caps `<6.1.0`; ch17 — `ts-jest` caps `<6`) |
 | **Node baseline** | ≥ 20 | Node 24 LTS; `engines` ≥ 22 across all projects |
 | **Security advisories** | Critical/high fixed (incl. the Next.js RCE) | Critical/high fixed; residual items are transitive-only (tracked in `CHANGELOG.md`) |
 | **Extra runnables** | ch3/ch10 theory + samplers, in-code pattern schemas | Same, on the modernized stack |
@@ -73,9 +73,9 @@ Every example was installed from a clean tree and verified on the toolchain belo
 | Node.js | 24.18.0 | LTS; `engines` require ≥ 22 across all projects; `.nvmrc` pins 24 |
 | Bun | 1.3.14 | Chapters 1 (eco-pharma), 3, 6, 7, 10, 12, 13, 14, 16 |
 | pnpm | 10.34 | Chapters 1 (customer-support) and 2 workspaces |
-| TypeScript | 7.0.2 (13 projects) / 5.9.3 (5) | See [What differs from `main`](#what-differs-from-main) for the five-project split and why |
+| TypeScript | 7.0.2 (14 projects) / 5.9.3 (5) | See [What differs from `main`](#what-differs-from-main) for the five-project split and why |
 
-_Last full audit + modernization: 2026-07-22 — all 18 runnable projects pass their offline suites keyless from clean installs under Node 24 (~1,300 tests incl. Chapter 9's 751 at 100% coverage); the LLM scenarios were exercised live against real provider keys. Chapter 9 Docker E2E (Redis/Kafka/security) last verified green 2026-05-22._
+_Last full audit + modernization: 2026-07-22 — all 19 runnable projects pass their offline suites keyless from clean installs under Node 24 (~1,300 tests incl. Chapter 9's 751 at 100% coverage); the LLM scenarios were exercised live against real provider keys. Chapter 9 Docker E2E (Redis/Kafka/security) last verified green 2026-05-22._
 
 ## License
 

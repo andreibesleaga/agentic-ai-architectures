@@ -1,0 +1,59 @@
+# Agentic AI Architectures — Companion Examples
+
+> Companion code for *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript* (Andrei Besleaga, Wiley, 2026). Seventeen chapter-keyed example directories; each project is self-contained with its own runtime (Bun / Node / pnpm), README, tests, and a deterministic offline mode — every default test suite passes with no API keys set. Dependencies are pinned to exact versions; this is the `updates` branch, so those pins are latest-stable rather than the as-printed ones.
+
+## Docs
+- [README.md](README.md): repository overview, runtime styles, license
+- [examples/README.md](examples/README.md): chapter index, per-runtime quickstarts, conventions
+- [LICENSE](LICENSE): MIT (sub-projects with their own LICENSE override for their folder)
+- This is the `updates` branch (post-publication modernization): see [CHANGELOG.md](CHANGELOG.md) and [UPDATES.md](UPDATES.md). The print-exact code is on `main` (tag `v0.2`).
+
+## Chapters
+- [ch01 — The TypeScript Agentic Landscape](examples/ch01-landscape/): three runnables — customer-support (pnpm+Turbo, LangGraph.js, MCP), eco-pharma-redesigner (Bun, Gemini vision), enterprise-risk-auditor (Next.js, LangGraph.js)
+- [ch02 — Practitioner's Environment](examples/ch02-environment/): env-check console + Dev Container / Ollama configurations (pnpm+Turborepo)
+- [ch03 — Agentic Design Patterns](examples/ch03-agentic-patterns/): condensed pattern dictionary + `patterns-sampler` — 8 zero-framework demos (Five-Step Loop, Reflection, Tool Use, Planning-DAG, Supervisor, Evaluator-Optimizer, Routing, Handoff), Bun + OpenRouter
+- [ch04 — The Agentic Shift](examples/ch04-agentic-shift/): `research-loop` — minimal autonomous ReAct loop, Anthropic SDK + file checkpointing (Node + tsx + vitest)
+- [ch05 — The Agentic Data Stack](examples/ch05-agentic-data/): `memory-data` — hybrid memory vault, structured output + embeddings, zod + valibot dual validation
+- [ch06 — Perception & Cognitive Memory](examples/ch06-memory-patterns/): `experience-buffer` — prioritized replay buffer (SumTree + JSON persistence), Bun + zod only
+- [ch07 — Reasoning & Decision Patterns](examples/ch07-reasoning-decision-patterns/): `validation-reasoning-loop` — propose→validate→score→execute→reflect loop, vendors the ch06 buffer
+- [ch08 — The Kanban Pattern](examples/ch08-kanban-pattern/): `multi-agent-etl` — KaibanJS 4-agent ETL board with HITL validation
+- [ch09 — The Distributed Actor Model](examples/ch09-distributed-actor-model/): `kaiban-distributed` — distributed actor platform (Redis, BullMQ, Kafka, socket.io, Docker/K8s)
+- [ch10 — Team Archetypes](examples/ch10-team-archetypes/): condensed topology theory + `archetype-arena` — hierarchical vs consensus vs round-robin vs blackboard on one workload with a metrics comparison, Bun + OpenRouter
+- [ch11 — Agent-to-Agent (A2A) Protocol](examples/ch11-a2a-protocol/): `concierge-vendor` — A2A v1.0 JSON-RPC 2.0 + SSE with zero dependencies (node:http)
+- [ch12 — The Model Context Protocol](examples/ch12-mcp-protocol/): `enterprise-telemetry` — MCP stdio server + client with schema-validated tool and in-band errors
+- [ch13 — OS-Level Personal Agents](examples/ch13-advanced-agentic/): `personal-agent` — Anthropic vision + tools, own mini fs-MCP server, Telegram channel, budget tracker
+- [ch14 — Observability, Testing, Economics](examples/ch14-observability-testing-economics/): `observable-agent` — ReAct loop with OpenTelemetry traces, guardrails, circuit breaker, verifier agent (Bun + OpenRouter)
+- [ch15 — Security, Governance & Compliance](examples/ch15-governance/): `compliance-proxy` — Fastify policy-enforcement proxy: YAML policies, JWT, PII detection, audit logging
+- [ch16 — Future: Scalable, Self-Evolving](examples/ch16-future-scalable-evolving/): `hybrid-agent` — hybrid cloud+edge agent, OpenRouter + K8s sandbox + localized MCP over SQLite
+- [ch17 — Ethics, Alignment, Sustainability](examples/ch17-ethics-alignment-sustainability/): theory README + `AgenticMedicalImagingHelper` — LangGraph.js fan-out/fan-in over Gemini vision with a fairness layer
+
+## Example projects (deep links)
+- [customer-support](examples/ch01-landscape/customer-support/llms.txt): multi-agent support resolution monorepo (supervisor + workers + MCP + Next.js)
+- [eco-pharma-redesigner](examples/ch01-landscape/eco-pharma-redesigner/llms.txt): Gemini-vision one-shot packaging redesigner
+- [enterprise-risk-auditor](examples/ch01-landscape/enterprise-risk-auditor/llms.txt): search→fetch→summarise risk-audit pipeline
+- [ch02 environment](examples/ch02-environment/llms.txt): practitioner environment + env-check console
+- [patterns-sampler](examples/ch03-agentic-patterns/patterns-sampler/llms.txt): 8 minimal agentic-pattern demos, offline-deterministic
+- [research-loop](examples/ch04-agentic-shift/research-loop/llms.txt): minimal ReAct research loop with checkpointing
+- [memory-data](examples/ch05-agentic-data/memory-data/llms.txt): hybrid memory vault + agentic data validation
+- [experience-buffer](examples/ch06-memory-patterns/experience-buffer/llms.txt): prioritized experience replay (SumTree)
+- [validation-reasoning-loop](examples/ch07-reasoning-decision-patterns/validation-reasoning-loop/llms.txt): validated reasoning loop over the ch06 buffer
+- [multi-agent-etl](examples/ch08-kanban-pattern/multi-agent-etl/llms.txt): KaibanJS kanban ETL with human validation
+- [kaiban-distributed](examples/ch09-distributed-actor-model/kaiban-distributed/llms.txt): distributed actor-model agent platform
+- [archetype-arena](examples/ch10-team-archetypes/archetype-arena/llms.txt): four team topologies compared on one ticket batch
+- [concierge-vendor](examples/ch11-a2a-protocol/concierge-vendor/llms.txt): zero-dep A2A v1.0 pair (JSON-RPC + SSE)
+- [enterprise-telemetry](examples/ch12-mcp-protocol/enterprise-telemetry/llms.txt): canonical MCP stdio server + client
+- [personal-agent](examples/ch13-advanced-agentic/personal-agent/llms.txt): OS-level personal agent with fs-MCP + Telegram
+- [observable-agent](examples/ch14-observability-testing-economics/observable-agent/llms.txt): observable ReAct agent (OTel, breaker, verifier)
+- [compliance-proxy](examples/ch15-governance/compliance-proxy/llms.txt): governance proxy (policies, JWT, PII, audit)
+- [hybrid-agent](examples/ch16-future-scalable-evolving/hybrid-agent/llms.txt): hybrid cloud+edge agent with sandbox + MCP/SQLite
+- [AgenticMedicalImagingHelper](examples/ch17-ethics-alignment-sustainability/AgenticMedicalImagingHelper/llms.txt): LangGraph fan-out medical-imaging analysis with fairness checks
+
+## Conventions
+- Exact-pinned dependencies and committed lockfiles per project (print reproducibility)
+- Deterministic offline fallbacks: every default test suite passes with no API keys; live tests are isolated (`tests/live/`, `RUN_LIVE_TESTS=1`) and e2e under `tests/e2e/`
+- Tests live next to source; injectable clocks — no wall-clock dependence in assertions
+- Cross-chapter composition by vendoring (e.g. ch07 vendors the ch06 buffer) so every example stays standalone
+- Sibling replicas: `agentic-ai-python` and `agentic-ai-php` port these examples chapter-by-chapter
+
+## Optional
+- [.github/workflows/ci.yml](.github/workflows/ci.yml): offline CI matrix (node / pnpm / bun groups + dedicated ch09 job), no secrets
