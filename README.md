@@ -75,6 +75,12 @@ Every example was last installed from a clean tree and verified on the toolchain
 
 _Last full audit: 2026-07-24 — all unit/integration suites pass offline from clean `npm ci`/frozen installs (19 projects, ~1,200 tests, incl. the ch03/ch10 samplers verified offline and live against OpenRouter). Chapter 9 Docker E2E (Redis/Kafka/security) last verified green 2026-05-22._
 
+## Notes on this code vs. the printed listings
+
+[KNOWN-DIFFERENCES.md](./KNOWN-DIFFERENCES.md) covers the few places where a printed listing is an
+excerpt of something larger (the Chapter 11 status envelope, exact-pinned dependency versions,
+trimmed infrastructure manifests) plus per-example scope notes — so none of them look like bugs.
+
 ## Contributing & security
 
 `main` is print-locked — pull requests belong on the [`updates`](https://github.com/andreibesleaga/agentic-ai-architectures/tree/updates) branch. See [CONTRIBUTING.md](./CONTRIBUTING.md) for the branch policy and what a good change looks like.
