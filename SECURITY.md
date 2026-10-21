@@ -33,10 +33,11 @@ chapters and in each project's `README.md`:
 
 | Branch | What it is | Security updates |
 | ------ | ---------- | ---------------- |
-| `main` | The print baseline. Matches the listings in the book. | Only high/critical fixes that do not change printed behaviour. |
-| `updates` | Post-publication modernization on latest-stable dependencies. | Yes — this is where dependency upgrades land. |
+| `main` | The print baseline, frozen and read-only (tag `v1.0.0-print`). Matches the listings in the book. | No — `main` receives no changes of any kind. |
+| `updates` | Post-publication modernization on latest-stable dependencies. | Yes — every security fix and dependency upgrade lands here. |
 
-If you are evaluating the dependency posture, look at `updates` first.
+If you are evaluating the dependency posture, or running an example anywhere
+other than a local machine, use `updates`.
 
 ## Reporting a vulnerability
 
