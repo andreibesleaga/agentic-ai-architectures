@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { ExperienceBuffer } from "./buffer.ts";
 import { runReasoningLoop } from "./loop.ts";
-import { llmPropose, makeScriptedProposer } from "./propose.ts";
+import { makeLlmProposer, makeScriptedProposer } from "./propose.ts";
 import { dispatch, REQUIRED_TOOLS } from "./tools.ts";
 
 const goal = process.argv[2] ?? "Draft a one-paragraph briefing about the Vienna Convention.";
@@ -20,7 +20,7 @@ console.log(`\nValidation Reasoning Loop — proposer: ${useLLM ? "OpenRouter LL
 console.log(`Goal: ${goal}\n`);
 
 const result = await runReasoningLoop(goal, {
-  propose: useLLM ? llmPropose : makeScriptedProposer(),
+  propose: useLLM ? makeLlmProposer() : makeScriptedProposer(),
   dispatch,
   buffer,
   required: [...REQUIRED_TOOLS],

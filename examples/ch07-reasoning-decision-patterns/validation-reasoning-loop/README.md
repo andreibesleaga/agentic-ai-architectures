@@ -20,7 +20,7 @@ bun run dev                # demo with the scripted proposer (no API key needed)
 bun test                   # strict typecheck + all (a)–(d) acceptance criteria
 ```
 
-With `OPENROUTER_API_KEY` set the proposer calls a real LLM (`anthropic/claude-haiku-4.5` by default) and falls back to the scripted version on any error. The scripted proposer is what makes the tests deterministic offline — it cycles through three plans: invalid → low-score → valid.
+With `OPENROUTER_API_KEY` set the proposer calls a real LLM (`anthropic/claude-haiku-4.5` by default) and falls back to the scripted version on any error (no key, a provider error such as a retired model ID, an unparseable reply, a network failure); one scripted proposer lives for the whole run, so the fallback still converges in 3 iterations. The scripted proposer is what makes the tests deterministic offline — it cycles through three plans: invalid → low-score → valid.
 
 Expected demo output (scripted):
 
@@ -32,7 +32,7 @@ Plan accepted (3 steps):
   3. draft({"topic":"topic"}) — evidence: doc-A
 ```
 
-Iterations = 3 because the loop rejects the first plan (missing-evidence), rejects the second (meta-cognitive-score-too-low — `validate-evidence` is required and missing), and accepts the third.
+Iterations = 3 because the loop rejects the first plan (schema-invalid — one step cites no evidence), rejects the second (meta-cognitive-score-too-low — `validate-evidence` is required and missing), and accepts the third.
 
 ## What it teaches
 
@@ -40,7 +40,7 @@ The five §7.11 primitives the snippet exposes:
 
 | Primitive | Where to find it |
 | --------- | ---------------- |
-| **System-1 hypothesis generation** | `src/propose.ts` — `llmPropose` / `makeScriptedProposer` |
+| **System-1 hypothesis generation** | `src/propose.ts` — `makeLlmProposer` / `makeScriptedProposer` |
 | **System-2 constraint validation** (Soft Symbolic Control, §7.6.2) | `src/loop.ts` → `validate()` |
 | **Meta-cognitive scoring** (§7.8 step 4) | `src/loop.ts` → `score()` |
 | **Async execution with per-step error capture** | `src/loop.ts` → the `for…catch` block in `runReasoningLoop` |

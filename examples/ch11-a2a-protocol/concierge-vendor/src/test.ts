@@ -1,6 +1,7 @@
 // End-to-end test: runs the Vendor in-process, exercises every §11.8
 // acceptance criterion, and exits non-zero on failure.
 
+import "./test-setup.js"; // first: strips OPENROUTER_API_KEY unless RUN_LIVE_TESTS=1
 import assert from "node:assert/strict";
 import { startVendor } from "./vendor.js";
 import { runConcierge } from "./concierge.js";
@@ -79,7 +80,7 @@ async function main(): Promise<void> {
     // (f) Strict TypeScript — enforced by `tsc --noEmit` chained in the npm script.
     pass("(f) strict TypeScript (verified by `tsc --noEmit` before this script ran)");
 
-    // Live LLM mode (conditional).
+    // Live LLM mode (opt-in: RUN_LIVE_TESTS=1 plus OPENROUTER_API_KEY).
     const fallback = templateSummary({ productId: "SKU-42", inStock: 42, leadTimeDays: 3 });
     if (process.env.OPENROUTER_API_KEY) {
       assert.notEqual(
@@ -94,7 +95,7 @@ async function main(): Promise<void> {
         fallback,
         "without OPENROUTER_API_KEY, artifact text must equal the template fallback"
       );
-      console.log("  [skip] live LLM check — set OPENROUTER_API_KEY to enable");
+      console.log("  [skip] live LLM check — set RUN_LIVE_TESTS=1 and OPENROUTER_API_KEY to enable");
       pass("offline mode: artifact text matches deterministic template fallback");
     }
 

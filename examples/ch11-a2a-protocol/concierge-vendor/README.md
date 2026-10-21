@@ -60,9 +60,14 @@ acceptance criterion (Table 11-4):
 - **(e)** `/a2a` rejects missing and wrong bearer tokens with HTTP 401.
 - **(f)** Compiles under `strict: true`.
 
-If `OPENROUTER_API_KEY` is set, the test additionally asserts the artifact text
-differs from the template fallback (proving the LLM path executed). Otherwise it
-asserts the fallback was used.
+The default run is hermetic: `src/test-setup.ts` (imported first by
+`src/test.ts`) removes `OPENROUTER_API_KEY` from the test process, so a key in
+your shell, even one paired with a retired `OPENROUTER_MODEL`, never reaches the
+network and the test asserts the template fallback was used. `vitest run` then
+adds `tests/hermetic.test.ts`, which proves this with a fake key and a bogus
+model. To exercise the live path, run `RUN_LIVE_TESTS=1 npm test` with
+`OPENROUTER_API_KEY` set: the test then asserts the artifact text differs from
+the template fallback (proving the LLM path executed).
 
 ## What this teaches
 

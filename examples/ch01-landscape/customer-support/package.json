@@ -24,7 +24,9 @@
     ],
     "overrides": {
       "zod": "4.4.3",
-      "langsmith": "0.8.4"
+      "langsmith": "0.8.4",
+      "next": "16.4.2",
+      "proxy-addr": "2.0.8"
     }
   },
   "devDependencies": {

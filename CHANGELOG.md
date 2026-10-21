@@ -7,6 +7,26 @@ unaffected except for the minimal deltas recorded in the book's `Corrections` lo
 
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/). Dates are ISO-8601.
 
+## [updates] — 2026-10-21
+
+### Merged
+
+- `main` merged into `updates` (19 commits: README/KNOWN-DIFFERENCES, PRODUCT.md title fixes,
+  ch07 hermeticity fix, chapter READMEs). Where both branches changed a file, the `updates`
+  version was kept: it already carried each `main` fix.
+
+### Security
+
+- **ch01 risk-auditor + customer-support:** `next` 16.2.11 → 16.4.2 (two critical RCE advisories).
+- **ch15 compliance-proxy:** `fast-jwt` 6.2.4 → 6.3.5 via `overrides`.
+- **ch01 customer-support, ch09, ch12, ch13, ch16:** `proxy-addr` 2.0.7 → 2.0.8 via overrides/lockfiles.
+
+### Fixed
+
+- **ch07:** the offline proposer fallback now keeps one scripted proposer per run, so the loop
+  converges in 3 iterations without a key or with a retired model (previously it never converged).
+- **ch11:** `npm test` is hermetic: provider keys in the shell are ignored unless `RUN_LIVE_TESTS=1`.
+
 ## [updates] — 2026-07-22
 
 ### Security (also cherry-picked to `main`)

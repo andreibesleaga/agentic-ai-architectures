@@ -41,15 +41,27 @@ export function makeScriptedProposer(): (goal: string, prior?: Rejection) => Pro
   return async () => SCRIPTED_PLANS[i++ % SCRIPTED_PLANS.length]!;
 }
 
-export async function llmPropose(
-  goal: string,
-  prior?: Rejection,
+// The LLM-backed proposer. It holds ONE scripted fallback for its whole lifetime, so every
+// fallback (no key, provider 4xx such as a retired model ID, unparseable reply, network error)
+// advances the same invalid -> low-score -> valid sequence and the loop still converges.
+// Create one proposer per loop run.
+export function makeLlmProposer(
   apiKey = process.env.OPENROUTER_API_KEY,
   model = process.env.OPENROUTER_MODEL ?? "anthropic/claude-haiku-4.5",
+): (goal: string, prior?: Rejection) => Promise<unknown> {
+  const scripted = makeScriptedProposer();
+  return (goal, prior) => llmPropose(goal, prior, apiKey, model, scripted);
+}
+
+async function llmPropose(
+  goal: string,
+  prior: Rejection | undefined,
+  apiKey: string | undefined,
+  model: string,
+  scripted: (goal: string, prior?: Rejection) => Promise<unknown>,
 ): Promise<unknown> {
   if (!apiKey) {
-    // Fall back to scripted proposer if no key.
-    const scripted = makeScriptedProposer();
+    // Fall back to the run's scripted proposer if no key.
     return scripted(goal, prior);
   }
 
@@ -78,15 +90,15 @@ Every step needs at least one evidence citation. Avoid duplicate tool calls. At 
         max_tokens: 600,
       }),
     });
-    if (!res.ok) return makeScriptedProposer()(goal, prior);
+    if (!res.ok) return scripted(goal, prior);
     const body = (await res.json()) as { choices?: Array<{ message?: { content?: string } }> };
     const text = body.choices?.[0]?.message?.content?.trim() ?? "";
     try {
       return JSON.parse(text);
     } catch {
-      return makeScriptedProposer()(goal, prior);
+      return scripted(goal, prior);
     }
   } catch {
-    return makeScriptedProposer()(goal, prior);
+    return scripted(goal, prior);
   }
 }

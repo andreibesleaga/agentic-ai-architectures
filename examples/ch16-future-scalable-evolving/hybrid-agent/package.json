@@ -35,6 +35,7 @@
     "typescript": "7.0.2"
   },
   "overrides": {
-    "@hono/node-server": "2.0.11"
+    "@hono/node-server": "2.0.11",
+    "proxy-addr": "2.0.8"
   }
 }

@@ -23,7 +23,8 @@ records the few places where that gap is worth knowing about, so nothing here lo
 ## Scope notes on individual examples
 
 - **Chapter 6 & 7** — Chapter 7's `src/buffer.ts` is a byte-identical vendored copy of Chapter 6's
-  (verified with `cmp`; both hash `29470594e779f0d2c1d395d5ce5eaceb`). Vendoring rather than a
+  (verified with `cmp`; on `updates` both hash `25d249c1c49290daca1483a27dfbe589`, on `main`
+  `29470594e779f0d2c1d395d5ce5eaceb`). Vendoring rather than a
   workspace dependency is what keeps each example independently runnable. Edit one, copy to the
   other. Both implement the §6.7 listing verbatim, including its empty-buffer guard.
 - **Chapter 7** — the scripted offline proposer's first plan is rejected as `schema-invalid` (the
