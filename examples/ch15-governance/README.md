@@ -1,4 +1,4 @@
-# Chapter 15 — Security & Governance
+# Chapter 15 — Security, Governance & Compliance
 
 Notes for Chapter 15 of *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript*.
 

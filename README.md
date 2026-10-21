@@ -9,6 +9,11 @@
 > [`main`](https://github.com/andreibesleaga/agentic-ai-architectures/tree/main) branch (tag `v0.2`).
 >
 > See [What differs from `main`](#what-differs-from-main) below and [`CHANGELOG.md`](./CHANGELOG.md) for the full change list.
+>
+> Experimental translated versions of this repository examples, in **PHP & Python**, at:
+> [`agentic-ai-php`](https://github.com/andreibesleaga/agentic-ai-php) and
+> [`agentic-ai-python`](https://github.com/andreibesleaga/agentic-ai-python), and other
+> agentic AI resources at: [Awesome Agentic AI JS/TS](https://github.com/andreibesleaga/awesome-agentic-ai-js) and [Awesome AI PHP](https://github.com/andreibesleaga/awesome-ai-php).
 
 Public supporting code for the book. Every example lives in its own folder under [`examples/`](./examples/), keyed to the chapter it accompanies. Each chapter has a README explaining what the example teaches and how to run it.
 
@@ -76,6 +81,12 @@ Every example was installed from a clean tree and verified on the toolchain belo
 | TypeScript | 7.0.2 (14 projects) / 5.9.3 (5) | See [What differs from `main`](#what-differs-from-main) for the five-project split and why |
 
 _Last full audit + modernization: 2026-07-22 — all 19 runnable projects pass their offline suites keyless from clean installs under Node 24 (~1,300 tests incl. Chapter 9's 751 at 100% coverage); the LLM scenarios were exercised live against real provider keys. Chapter 9 Docker E2E (Redis/Kafka/security) last verified green 2026-05-22._
+
+## Notes on this code vs. the printed listings
+
+[KNOWN-DIFFERENCES.md](./KNOWN-DIFFERENCES.md) covers the few places where a printed listing is an
+excerpt of something larger (the Chapter 11 status envelope, exact-pinned dependency versions,
+trimmed infrastructure manifests) plus per-example scope notes — so none of them look like bugs.
 
 ## Contributing & security
 

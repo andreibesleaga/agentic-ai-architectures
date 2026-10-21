@@ -1,4 +1,4 @@
-# Chapter 6 — Memory Patterns
+# Chapter 6 — Perception and Cognitive Memory Patterns
 
 Notes for Chapter 6 of *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript*.
 

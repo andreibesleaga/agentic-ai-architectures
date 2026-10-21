@@ -1,6 +1,6 @@
 // Ch6 §6.7 — Simplified Experience Buffer (SumTree + JSON persistence + Zod-validated records).
-// Implements the §6.7 manuscript snippet verbatim with one safety tweak: the SumTree handles
-// the empty-buffer sampling case by returning -1 instead of an out-of-range slot.
+// Implements the §6.7 manuscript snippet verbatim, including the empty-buffer guard in
+// SumTree.sample (`if (this.total() === 0) return -1;`) that the listing already specifies.
 
 import { z } from "zod";
 import { readFileSync, writeFileSync, existsSync } from "node:fs";

@@ -1,6 +1,6 @@
 // The plan proposer. When OPENROUTER_API_KEY is set, a real LLM proposes plans;
 // otherwise a deterministic scripted proposer cycles through three plans:
-//   1. invalid (missing-evidence on one step)
+//   1. invalid (one step cites no evidence -> rejected as `schema-invalid`)
 //   2. low-score (missing the required "validate-evidence" tool)
 //   3. valid (satisfies all gates)
 // This keeps tests deterministic offline while still demonstrating the loop's
@@ -9,7 +9,10 @@
 import type { Plan, Rejection } from "./loop.ts";
 
 const SCRIPTED_PLANS: Plan[] = [
-  // 1. Invalid — one step has no evidence; the validator rejects with `missing-evidence`.
+  // 1. Invalid — one step has no evidence. `StepSchema.evidence` is `.min(1)`, so this plan is
+  // rejected by `PlanSchema.safeParse` as `schema-invalid` before `validate()` ever runs. (The
+  // validator's own `missing-evidence` branch is reached only by a hand-built plan — see
+  // loop.test.ts — because a schema-valid plan can never have an empty evidence array.)
   {
     steps: [
       { id: "s1", tool: "search", args: { query: "topic" }, evidence: ["seed-source"] },
