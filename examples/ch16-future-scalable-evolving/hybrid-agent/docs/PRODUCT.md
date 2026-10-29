@@ -1,14 +1,14 @@
 # Hybrid Agent — Product Design
 
-> Companion document for **Chapter 16 §16.7** of _Agentic AI Architectures: Multi-Agent System Patterns with TypeScript_. The repo's `README.md` carries the manuscript-verbatim PRD; this PRODUCT.md is the unified product view.
+> Companion document for **Chapter 16 §16.7** of _Agentic AI Architectures: Multi-Agent System Patterns with TypeScript_. The repo's `README.md` carries the PRD verbatim from the book; this PRODUCT.md is the unified product view.
 
 ## 1. Summary
 
-The simplest hybrid agentic architecture: a **cloud LLM** (OpenRouter) for reasoning, a **Kubernetes Agent Sandbox** for isolated code execution, and a **localized MCP server** over SQLite for data access — the agent never touches the underlying file system directly. The whole orchestrator is a ~70-line port of the manuscript skeleton; the rest of the repo is the substrate (Sandbox interface, MCP client, SQLite-backed MCP server, k8s manifests, three test tiers progressively exercising more of the system).
+The simplest hybrid agentic architecture: a **cloud LLM** (OpenRouter) for reasoning, a **Kubernetes Agent Sandbox** for isolated code execution, and a **localized MCP server** over SQLite for data access — the agent never touches the underlying file system directly. The whole orchestrator is a ~70-line port of the book's skeleton; the rest of the repo is the substrate (Sandbox interface, MCP client, SQLite-backed MCP server, k8s manifests, three test tiers progressively exercising more of the system).
 
 ## 2. PRD — see README.md
 
-The PRD lives verbatim in [`../README.md`](../README.md) (lifted from manuscript §16.7.1). Summary:
+The PRD lives verbatim in [`../README.md`](../README.md) (lifted from the book's §16.7.1). Summary:
 
 - **Audience.** Single autonomous loop locally on Bun/Node 22; production target is a Kubernetes cluster.
 - **Goals.** Cloud reasoning + isolated execution + localized data access; iteration cap + token budget; reflection write on exhaustion.
@@ -78,11 +78,11 @@ The PRD lives verbatim in [`../README.md`](../README.md) (lifted from manuscript
 
 ## 7. Summary
 
-This is the **forward-looking integration chapter**: every primitive from earlier chapters returns here — Ch4's loop, Ch6's reflection, Ch12's MCP, Ch3's typed contracts — composed across cloud + edge. The repo is faithful to the manuscript skeleton (~70 lines for the orchestrator) plus the full substrate to actually run it. Ch14 layers OTel on top; Ch15 layers compliance-proxy in front; Ch9 distributes this across an actor mesh.
+This is the **forward-looking integration chapter**: every primitive from earlier chapters returns here — Ch4's loop, Ch6's reflection, Ch12's MCP, Ch3's typed contracts — composed across cloud + edge. The repo is faithful to the book's skeleton (~70 lines for the orchestrator) plus the full substrate to actually run it. Ch14 layers OTel on top; Ch15 layers compliance-proxy in front; Ch9 distributes this across an actor mesh.
 
 ## 8. References
 
-- Manuscript: Ch16 §16.7 (hybrid hands-on), §16.7.1 (PRD), §16.7.4 (orchestrator skeleton), §16.7.5 (Dockerfile), §16.7.6 (k8s manifests), §16.7.7 (MCP server).
+- Book: Ch16 §16.7 (hybrid hands-on), §16.7.1 (PRD), §16.7.4 (orchestrator skeleton), §16.7.5 (Dockerfile), §16.7.6 (k8s manifests), §16.7.7 (MCP server).
 - Code: `src/{orchestrator,sandbox,mcp-client,llm,reflection,schemas,config,index}.ts`; `mcp-server/{server,seed}.ts`; `tests/` (3 tiers); `infra/{Dockerfile, mcp.Dockerfile, k8s/}`.
 - External: OpenRouter, `@modelcontextprotocol/sdk`, Kubernetes Agent Sandbox CRDs (with kind fallback).
 - Cross-chapter: Ch4 (loop), Ch6 (reflection), Ch12 (MCP), Ch14 (observability), Ch15 (compliance proxy), Ch9 (mesh scaling).

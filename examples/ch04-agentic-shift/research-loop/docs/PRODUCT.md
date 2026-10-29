@@ -77,6 +77,6 @@ This project is intentionally the **smallest honest agent loop** in the book. Ev
 
 ## 8. References
 
-- Manuscript: Ch4 §4.4 (Loop Pattern), §4.5 (Evaluator-Optimizer), §4.6 (State Checkpointing), §4.8 (this hands-on listing).
+- Book: Ch4 §4.4 (Loop Pattern), §4.5 (Evaluator-Optimizer), §4.6 (State Checkpointing), §4.8 (this hands-on listing).
 - Code: `src/loop.ts`, `src/checkpoint.ts`, `src/tools.ts`, `src/index.ts`; tests under `tests/`.
 - Cross-chapter: Ch6 §6.4 (failure-as-catalyst memory), Ch7 §7.11 (validated wrapper), Ch14 §14.9 (observability + budget).

@@ -4,7 +4,7 @@
 
 ## 1. Summary
 
-A minimal A2A v1.0 client/server pair — a Vendor server publishing an `inventory_check` skill via Agent Card + JSON-RPC + SSE, and a Concierge client that resolves the Vendor's Agent Card, sends a typed message, and consumes the streamed Artifact. Implemented with **Node stdlib only** (`node:http`, `node:crypto`, `fetch`) as a deliberate dependency-free port of the same protocol shape the `@a2a-js/sdk` provides in the manuscript snippet.
+A minimal A2A v1.0 client/server pair — a Vendor server publishing an `inventory_check` skill via Agent Card + JSON-RPC + SSE, and a Concierge client that resolves the Vendor's Agent Card, sends a typed message, and consumes the streamed Artifact. Implemented with **Node stdlib only** (`node:http`, `node:crypto`, `fetch`) as a deliberate dependency-free port of the same protocol shape the `@a2a-js/sdk` provides in the book's snippet.
 
 ## 2. PRD — Product Requirements
 
@@ -75,11 +75,11 @@ A minimal A2A v1.0 client/server pair — a Vendor server publishing an `invento
 
 ## 7. Summary
 
-This project is a **dependency-free reference port** of A2A v1.0. The manuscript shows the same protocol shape using `@a2a-js/sdk` + Express for educational compactness; both implementations expose identical wire shapes. Use whichever path you prefer in production — the protocol contract is the load-bearing thing, not the SDK choice. Ch12's MCP project is the complementary protocol for agent-to-tool; Ch10's team archetypes describe the *topologies* this protocol carries; Ch15's `compliance-proxy` wraps the message flow with policy enforcement.
+This project is a **dependency-free reference port** of A2A v1.0. The book shows the same protocol shape using `@a2a-js/sdk` + Express for educational compactness; both implementations expose identical wire shapes. Use whichever path you prefer in production — the protocol contract is the load-bearing thing, not the SDK choice. Ch12's MCP project is the complementary protocol for agent-to-tool; Ch10's team archetypes describe the *topologies* this protocol carries; Ch15's `compliance-proxy` wraps the message flow with policy enforcement.
 
 ## 8. References
 
-- Manuscript: Ch11 §11.3 (Agent Card), §11.5 (Parts), §11.6 (transport), §11.7 (discovery), §11.8 (this hands-on).
+- Book: Ch11 §11.3 (Agent Card), §11.5 (Parts), §11.6 (transport), §11.7 (discovery), §11.8 (this hands-on).
 - Code: `src/vendor.ts`, `src/concierge.ts`, `src/types.ts`, `src/llm.ts`, `src/test.ts`.
-- External: A2A v1.0 spec; `@a2a-js/sdk` (alternative, SDK-based path the manuscript snippet uses).
+- External: A2A v1.0 spec; `@a2a-js/sdk` (alternative, SDK-based path the book's snippet uses).
 - Cross-chapter: Ch12 (MCP), Ch10 (topologies), Ch15 (governance proxy), Ch16 §16.7.4 (hybrid orchestrator consuming A2A).

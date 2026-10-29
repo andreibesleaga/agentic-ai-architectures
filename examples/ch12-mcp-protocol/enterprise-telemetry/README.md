@@ -106,11 +106,11 @@ For Claude Desktop, add to `claude_desktop_config.json`:
 Cursor, VS Code (via the GitHub Copilot extension), and any other MCP-capable
 host take an equivalent stdio launch entry.
 
-## Differences from the manuscript snippet (§12.9.4)
+## Differences from the book's snippet (§12.9.4)
 
 The standard-library port makes a few deliberate, small changes:
 
-1. **Bun runtime.** Manuscript references `node`; this example launches with
+1. **Bun runtime.** The book references `node`; this example launches with
    `bun` so the TypeScript source can be the artifact (no build step).
 2. **Graceful shutdown.** The server installs `SIGINT` / `SIGTERM` handlers so
    the test runner can spawn and tear down the process cleanly.

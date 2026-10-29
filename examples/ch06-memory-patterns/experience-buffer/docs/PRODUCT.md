@@ -1,6 +1,6 @@
 # Experience Buffer — Product Design
 
-> Companion document for **Chapter 6 §6.7** of *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript*. Synthesised from the chapter manuscript and the code under `src/`. Render the diagrams via `bash scripts/render-product-diagrams.sh` (repo root) before reading.
+> Companion document for **Chapter 6 §6.7** of *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript*. Synthesised from the chapter and the code under `src/`. Render the diagrams via `bash scripts/render-product-diagrams.sh` (repo root) before reading.
 
 ## 1. Summary
 
@@ -12,7 +12,7 @@ A single file-backed TypeScript module that lets an agent **learn from its own p
 - **Problem.** Uniform replay under-samples critical events; naive priority queues stall a high-frequency action loop; failures are usually discarded rather than mined.
 - **Goals.** (a) record every action with state/reward/reflection; (b) sample with priority bias in O(log N); (c) survive process restarts; (d) bounded memory via lowest-priority eviction.
 - **Non-goals.** Distributed storage; multi-agent coordination; vector search (deferred to Ch9 and Ch5 respectively).
-- **Acceptance criteria (Table 6-4 in the manuscript).** (a) `add` / `sample` / `updatePriority` each O(log N); (b) high-reward and high-error events sampled more often than uniform; (c) reflections persist across restarts; (d) at-capacity eviction preserves the top-_k_ priority entries.
+- **Acceptance criteria (Table 6-4 in the book).** (a) `add` / `sample` / `updatePriority` each O(log N); (b) high-reward and high-error events sampled more often than uniform; (c) reflections persist across restarts; (d) at-capacity eviction preserves the top-_k_ priority entries.
 
 ## 3. SPEC — Functional & Non-Functional
 
@@ -83,6 +83,6 @@ The Experience Buffer is the simplest module in the book that demonstrates four 
 
 ## 8. References
 
-- Manuscript: Ch6 §6.4 (Prioritized Experience Replay), §6.4.2 (Reflection-Augmented Buffer), §6.7 (hands-on), Table 6-4 (PRD), Figure 6-3 (module diagram).
+- Book: Ch6 §6.4 (Prioritized Experience Replay), §6.4.2 (Reflection-Augmented Buffer), §6.7 (hands-on), Table 6-4 (PRD), Figure 6-3 (module diagram).
 - Code: `src/buffer.ts` (130 lines), `src/buffer.test.ts` (5 acceptance tests), `src/index.ts` (CLI demo).
 - Cross-chapter: Ch4 §4.6 (Checkpointer), Ch7 §7.11 (consumer), Ch14 (observability of the buffer).

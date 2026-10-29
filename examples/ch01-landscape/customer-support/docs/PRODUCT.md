@@ -65,6 +65,6 @@ This is the **largest Ch1 example** and the most production-shaped: a pnpm monor
 
 ## 8. References
 
-- Manuscript: Ch1 §1.6 (the three Ch1 projects), Ch10 §10.1 (supervisor archetype).
+- Book: Ch1 §1.6 (the three Ch1 projects), Ch10 §10.1 (supervisor archetype).
 - Code: `apps/web/`, `packages/*/`, root `Dockerfile` / `docker-compose.yml` / `turbo.json`.
 - Cross-chapter: Ch10 (topologies), Ch15 (governance proxy), Ch2 (toolchain).

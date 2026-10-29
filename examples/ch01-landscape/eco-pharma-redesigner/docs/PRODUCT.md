@@ -73,7 +73,7 @@ This is the smallest of the three Ch1 projects and the cleanest illustration of 
 
 ## 8. References
 
-- Manuscript: Ch1 §1.6 (three Ch1 projects overview), explicit `._File:` callouts for `src/schemas.ts` + `src/pipeline.ts`.
+- Book: Ch1 §1.6 (three Ch1 projects overview), the listings for `src/schemas.ts` + `src/pipeline.ts`.
 - Code: `src/schemas.ts`, `src/pipeline.ts`.
 - External: Vercel AI SDK (`ai`, `@ai-sdk/google`); Google Gemini API.
 - Cross-chapter: Ch3 §3.3.2 (ACI), Ch5 (ingestion + validation), Ch13 (multi-modal personal agent).

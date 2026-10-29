@@ -77,7 +77,7 @@ This is the smallest honest illustration of the chapter's three patterns. Every 
 
 ## 8. References
 
-- Manuscript: Ch5 §5.2 (ingestion), §5.3 (dual-validator), §5.4 (hybrid vault), §5.6 (MindsDB federated lane).
+- Book: Ch5 §5.2 (ingestion), §5.3 (dual-validator), §5.4 (hybrid vault), §5.6 (MindsDB federated lane).
 - Code: `src/{agent,memory,validation}/`, `tests/{memory,validation}.test.ts`.
 - External: Vercel AI SDK (`ai`, `@ai-sdk/openai`), Zod, Valibot.
 - Cross-chapter: Ch6 (buffer), Ch7 (validator wrapper), Ch9 (distributed mem), Ch14 (observability of validators).

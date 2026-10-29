@@ -2,7 +2,7 @@
 
 Chapter 14 §14.9 — the simplest observable autonomous agent. ReAct loop, OTel traces, three hard guardrails, a circuit breaker that degrades the model at 75 % budget, and a Verifier Agent gating the final output. Runs on **bun** against **OpenRouter**.
 
-~370 lines of source across six modules + ~370 lines of tests across six files. The manuscript prints the PRD, spec, architecture, and a ~130-line TypeScript skeleton at §14.9.1–14.9.4 — this project is the runnable port, kept faithful on purpose (the extra LOC vs. the manuscript skeleton is types, comments, dependency injection for testability, and error handling at the boundaries).
+~370 lines of source across six modules + ~370 lines of tests across six files. The book prints the PRD, spec, architecture, and a ~130-line TypeScript skeleton at §14.9.1–14.9.4 — this project is the runnable port, kept faithful on purpose (the extra LOC vs. the book's skeleton is types, comments, dependency injection for testability, and error handling at the boundaries).
 
 ## Product design
 
@@ -20,12 +20,12 @@ See [`docs/PRODUCT.md`](./docs/PRODUCT.md) for the unified PRD / SPEC / user sto
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Goal**       | Run an autonomous task in a ReAct-style loop with full OTel telemetry, hard token / iteration / wall-clock guardrails, a Verifier Agent that gates the final output, and a circuit breaker that degrades to a smaller model when 75 % of the budget is consumed.                                                                                                                                                          |
 | **Users**      | A single developer running the agent locally; production target is a Node 22 / Bun service with OTel exporting to any compliant backend (Langfuse, Helicone, Phoenix, Datadog).                                                                                                                                                                                                                                           |
-| **Inputs**     | A user goal in natural language; a tool catalog (not exercised in this minimal example — the manuscript explicitly defers tool dispatch).                                                                                                                                                                                                                                                                                 |
+| **Inputs**     | A user goal in natural language; a tool catalog (not exercised in this minimal example — the book explicitly defers tool dispatch).                                                                                                                                                                                                                                                                                 |
 | **Outputs**    | A typed `Result` (`{ ok: true, output, iterations, totalTokens }` or `{ ok: false, reason, iterations, totalTokens }`) plus an OTel trace tree on stdout (or to your configured OTLP endpoint).                                                                                                                                                                                                                           |
 | **Non-goals**  | AP2 / x402 / AgentKit integration; multi-agent orchestration; durable suspension. Those build on this chassis but are out of scope for the simplest example.                                                                                                                                                                                                                                                              |
 | **Acceptance** | (a) Every step emits an OTel span with GenAI semantic-convention attributes. (b) `MAX_TOKENS`, `MAX_ITERATIONS`, and `MAX_WALL_CLOCK_MS` are enforced as hard runtime guards. (c) On 75 % budget consumption the loop degrades to a smaller model. (d) The Verifier Agent gates the final answer; rejection returns `{ ok: false, reason: "verifier-rejected: …" }`. (e) The instrumentation pins to OTel (SemConv v1.36.0+) with the `gen_ai_latest_experimental` opt-in and is regression-tested against the current spec. |
 
-> **Fidelity note.** The table above reproduces the manuscript's PRD; the
+> **Fidelity note.** The table above reproduces the book's PRD; the
 > *Users*, *Inputs*, and *Outputs* rows are lightly reworded for this Bun /
 > OpenRouter port, and criterion (d)'s rejection reason carries the verifier's
 > explanation here (`"verifier-rejected: …"`). It is therefore close to, but not
@@ -164,7 +164,7 @@ Set `OTEL_EXPORTER_OTLP_ENDPOINT` to any OTLP/HTTP receiver:
 | **Helicone**                                             | `https://api.worker.helicone.ai/oai/v1/otel/v1/traces` (set headers) |
 | **Datadog** (`dd-trace-agent`)                           | `http://localhost:4318/v1/traces`                                    |
 
-See §14.3 of the manuscript for a survey of these platforms.
+See §14.3 of the book for a survey of these platforms.
 
 ## What this hands-on demonstrates
 

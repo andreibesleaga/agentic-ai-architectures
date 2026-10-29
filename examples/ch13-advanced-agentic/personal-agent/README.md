@@ -119,9 +119,9 @@ in [src/orchestrator.ts](src/orchestrator.ts).
 | [src/types.ts](src/types.ts) | Shared `ChannelMessage`, `AgentResult`, `Span`. |
 | [src/orchestrator.test.ts](src/orchestrator.test.ts) | Acceptance suite (a)–(e). |
 
-## Differences from the manuscript snippet (§13.10.5)
+## Differences from the book's snippet (§13.10.5)
 
-The manuscript's 50-line skeleton uses `@openai/agents` as the orchestration
+The book's 50-line skeleton uses `@openai/agents` as the orchestration
 SDK. This port makes a few deliberate, small substitutions:
 
 1. **Agent SDK — `@anthropic-ai/sdk` with a hand-rolled tool-use loop.** The
@@ -138,20 +138,20 @@ SDK. This port makes a few deliberate, small substitutions:
    `read_media_file` / `list_directory` (per the
    [official server README](https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem));
    `read_file` is not the actual tool name.
-4. **Budget enforcement.** The manuscript's `runConfig.maxTokens /
+4. **Budget enforcement.** The book's `runConfig.maxTokens /
    maxIterations / maxWallClockMs` is implemented as the explicit
    [`Budget`](src/budget.ts) class so a runaway loop terminates with a typed
    reason instead of an unbounded fetch.
-5. **OTel.** The manuscript references SDK-emitted spans; this example emits
+5. **OTel.** The book references SDK-emitted spans; this example emits
    structured JSON to stderr with the same `(name, attrs, ms)` shape. Ch14
    swaps in `@opentelemetry/sdk-node` — call sites in
    [orchestrator.ts](src/orchestrator.ts) do not change.
-6. **Second channel.** The manuscript names a Discord adapter as
+6. **Second channel.** The book names a Discord adapter as
    "structurally identical" but never implements one. This example ships a
    CLI adapter as the second channel — same `(fromId, channel, sessionId,
    text, imageBase64?, reply)` shape — so the orchestrator is exercised
    end-to-end in `bun test` without an external token.
-7. **Pairing CLI.** The manuscript calls `openclaw pairing approve …` (an
+7. **Pairing CLI.** The book calls `openclaw pairing approve …` (an
    external NemoClaw tool). This example ships a ~70-line local equivalent
    in [pair-cli.ts](src/pair-cli.ts) that writes to `pairing.json`.
 8. **Out of scope.** OmniParser screen-parsing (§13.5.2), Anthropic

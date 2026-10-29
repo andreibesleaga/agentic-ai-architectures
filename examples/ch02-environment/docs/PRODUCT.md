@@ -80,7 +80,7 @@ This is the **substrate chapter**: nothing here is an agent, but every later cha
 
 ## 8. References
 
-- Manuscript: Ch2 entire — §2.2 (hardware), §2.3 (local-first), §2.4 (inference), §2.5 (workspace), §2.6 (dev container).
+- Book: Ch2 entire — §2.2 (hardware), §2.3 (local-first), §2.4 (inference), §2.5 (workspace), §2.6 (dev container).
 - Code: `apps/agent-console/`, `agents/AGENTS.md`, `docker-compose.yml`, `package.json`, `pnpm-workspace.yaml`, `turbo.json`, `tsconfig.base.json`, `vitest.config.ts`, `eslint.config.mjs`, `.devcontainer/{devcontainer.json,Dockerfile}`, `scripts/`.
 - External: Node.js LTS schedule; pnpm + Turborepo docs; Continue's `config.yaml` schema.
 - Cross-chapter: every chapter from Ch4 onward depends on this baseline.

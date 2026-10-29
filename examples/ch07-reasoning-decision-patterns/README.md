@@ -2,7 +2,7 @@
 
 Notes for Chapter 7 of *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript*.
 
-Chapter 7 wraps a System 1 generative model in a System 2 deliberative layer — reasoning loops, validators, reflective critics, symbolic gates. This README is a short pointer; the runnable §7.11 example is in [`validation-reasoning-loop/`](./validation-reasoning-loop/). Open the manuscript for the deep version of each pattern.
+Chapter 7 wraps a System 1 generative model in a System 2 deliberative layer — reasoning loops, validators, reflective critics, symbolic gates. This README is a short pointer; the runnable §7.11 example is in [`validation-reasoning-loop/`](./validation-reasoning-loop/). Open the book for the deep version of each pattern.
 
 ---
 

@@ -59,8 +59,8 @@ The five §7.11 primitives the snippet exposes:
 
 The loop's `ctx.buffer` is a local standalone implementation of the Ch 6 `ExperienceBuffer` — when a step fails, the reflection lands in a local SumTree-backed JSON file. **This is the chapter's central pedagogical move:** the reasoning loop = Ch 4 Loop pattern + Ch 4 Evaluator-Optimizer + Ch 6 Experience Buffer, composed.
 
-## Differences from the manuscript snippet (§7.11.4)
+## Differences from the book's snippet (§7.11.4)
 
-- `ctx.buffer` is typed as the real `ExperienceBuffer` (manuscript uses an `any` adapter); the test (d) verifies persistence through the local Ch 6 module.
-- The proposer is split out into `src/propose.ts` with both an LLM-backed implementation and a scripted fallback — the manuscript leaves `propose` abstract.
-- A small mock toolset (`src/tools.ts`) is added so the loop can actually execute steps in the demo and tests; the manuscript treats `dispatch` as abstract.
+- `ctx.buffer` is typed as the real `ExperienceBuffer` (the book uses an `any` adapter); the test (d) verifies persistence through the local Ch 6 module.
+- The proposer is split out into `src/propose.ts` with both an LLM-backed implementation and a scripted fallback — the book leaves `propose` abstract.
+- A small mock toolset (`src/tools.ts`) is added so the loop can actually execute steps in the demo and tests; the book treats `dispatch` as abstract.
