@@ -2,7 +2,7 @@
 
 Notes for Chapter 6 of *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript*.
 
-Chapter 6 is mostly theory with one runnable example at the end. This README is a short pointer; the runnable §6.7 example is in [`experience-buffer/`](./experience-buffer/). Open the manuscript for the deep version of each pattern.
+Chapter 6 is mostly theory with one runnable example at the end. This README is a short pointer; the runnable §6.7 example is in [`experience-buffer/`](./experience-buffer/). Open the book for the deep version of each pattern.
 
 
 ---

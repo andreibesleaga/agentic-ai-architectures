@@ -27,6 +27,38 @@ describe("loadConfig", () => {
     expect(hasDirectTlsListener(config)).toBe(true);
   });
 
+  it("reads the string 'false' as false for the encryption attestations", () => {
+    const config = loadConfig({
+      UPSTREAM_API_KEY: "test-key",
+      JWT_SECRET: "test-secret",
+      AGENT_TLS_TERMINATED: "false",
+      AUDIT_LOG_ENCRYPTED_AT_REST: "false",
+    });
+
+    expect(config.agentTlsTerminated).toBe(false);
+    expect(config.auditLogEncryptedAtRest).toBe(false);
+  });
+
+  it("reads the string 'true' as true for the encryption attestations", () => {
+    const config = loadConfig({
+      UPSTREAM_API_KEY: "test-key",
+      JWT_SECRET: "test-secret",
+      AGENT_TLS_TERMINATED: "true",
+      AUDIT_LOG_ENCRYPTED_AT_REST: "true",
+    });
+
+    expect(config.agentTlsTerminated).toBe(true);
+    expect(config.auditLogEncryptedAtRest).toBe(true);
+  });
+
+  it("rejects boolean values other than 'true' and 'false'", () => {
+    expect(() => loadConfig({
+      UPSTREAM_API_KEY: "test-key",
+      JWT_SECRET: "test-secret",
+      AGENT_TLS_TERMINATED: "yes",
+    })).toThrow();
+  });
+
   it("rejects partial TLS configuration", () => {
     expect(() => loadConfig({
       UPSTREAM_API_KEY: "test-key",

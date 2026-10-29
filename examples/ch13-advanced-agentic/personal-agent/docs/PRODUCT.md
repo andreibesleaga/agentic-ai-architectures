@@ -1,6 +1,6 @@
 # Local Multi-Modal Personal Agent — Product Design
 
-> Companion document for **Chapter 13 §13.10** of *Agentic AI Architectures: Multi-Agent Systems with TypeScript*.
+> Companion document for **Chapter 13 §13.10** of *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript*.
 
 ## 1. Summary
 
@@ -78,11 +78,11 @@ The simplest local personal agent that exhibits every Ch13 primitive: a Bun-runt
 
 ## 7. Summary
 
-This is the **operating-system-level personal agent** — the simplest project that exhibits filesystem sandboxing, sender approval, budgets, and tracing under one orchestrator. The repo deliberately implements its own state machine over `@anthropic-ai/sdk` rather than depending on a higher-level agent SDK; the manuscript snippet at §13.10.5 uses `@openai/agents` for educational clarity, and the NOTE there explains the divergence. Ch14 swaps `telemetry.ts` for a real OTel SDK; Ch15 wraps the LLM call in a compliance proxy; Ch16 takes this and scales it across cloud + edge.
+This is the **operating-system-level personal agent** — the simplest project that exhibits filesystem sandboxing, sender approval, budgets, and tracing under one orchestrator. The repo deliberately implements its own state machine over `@anthropic-ai/sdk` rather than depending on a higher-level agent SDK; the book's snippet at §13.10.5 uses `@openai/agents` for educational clarity, and the NOTE there explains the divergence. Ch14 swaps `telemetry.ts` for a real OTel SDK; Ch15 wraps the LLM call in a compliance proxy; Ch16 takes this and scales it across cloud + edge.
 
 ## 8. References
 
-- Manuscript: Ch13 §13.10 entire (orchestrator + state machine + listing).
+- Book: Ch13 §13.10 entire (orchestrator + state machine + listing).
 - Code: `src/{orchestrator,budget,pairing,fs-mcp,llm,telemetry,types,channel-cli,channel-telegram,main,pair-cli}.ts`; `src/orchestrator.test.ts`; `agent-home/`.
 - External: `@anthropic-ai/sdk`, `@modelcontextprotocol/sdk`, `@modelcontextprotocol/server-filesystem`, `grammy`.
 - Cross-chapter: Ch12 (MCP servers), Ch14 (real OTel), Ch15 (governance proxy), Ch16 (cloud + edge scaling).

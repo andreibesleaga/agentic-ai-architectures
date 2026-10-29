@@ -82,7 +82,7 @@ the template fallback (proving the LLM path executed).
 | Authentication        | `Authorization: Bearer …` on `/a2a` (public on the discovery route)  |
 | Transport negotiation | Card's `additionalInterfaces` advertises JSON-RPC; Concierge picks it |
 
-## Differences from the manuscript snippets (§11.8.4–11.8.5)
+## Differences from the book's snippets (§11.8.4–11.8.5)
 
 The standard-library port makes a few deliberate, small changes:
 

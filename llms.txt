@@ -10,7 +10,7 @@
 - [SECURITY.md](SECURITY.md): what is intentionally unhardened for teaching, and how to report
 - [CITATION.cff](CITATION.cff): how to cite the book
 - [KNOWN-DIFFERENCES.md](KNOWN-DIFFERENCES.md): where a printed listing is an excerpt of something larger, plus per-example scope notes
-- This is the `updates` branch (post-publication modernization): see [CHANGELOG.md](CHANGELOG.md) and [UPDATES.md](UPDATES.md). The print-exact code is on `main` (tag `v0.2`).
+- This is the `updates` branch (post-publication modernization): see [CHANGELOG.md](CHANGELOG.md) and [UPDATES.md](UPDATES.md). The print-exact code is on `main` (tag `v1.0.0-print`).
 
 ## Chapters
 - [ch01 — The TypeScript Agentic Landscape](examples/ch01-landscape/): three runnables — customer-support (pnpm+Turbo, LangGraph.js, MCP), eco-pharma-redesigner (Bun, Gemini vision), enterprise-risk-auditor (Next.js, LangGraph.js)

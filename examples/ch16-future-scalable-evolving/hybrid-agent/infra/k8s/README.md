@@ -13,7 +13,7 @@ bash scripts/e2e/down.sh
 
 `up.sh` is idempotent. It first tries to install the **kubernetes-sigs/agent-sandbox** CRDs (the `SandboxTemplate` + `SandboxWarmPool` shapes from `sandbox-template.yaml` + `sandbox-warm-pool.yaml`). If the install URL is unreachable, it falls back to `sandbox-fallback.yaml` — a plain `Deployment` with the same `app=sandbox` label so the orchestrator's `KubernetesSandbox` can still `kubectl exec` into pods.
 
-Both shapes preserve the manuscript's `ctx.sandbox.shell.exec(...)` contract; only the isolation guarantees change.
+Both shapes preserve the book's `ctx.sandbox.shell.exec(...)` contract; only the isolation guarantees change.
 
 ## Path 2 — free remote: Civo
 

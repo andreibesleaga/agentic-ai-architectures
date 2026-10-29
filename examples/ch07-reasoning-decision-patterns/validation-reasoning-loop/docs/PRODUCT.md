@@ -79,6 +79,6 @@ This project is the Ch4 ReAct loop reinforced with two new gates: a typed constr
 
 ## 8. References
 
-- Manuscript: Ch7 §7.4 (Reflection family), §7.6.2 (Soft Symbolic Control), §7.8 (4-step gate), §7.11 (this hands-on).
+- Book: Ch7 §7.4 (Reflection family), §7.6.2 (Soft Symbolic Control), §7.8 (4-step gate), §7.11 (this hands-on).
 - Code: `src/loop.ts` (validate, score, runReasoningLoop), `src/propose.ts` (scripted + LLM proposer), `src/tools.ts`, `src/index.ts`; `src/loop.test.ts` (6 acceptance tests).
 - Cross-chapter: Ch4 §4.8 (base loop), Ch6 §6.4 (buffer), Ch9 §9 (distributed), Ch14 (instrumentation), Ch15 (proxy).

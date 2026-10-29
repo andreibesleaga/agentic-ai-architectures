@@ -8,7 +8,7 @@ in a book.**
 
 | Branch | Purpose | Accepting changes? |
 | ------ | ------- | ------------------ |
-| `main` | The print baseline. Its listings appear verbatim in *Agentic AI Architectures*. Tag `v0.1` is the exact tree verified for print; `v0.2` adds audited security fixes. | Only high/critical security or correctness fixes, and documentation corrections. |
+| `main` | The print baseline. Its listings appear verbatim in *Agentic AI Architectures*. Frozen and read-only; tag `v1.0.0-print` marks it (`v0.1` and `v0.2` are earlier pre-print snapshots). | No. Every fix — security, correctness or documentation — goes to `updates`. |
 | `updates` | Post-publication modernization — latest-stable dependencies, newer TypeScript. Never merged into `main`. | Yes. **Send pull requests here.** |
 
 If a change would make the code differ from what a reader sees on the page, it

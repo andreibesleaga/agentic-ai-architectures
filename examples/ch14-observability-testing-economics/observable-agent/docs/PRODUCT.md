@@ -1,6 +1,6 @@
 # Observable Agent — Product Design
 
-> Companion document for **Chapter 14 §14.9** of *Agentic AI Architectures: Multi-Agent Systems with TypeScript*. The project's `README.md` already carries the manuscript PRD (with a note on the one acceptance criterion this sampler does not implement); this PRODUCT.md is the unified product view.
+> Companion document for **Chapter 14 §14.9** of *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript*. The project's `README.md` already carries the book's PRD (with a note on the one acceptance criterion this sampler does not implement); this PRODUCT.md is the unified product view.
 
 ## 1. Summary
 
@@ -8,7 +8,7 @@ The simplest observable autonomous agent: a ReAct-shaped loop with full OTel tel
 
 ## 2. PRD — see README.md
 
-The PRD lives in [`../README.md`](../README.md) (from manuscript §14.9.1, with a fidelity note). Summary:
+The PRD lives in [`../README.md`](../README.md) (from the book's §14.9.1, with a fidelity note). Summary:
 
 - **Audience.** Single developer locally; production target is Node 22 / Bun + any OTel-compliant backend.
 - **Goals.** Hard budget caps; OTel coverage; circuit breaker; Verifier Agent for final-output gating.
@@ -75,11 +75,11 @@ The PRD lives in [`../README.md`](../README.md) (from manuscript §14.9.1, with 
 
 ## 7. Summary
 
-This project is the **runnable port** of §14.9.1-§14.9.4 — kept faithful on purpose. Extra LOC over the manuscript skeleton is types, comments, DI for testability, and boundary error handling. It is the smallest honest answer to "how do I instrument and gate an agent". Ch15's `compliance-proxy` does this at the *network* layer (sidecar policy); Ch13's `agent-home` ships the stderr-shaped span path that this project upgrades to a real exporter.
+This project is the **runnable port** of §14.9.1-§14.9.4 — kept faithful on purpose. Extra LOC over the book's skeleton is types, comments, DI for testability, and boundary error handling. It is the smallest honest answer to "how do I instrument and gate an agent". Ch15's `compliance-proxy` does this at the *network* layer (sidecar policy); Ch13's `agent-home` ships the stderr-shaped span path that this project upgrades to a real exporter.
 
 ## 8. References
 
-- Manuscript: Ch14 §14.3 (OTel), §14.4 (guardrails + breaker), §14.6 (Verifier), §14.9 (this hands-on).
+- Book: Ch14 §14.3 (OTel), §14.4 (guardrails + breaker), §14.6 (Verifier), §14.9 (this hands-on).
 - Code: `src/{agent,config,index,instrument,result,verifier}.ts`; `tests/`.
 - External: `@anthropic-ai/sdk`, `openai`, `@opentelemetry/*`, `@traceloop/node-server-sdk`, OpenRouter / LiteLLM gateway.
 - Cross-chapter: Ch13 (precursor span shape), Ch15 (network-layer policy), Ch16 (cloud + edge OTel).

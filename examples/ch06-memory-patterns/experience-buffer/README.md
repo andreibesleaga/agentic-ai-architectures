@@ -56,7 +56,7 @@ The five §6.7 primitives the snippet exposes — all in `src/buffer.ts`:
 
 The Ch 7 `validation-reasoning-loop` example vendors a byte-identical copy of this buffer into its own `src/buffer.ts` (deliberate copy, not a workspace dependency, so each example stays self-contained). When the loop's validator rejects a plan or a tool throws, the failure is written here with a verbalized reflection so the next reasoning pass can learn from it.
 
-## Differences from the manuscript snippet (§6.7.4)
+## Differences from the book's snippet (§6.7.4)
 
-- `SumTree.sample` returns `-1` when the tree is empty, exactly as in the manuscript listing; `ExperienceBuffer.sample()` checks for that sentinel before indexing `items`.
+- `SumTree.sample` returns `-1` when the tree is empty, exactly as in the book's listing; `ExperienceBuffer.sample()` checks for that sentinel before indexing `items`.
 - Strict TypeScript means we use non-null assertions (`nodes[idx]!`) and explicit type guards in `list()` — purely structural, no behaviour change.

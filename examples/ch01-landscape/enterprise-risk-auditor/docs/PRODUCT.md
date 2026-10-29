@@ -78,7 +78,7 @@ This project shows the **state-graph topology** Ch1 contrasts with the linear Po
 
 ## 8. References
 
-- Manuscript: Ch1 §1.6, explicit `._File:` callouts for `lib/types.ts` + `lib/agent/graph.ts`; line 562 cites `app/api/agent/route.ts`.
+- Book: Ch1 §1.6, the listings for `lib/types.ts` + `lib/agent/graph.ts`; the chapter also cites `app/api/agent/route.ts`.
 - Code: `lib/types.ts`, `lib/agent/{graph,nodes}.ts`, `app/api/agent/route.ts`.
 - External: `@langchain/langgraph`, `@langchain/core`.
 - Cross-chapter: Ch10 (topologies), Ch15 (governance proxy).

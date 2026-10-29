@@ -85,7 +85,7 @@ This project is the runnable companion to Chapter 3's pattern catalog — eight 
 
 ## 8. References
 
-- Manuscript: Ch3 §3.2 (Five-Step Loop), §3.3 (Reflection, Tool Use & ACI, Planning, Multi-Agent), §3.4 (Evaluator-Optimizer, Dynamic Routing, Handoff/Swarm).
+- Book: Ch3 §3.2 (Five-Step Loop), §3.3 (Reflection, Tool Use & ACI, Planning, Multi-Agent), §3.4 (Evaluator-Optimizer, Dynamic Routing, Handoff/Swarm).
 - Code: `src/{llm,trace,index}.ts`; `src/patterns/{01..08}-*.ts`; `tests/`.
 - External: `openai` SDK, `zod`, OpenRouter gateway (`google/gemini-2.5-{flash,flash-lite,pro}`).
 - Cross-chapter: Ch11 (A2A is the cross-org version of Handoff/Swarm), Ch12 (MCP standardises the ACI boundary Tool Use previews), Ch14 (`observable-agent` upgrades this seam's `Llm` interface to a fully instrumented, budget-guarded loop).

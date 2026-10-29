@@ -35,8 +35,8 @@ done
 
 if command -v node >/dev/null 2>&1; then
   node_major="$(node -p "process.versions.node.split('.')[0]")"
-  if [[ "$node_major" -lt 20 ]]; then
-    print_status "node-version" "TOO OLD ($(node --version), need >= 20)"
+  if [[ "$node_major" -lt 22 ]]; then
+    print_status "node-version" "TOO OLD ($(node --version), need >= 22)"
     missing_required=1
   else
     print_status "node-version" "OK ($(node --version))"
@@ -79,7 +79,7 @@ check_command code || true
 echo
 if [[ "$missing_required" -ne 0 ]]; then
   echo "One or more required prerequisites are missing."
-  echo "Install Node.js 20+, Docker, and pnpm/Corepack before bootstrapping this workspace."
+  echo "Install Node.js 22+, Docker, and pnpm/Corepack before bootstrapping this workspace."
   exit 1
 fi
 

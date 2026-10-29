@@ -82,11 +82,11 @@ Authoritative architecture diagram + write-up at [`docs/architecture/ACTOR_MODEL
 
 ## 7. Summary
 
-This is the **largest, most production-shaped** example in the book. The chapter explicitly frames it as an AP+BASE system: prioritise availability and partition tolerance, lean on at-least-once delivery + idempotent handlers + broker-mediated retries — not a global lock. The repo materialises 25 manuscript snippets each carrying an explicit `._File:` callout to a real source file. Ch10 frames this swarm as a topology archetype; Ch14 instruments it; Ch15 wraps it in a network-layer compliance proxy.
+This is the **largest, most production-shaped** example in the book. The chapter explicitly frames it as an AP+BASE system: prioritise availability and partition tolerance, lean on at-least-once delivery + idempotent handlers + broker-mediated retries — not a global lock. The repo materialises 25 book snippets, each naming the real source file it lives in. Ch10 frames this swarm as a topology archetype; Ch14 instruments it; Ch15 wraps it in a network-layer compliance proxy.
 
 ## 8. References
 
-- Manuscript: Ch9 entire (§9.3 MAL, §9.4 channels, §9.5 actors, §9.6 swarm, §9.7 HITL, §9.8 tracing, §9.9 security).
+- Book: Ch9 entire (§9.3 MAL, §9.4 channels, §9.5 actors, §9.6 swarm, §9.7 HITL, §9.8 tracing, §9.9 security).
 - Code: `src/` (41 TS files, hexagonal layers); `examples/{blog-team, global-research}/`; `tests/{unit, e2e}/`.
 - Existing docs: `architecture/`, `decisions/` (ADR-001 to ADR-005), `requirements/PRD.md`, `api/`, `deployment/`, `security/`, `testing/`, `KAIBANJS_INTEGRATION.md`.
 - Cross-chapter: Ch10 (topologies), Ch11 (A2A — kaiban-distributed federates over A2A in `infrastructure/federation/`), Ch14 (observability), Ch15 (proxy).

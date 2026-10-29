@@ -77,7 +77,7 @@ The pipeline is intentionally small but visible: every step is a card moving acr
 
 ## 8. References
 
-- Manuscript: Ch8 §8.1 (architectural foundations), §8.2 (state machine), §8.5 (HITL), §8.6-§8.7 (this hands-on).
+- Book: Ch8 §8.1 (architectural foundations), §8.2 (state machine), §8.5 (HITL), §8.6-§8.7 (this hands-on).
 - Code: `playground_code.js` (hosted), `src/index.ts` (CLI), `samples/`.
 - External: KaibanJS playground at `https://www.kaibanjs.com/#playground`; KaibanJS docs.
 - Cross-chapter: Ch3 §3.3.4 (multi-agent collaboration), Ch9 (distributed scaling), Ch10 (team archetypes), Ch15 (governance proxy).

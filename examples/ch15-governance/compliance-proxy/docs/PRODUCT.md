@@ -68,7 +68,7 @@ The proxy is the **network-layer governance pattern** the rest of the book refer
 
 ## 8. References
 
-- Manuscript: Ch15 (§15.3 pipeline, §15.4 policy, §15.5 firewall + breaker, §15.6 audit, §15.7 encryption posture).
+- Book: Ch15 (§15.3 pipeline, §15.4 policy, §15.5 firewall + breaker, §15.6 audit, §15.7 encryption posture).
 - Code: `src/{adapters,application,domain,infrastructure}/`; `tests/`; `policies.yml`.
 - External: Fastify 5, Zod 3, js-yaml, uuid.
 - Cross-chapter: Ch14 (sidecar with observable-agent), Ch16 (hybrid-agent sidecar), Ch17 (regulated-software framing).

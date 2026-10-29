@@ -1,5 +1,9 @@
 import { z } from "zod";
 
+// Environment variables are strings, and z.coerce.boolean() turns any non-empty
+// string (including "false") into true. Accept only "true" or "false".
+const envBoolean = z.enum(["true", "false"]).default("false").transform((value) => value === "true");
+
 const configSchema = z.object({
   port: z.coerce.number().int().min(1).default(8080),
   upstreamUrl: z.url().default("https://api.openai.com"),
@@ -7,8 +11,8 @@ const configSchema = z.object({
   jwtSecret: z.string().min(1, "JWT_SECRET is required"),
   policyFile: z.string().default("./policies.yml"),
   auditLogFile: z.string().default("./audit.jsonl"),
-  agentTlsTerminated: z.coerce.boolean().default(false),
-  auditLogEncryptedAtRest: z.coerce.boolean().default(false),
+  agentTlsTerminated: envBoolean,
+  auditLogEncryptedAtRest: envBoolean,
   tlsKeyFile: z.string().optional(),
   tlsCertFile: z.string().optional(),
   circuitBreakerThreshold: z.coerce.number().int().min(1).default(10),

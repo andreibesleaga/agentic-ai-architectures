@@ -91,7 +91,7 @@ This project is the **runnable comparison substrate** for §10.4–§10.5 — fo
 
 ## 8. References
 
-- Manuscript: Ch10 §10.1 (the four archetypes), §10.4 (no archetype dominates), §10.5 (empirical comparison protocol).
+- Book: Ch10 §10.1 (the four archetypes), §10.4 (no archetype dominates), §10.5 (empirical comparison protocol).
 - Code: `src/{agent,archetype,compare,index,llm,metrics,tickets,trace}.ts`; `src/archetypes/{hierarchical,consensus,round-robin,blackboard}.ts`; `tests/`.
 - External: `openai` (OpenRouter's OpenAI-compatible API), `zod`.
 - Cross-chapter: Ch3 (Reflection / Evaluator-Optimizer, the shape `agent.ts`'s retry-once borrows from); Ch14 (`observable-agent`, the same single-call primitive with OTel + guardrails + a Verifier Agent added).

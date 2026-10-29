@@ -79,7 +79,7 @@ This is the smallest viable MCP server: one tool, one transport, one acceptance 
 
 ## 8. References
 
-- Manuscript: Ch12 §12.4 (negotiation), §12.5 (tools), §12.6 (content/errors), §12.7 (transport), §12.9 (this hands-on).
+- Book: Ch12 §12.4 (negotiation), §12.5 (tools), §12.6 (content/errors), §12.7 (transport), §12.9 (this hands-on).
 - Code: `src/server.ts`, `src/client.ts`, `src/llm.ts`, `src/server.test.ts`.
 - External: MCP specification; `@modelcontextprotocol/sdk` (^1.29).
 - Cross-chapter: Ch13 (MCP client), Ch15 (proxy), Ch16 §16.7.7 (edge MCP server).
