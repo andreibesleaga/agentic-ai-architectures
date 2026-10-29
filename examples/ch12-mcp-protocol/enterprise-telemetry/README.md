@@ -56,7 +56,7 @@ the tool still works — no network failure can crash the server.
 ## Test
 
 ```bash
-bun test
+bun run test
 ```
 
 Runs `tsc --noEmit` (strict typecheck) followed by `bun test src/server.test.ts`,

@@ -2,7 +2,7 @@
 
 > A reasoning loop running the propose → validate → score → execute → reflect flow: a validator gates every plan before any tool fires, rejections force a retry, and failures land in the Chapter 6 Experience Buffer with a verbalised reflection.
 
-Chapter 7 (§7.11) companion example for *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript* (Besleaga, Wiley). Bun + Zod, with a workspace dependency on the Chapter 6 buffer; run with `bun run dev`, test with `bun test`.
+Chapter 7 (§7.11) companion example for *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript* (Besleaga, Wiley). Bun + Zod, with a byte-identical vendored copy of the Chapter 6 buffer in `src/buffer.ts` (not a workspace dependency); run with `bun run dev`, test with `bun test`.
 
 ## Docs
 - [README.md](README.md): setup, run, and the §7.8 flow it implements

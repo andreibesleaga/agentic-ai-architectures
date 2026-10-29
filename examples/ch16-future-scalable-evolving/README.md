@@ -6,7 +6,7 @@ Notes for Chapter 16 of *Agentic AI Architectures: Multi-Agent System Patterns w
 
 | Project | What it shows |
 | ------- | ------------- |
-| [`hybrid-agent/`](./hybrid-agent/) | Cloud LLM (OpenRouter) + Kubernetes-Agent-Sandbox isolated code execution + localized MCP server (SQLite). Three independent test tiers: Tier-1 offline (16 unit tests), Tier-2 live API (real OpenRouter + MCP subprocess + LocalSandbox), Tier-3 full E2E (real Docker images + real `kind` cluster + real `kubectl exec` — 8 assertions). |
+| [`hybrid-agent/`](./hybrid-agent/) | Cloud LLM (OpenRouter) + Kubernetes-Agent-Sandbox isolated code execution + localized MCP server (SQLite). Three independent test tiers: Tier-1 offline (19 unit tests), Tier-2 live API (real OpenRouter + MCP subprocess + LocalSandbox), Tier-3 full E2E (real Docker images + real `kind` cluster + real `kubectl exec` — 8 assertions). |
 
 ---
 
@@ -54,7 +54,7 @@ cp .env.example .env && $EDITOR .env
 
 # Tier 1 — offline (no network, no Docker, no K8s):
 bun run typecheck
-bun test                                          # 16 unit tests
+bun run test                                      # 19 unit tests
 
 # Tier 2 — real OpenRouter + real MCP, no K8s:
 bun run mcp &                                     # start MCP server on :8080

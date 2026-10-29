@@ -1,6 +1,6 @@
 # Agentic Data Stack — Chapter 5
 
-> A single-file pipeline demonstrating three foundational data-stack patterns: schemas at every probabilistic/deterministic boundary, hybrid memory, and dual-validator (Zod + Valibot) checking. No Docker, no databases — just an API key.
+> A small TypeScript pipeline demonstrating three foundational data-stack patterns: schemas at every probabilistic/deterministic boundary, hybrid memory, and dual-validator (Zod + Valibot) checking. No Docker, no databases — just an API key.
 
 Chapter 5 companion example for *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript* (Besleaga, Wiley). Node + tsx + Vercel AI SDK + Zod + Valibot; run with `npm start`.
 

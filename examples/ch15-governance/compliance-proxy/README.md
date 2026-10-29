@@ -1,6 +1,6 @@
 # Compliance Proxy
 
-Chapter 15 — a standalone Node + Fastify reverse proxy that sits between AI agents and LLM providers, enforcing governance policies at the network layer. If a request fails any gate, the proxy returns `403` or `503` locally and the upstream call is never opened.
+Chapter 15 — a standalone Node + Fastify reverse proxy that sits between AI agents and LLM providers, enforcing governance policies at the network layer. If a request fails any gate, the proxy returns `401`, `403` or `503` locally and the upstream call is never opened.
 
 ## Product design
 
@@ -13,10 +13,10 @@ See [`docs/PRODUCT.md`](./docs/PRODUCT.md) for the unified PRD / SPEC / user sto
 ## What it does
 
 ```
-Agent ─▶ localhost:8080 ─▶ [JWT → Circuit Breaker → Firewall → Policy → Proxy → Audit] ─▶ api.openai.com
+Agent ─▶ localhost:8080 ─▶ [JWT → Circuit Breaker → Firewall → Policy → Audit → Proxy] ─▶ api.openai.com
 ```
 
-Six guard stages: JWT auth, sliding-window circuit breaker, prompt-injection + blocked-pattern firewall, YAML policy engine (model allowlist · token limit · tool restrictions · PII blocking · encryption posture), upstream forwarding with the real API key, then an append-only JSONL audit log with a SHA-256 hash chain.
+Six guard stages: JWT auth, sliding-window circuit breaker, prompt-injection + blocked-pattern firewall, YAML policy engine (model allowlist · token limit · tool restrictions · PII blocking · encryption posture), an append-only JSONL audit log with a SHA-256 hash chain (written for every authenticated request, forwarded or blocked, before anything is sent upstream), then upstream forwarding with the real API key.
 
 ## Quick start
 

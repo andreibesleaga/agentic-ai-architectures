@@ -25,7 +25,7 @@ A four-agent ETL pipeline orchestrated on KaibanJS: a PDF extractor, an XLS anal
 
 **Non-functional**
 
-- KaibanJS state machine names: `TODO / IN_PROGRESS / BLOCKED / DONE`.
+- KaibanJS state machine names: `TODO / DOING / BLOCKED / DONE` (plus `AWAITING_VALIDATION` / `VALIDATED` for the HITL gate).
 - `@ts-nocheck` in `src/index.ts` — KaibanJS' published types are loose; the example focuses on the Kanban pattern rather than third-party type ergonomics.
 - Two API keys needed for the CLI variant: `OPENAI_API_KEY` and `FIRECRAWL_API_KEY`.
 
@@ -36,7 +36,7 @@ A four-agent ETL pipeline orchestrated on KaibanJS: a PDF extractor, an XLS anal
 ## 4. User Stories
 
 1. *As an operator, I want a visual board so that I can see which agent is stalled.*
-   - Given the team is running, when a task moves to `IN_PROGRESS` then `BLOCKED`, the playground board shows a red BLOCKED card.
+   - Given the team is running, when a task moves to `DOING` then `BLOCKED`, the playground board shows a red BLOCKED card.
 
 2. *As an operator, I want a HITL approval before ERP write so that automation never commits unverified data.*
    - Given the HITL task is pending, when no human has approved, the final ERP-load task does not run; when approved, the team proceeds.
@@ -65,7 +65,7 @@ A four-agent ETL pipeline orchestrated on KaibanJS: a PDF extractor, an XLS anal
 
 | Chapter primitive (§) | Implementation |
 |------------------------|-----------------|
-| Kanban state machine (§8.2) | KaibanJS' `TODO/IN_PROGRESS/BLOCKED/DONE` columns |
+| Kanban state machine (§8.2) | KaibanJS' `TODO/DOING/BLOCKED/DONE` columns |
 | Agent / Task / Team (§8.1) | `new Agent(...) × 4` + `new Task(...) × N` + `new Team(...)` |
 | Human-in-the-Loop gate (§8.5) | Final HITL task before ERP-load step |
 | Tool integration (§8.3) | `PdfSearch` + `Firecrawl` from `@kaibanjs/tools` |

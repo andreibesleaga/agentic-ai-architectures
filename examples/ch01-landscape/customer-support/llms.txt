@@ -1,8 +1,8 @@
 # Customer Support Resolution System
 
-> A hybrid multi-framework customer-support agent: a supervisor triages inquiries and routes them to four specialist workers, each built on a different framework (LangGraph.js, Mastra, Semantic Kernel JS, CopilotKit, MCP) in one TypeScript monorepo.
+> A hybrid multi-framework customer-support agent in one TypeScript monorepo: a LangGraph.js supervisor triages inquiries and routes them to four specialist workers written as plain TypeScript workflows (Mastra-style and Semantic Kernel JS-style step chains), backed by an MCP server and a CopilotKit / AG-UI frontend.
 
-Chapter 1 reference implementation for *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript* (Besleaga, Wiley). pnpm + Turborepo workspace; `pnpm install` then `pnpm dev` (web app) — see the README for the Node 22 / `better-sqlite3` note.
+Chapter 1 reference implementation for *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript* (Besleaga, Wiley). pnpm + Turborepo workspace; `pnpm install`, `pnpm build`, `pnpm db:seed`, then `pnpm dev` (web app) — see the README quick start.
 
 ## Docs
 - [README.md](README.md): setup, run, test, and how it maps to Chapter 1

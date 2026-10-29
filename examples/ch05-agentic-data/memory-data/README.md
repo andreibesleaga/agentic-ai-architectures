@@ -2,7 +2,7 @@
 
 Notes for Chapter 5 of *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript*.
 
-Every boundary between a probabilistic component (an LLM) and a deterministic one (a tool, a database, another agent) needs a schema. This folder is a single-file pipeline that demonstrates three foundational data-stack patterns the chapter teaches — no Docker, no databases, just an `OPENAI_API_KEY`.
+Every boundary between a probabilistic component (an LLM) and a deterministic one (a tool, a database, another agent) needs a schema. This folder is a small TypeScript pipeline that demonstrates three foundational data-stack patterns the chapter teaches — no Docker, no databases, just an `OPENAI_API_KEY`.
 
 ## Product design
 

@@ -19,7 +19,7 @@ A standalone Node + Fastify reverse proxy that sits between AI agents and LLM pr
 - HTTP entry on port 8080 (`adapters/server.ts`).
 - Six-stage guard pipeline (`application/request-pipeline.ts`).
 - YAML policy engine (`infrastructure/yaml-policy-engine.ts`) loading `policies.yml` — model allowlist, per-role token limits, tool restrictions, PII blocking, encryption posture.
-- Append-only JSONL audit log with a SHA-256 hash chain (`infrastructure/file-audit-logger.ts`); each entry names the OWASP-LLM entry it enforced.
+- Append-only JSONL audit log with a SHA-256 hash chain (`infrastructure/file-audit-logger.ts`); each entry records the agent, the action (`forwarded` / `blocked`), the reason and the policy violations.
 - Configuration + the request/response contract: see the **Configuration** table in [`../README.md`](../README.md).
 
 ## 4. User Stories

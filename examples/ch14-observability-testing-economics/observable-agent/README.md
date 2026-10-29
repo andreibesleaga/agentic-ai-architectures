@@ -86,7 +86,7 @@ See [`docs/PRODUCT.md`](./docs/PRODUCT.md) for the unified PRD / SPEC / user sto
                        └──────────────────────┘
 ```
 
-Telemetry export is asynchronous via `BatchSpanProcessor` — by default the spans land on stdout via `ConsoleSpanExporter`. Set `OTEL_EXPORTER_OTLP_ENDPOINT` to redirect to any OTLP/HTTP receiver.
+Telemetry is exported span by span (`src/instrument.ts` initialises Traceloop with `disableBatch: true`) — by default the spans land on stdout via `ConsoleSpanExporter`. Set `OTEL_EXPORTER_OTLP_ENDPOINT` to redirect to any OTLP/HTTP receiver.
 
 ---
 
@@ -143,14 +143,14 @@ The console exporter prints every span as a JSON blob on stdout. The `Result` JS
 
 ```bash
 # Unit tests — fully offline, no network, no API key needed.
-bun test
+bun run test
 
 # Live smoke — exercises real OpenRouter (3 API calls: 1 plan + 1 plan + 1 verify).
 # Auto-skips when OPENROUTER_API_KEY is unset.
 OPENROUTER_API_KEY=sk-or-... bun run test:live
 ```
 
-Default `bun test` only runs `tests/{budget,circuit-breaker,verifier,agent}.test.ts`. The `live.test.ts` file is invoked explicitly by `test:live`.
+Default `bun run test` only runs `tests/{budget,circuit-breaker,verifier,agent}.test.ts`. The `live.test.ts` file is invoked explicitly by `test:live`.
 
 ## Observability — wire it to a real backend
 
