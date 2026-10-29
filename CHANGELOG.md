@@ -25,6 +25,8 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/). 
 - **ch15 compliance-proxy:** `AGENT_TLS_TERMINATED` and `AUDIT_LOG_ENCRYPTED_AT_REST` accept only
   `true` or `false`; `false` is now read as false (previously any non-empty value read as true).
 - **ch02:** `scripts/check-prereqs.sh` requires Node 22, matching `engines` and the README.
+- **ch01:** the customer-support and enterprise-risk-auditor Dockerfiles start from `node:22-alpine`,
+  matching `engines` (`>=22`); they used `node:20-alpine`.
 
 ## [updates] — 2026-10-21
 
