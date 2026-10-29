@@ -61,7 +61,7 @@ In the UI:
 
 ## Prerequisites
 
-- Node.js 20+
+- Node.js 22+
 - pnpm 9+ (`corepack enable && corepack prepare pnpm@latest --activate`)
 - OpenRouter API key (free tier — [openrouter.ai](https://openrouter.ai))
 - LangSmith API key (optional, for tracing)

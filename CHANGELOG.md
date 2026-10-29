@@ -17,6 +17,8 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/). 
   read-only; every fix goes to `updates`); `main` is named by its tag `v1.0.0-print`; ch13 and
   ch14 PRODUCT.md use the book's subtitle; reader-facing docs say "the book" instead of "the
   manuscript"; ch17 keeps two unreachable sources as plain text.
+- ch01 customer-support and enterprise-risk-auditor READMEs, the ch17 README and the
+  AgenticMedicalImagingHelper PRD say Node.js 22+, matching `engines`.
 
 ### Fixed
 

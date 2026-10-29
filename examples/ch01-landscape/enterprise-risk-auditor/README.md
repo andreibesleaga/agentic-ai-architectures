@@ -33,7 +33,7 @@ User submits vendor URL
 
 ## Prerequisites
 
-- Node.js 20+
+- Node.js 22+
 - API keys for [OpenAI](https://platform.openai.com), [Tavily](https://tavily.com), and [Firecrawl](https://firecrawl.dev)
 
 ## Quick Start
