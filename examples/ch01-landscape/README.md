@@ -47,10 +47,10 @@ cd enterprise-risk-auditor
 cp .env.example .env.local                 # OpenAI, Tavily, Firecrawl keys
 npm install
 npm run dev                                # http://localhost:3000
-npm test                                   # 21 tests across 4 files
+npm test                                   # offline vitest suite, no API keys
 ```
 
-See [`enterprise-risk-auditor/README.md`](enterprise-risk-auditor/README.md) for Mermaid diagrams, deployment (Vercel / Docker / Railway), and the alignment-with-chapter mapping.
+See [`enterprise-risk-auditor/README.md`](enterprise-risk-auditor/README.md) for the workflow, the test count, and deployment (Vercel / Docker / Railway), and its `docs/PRODUCT.md` for the design and the implementation map.
 
 ## Customer Support Resolution System
 
@@ -70,4 +70,4 @@ See [`customer-support/README.md`](customer-support/README.md) for the full arch
 
 ## License
 
-MIT — see [`../LICENSE`](../../LICENSE).
+MIT — see [`../../LICENSE`](../../LICENSE).

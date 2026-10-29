@@ -12,7 +12,7 @@ A LangGraph-based **vendor-risk auditor** that orchestrates four nodes — resea
 - **Problem.** Vendor onboarding requires assembling security posture data, breach history, compliance gaps, and a risk score — usually a multi-day human task. A linear script can't model the conditional "halt-for-approval" step cleanly.
 - **Goals.** (a) typed shared state across nodes; (b) parallel research + breach-news lookup; (c) CISO approval gate that *halts* the graph until re-invocation; (d) deterministic finalisation only after explicit approval.
 - **Non-goals.** Continuous monitoring (one-shot audit only); ML-derived risk scoring; multi-vendor batch.
-- **Acceptance criteria.** (a) `routeApproval(state)` halts at `END` until `state.approved` flips; (b) every node updates `VendorRiskState.status` to a value from the enum; (c) the graph compiles and runs inside one Next.js API route; (d) `BaseMessage[]` history accumulates across nodes via a concat reducer.
+- **Acceptance criteria.** (a) the graph pauses after `approval_gate` (compiled with `interruptAfter: ['approval_gate']` and a `MemorySaver` checkpointer) until `state.approved` is set, then `routeApproval(state)` routes to `finalize` or `reject`; (b) every node updates `VendorRiskState.status` to a value from the enum; (c) the graph compiles and runs inside one Next.js API route; (d) `BaseMessage[]` history accumulates across nodes via a concat reducer.
 
 ## 3. SPEC — Functional & Non-Functional
 
@@ -21,7 +21,7 @@ A LangGraph-based **vendor-risk auditor** that orchestrates four nodes — resea
 - `VendorRiskState` shape: `messages, vendorUrl, vendorName, securityData?, breachNews?, complianceGaps, riskScore, status, approved?`.
 - `StateGraph` channels with explicit reducers (concat for `messages`, last-write for the rest).
 - Nodes: `researchNode`, `complianceNode`, `analysisNode`, `approvalGateNode`, `finalize`, `reject`.
-- Status enum: `scanning | researching | analyzing | awaiting-approval | finalized | rejected | error`.
+- Status enum: `scanning | rag_check | analyzing | awaiting_approval | complete | rejected | error`.
 - `routeApproval(state)` returns `'finalize' | 'reject' | END` based on `state.approved`.
 
 **Non-functional**
@@ -40,7 +40,7 @@ A LangGraph-based **vendor-risk auditor** that orchestrates four nodes — resea
    - Given a vendor URL, when `/api/agent/route.ts` is POSTed, the graph runs through `researchNode → complianceNode → analysisNode`, populating `securityData`, `breachNews`, `complianceGaps`, and `riskScore`.
 
 2. *As a CISO, I want the graph to halt until I approve so that no risk verdict reaches a database without my sign-off.*
-   - Given `status = "awaiting-approval"`, when the graph reaches `approvalGateNode`, it terminates at `END` with `state.approved === undefined`. Re-invocation with `approved: true|false` proceeds to `finalize` or `reject`.
+   - Given `status = "awaiting_approval"`, when the graph reaches `approvalGateNode`, it pauses (interrupt after `approval_gate`) with `state.approved === undefined`. The approve route writes `approved: true|false` into the saved checkpoint and resumes it, which proceeds to `finalize` or `reject`.
 
 3. *As a developer, I want typed shared state so that nodes can't silently desync on the field names.*
    - Given a new node, when it returns a partial state update, the channel reducer applies it according to the declared merge function.

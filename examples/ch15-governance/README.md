@@ -8,7 +8,7 @@ When an agent can call an LLM, it can also leak a secret, exfiltrate credentials
 
 | Project | What it shows |
 | ------- | ------------- |
-| [`compliance-proxy/`](./compliance-proxy/) | Node + Fastify reverse proxy with six guard stages (JWT auth → circuit breaker → semantic firewall → policy engine → upstream proxy → audit log) |
+| [`compliance-proxy/`](./compliance-proxy/) | Node + Fastify reverse proxy with six guard stages (JWT auth → circuit breaker → semantic firewall → policy engine → audit log → upstream proxy) |
 
 ## compliance-proxy
 
@@ -23,7 +23,7 @@ Agents call `localhost:8080/v1/chat/completions` instead of `api.openai.com` dir
 | 5 | **Audit Logger** | Append-only JSONL with a SHA-256 hash chain (EU AI Act Article 12) — written *before* the request leaves the process |
 | 6 | **Upstream Proxy** | Forwards to OpenAI with the real API key |
 
-If any gate rejects, the proxy returns a local `403` or `503` and the upstream connection is never opened. Every request — forwarded or blocked — is audit-logged.
+If any gate rejects, the proxy returns a local `401` (missing or invalid JWT), `403` (firewall or policy) or `503` (breaker open) and the upstream connection is never opened. Every request that passes JWT authentication — forwarded or blocked — is audit-logged.
 
 ```bash
 cd compliance-proxy

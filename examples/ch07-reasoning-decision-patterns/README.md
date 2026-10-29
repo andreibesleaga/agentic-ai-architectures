@@ -53,7 +53,7 @@ A reasoning loop that can't consult its own past is doomed to repeat it. **REMem
 cd validation-reasoning-loop
 bun install
 bun run dev    # 3 iterations: invalid → low-score → valid plan
-bun test       # strict typecheck + (a)–(d) acceptance criteria
+bun run test   # strict typecheck + (a)–(d) acceptance criteria
 ```
 
 **Bottom line.** Reliability is a property of the architecture wrapping the model, not the model itself: a System 1 proposer, a System 2 validator and scorer, a deterministic execution boundary, and a reflective buffer that carries the lessons forward.

@@ -1,6 +1,6 @@
 # Agentic Workstation Monorepo — Product Design
 
-> Companion document for **Chapter 2** of *Agentic AI Architectures: Multi-Agent Systems with TypeScript*. The product here is a *practitioner environment* rather than an agent.
+> Companion document for **Chapter 2** of *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript*. The product here is a *practitioner environment* rather than an agent.
 
 ## 1. Summary
 

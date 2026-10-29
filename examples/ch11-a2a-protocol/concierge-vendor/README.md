@@ -49,9 +49,9 @@ string is used and the example still runs end-to-end.
 npm test
 ```
 
-Runs `tsc --noEmit` (strict type check) followed by `tsx src/test.ts`, which
-spins up the Vendor in-process on a random port and asserts every §11.8
-acceptance criterion (Table 11-4):
+Runs `tsc --noEmit` (strict type check), then `tsx src/test.ts`, then
+`vitest run` over `tests/`. `src/test.ts` spins up the Vendor in-process on a
+random port and asserts every §11.8 acceptance criterion (Table 11-4):
 
 - **(a)** Agent Card at `/.well-known/agent-card.json` declares `inventory_check`.
 - **(b)** Concierge resolves the Card via the standard discovery path.

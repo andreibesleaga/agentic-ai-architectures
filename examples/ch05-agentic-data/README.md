@@ -2,7 +2,7 @@
 
 Notes for Chapter 5 of *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript*.
 
-Every boundary between a probabilistic component (an LLM) and a deterministic one (a tool, a database, another agent) needs a schema. This folder is a single-file pipeline that demonstrates three foundational data-stack patterns the chapter teaches — no Docker, no databases, just an `OPENAI_API_KEY`.
+Every boundary between a probabilistic component (an LLM) and a deterministic one (a tool, a database, another agent) needs a schema. This folder is a small TypeScript pipeline that demonstrates three foundational data-stack patterns the chapter teaches — no Docker, no databases, just an `OPENAI_API_KEY`.
 
 ---
 
@@ -35,7 +35,7 @@ Two phases. **Phase 1** — for each of three topics (`vector databases`, `schem
 3. Emit `TASK_STARTED → TOOL_INVOKED → TASK_COMPLETED` telemetry events validated with Valibot (§5.3).
 4. Generate a 1536-dim embedding and store in the `HybridMemoryVault` (§5.4).
 
-**Phase 2** — embed the query *"hybrid memory scoring with recency decay"* and retrieve the top-3 stored briefs ranked
+**Phase 2** — embed the query *"hybrid memory scoring with recency decay"* and retrieve the top-3 stored briefs ranked by the hybrid alpha/beta/gamma score (formula in [`memory-data/README.md`](memory-data/README.md#what-the-demo-does)).
 
 ## Deeper docs (in the sub-folder)
 

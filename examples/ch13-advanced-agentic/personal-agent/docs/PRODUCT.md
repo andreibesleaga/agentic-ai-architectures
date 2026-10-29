@@ -21,7 +21,7 @@ The simplest local personal agent that exhibits every Ch13 primitive: a Bun-runt
 - `run(msg, deps)` — orchestrator state machine: pairing.check → llm.call → (tool_use ↻ llm.call) | end_turn | budget_exceeded.
 - Channels: `channel-cli.ts` (interactive REPL) + `channel-telegram.ts` (grammY long-polling).
 - MCP filesystem client (`fs-mcp.ts`) spawns `@modelcontextprotocol/server-filesystem` bound to `AGENT_HOME`.
-- `pairing.ts` — local approval store; new senders require `bun run pair approve <channel> <code>`.
+- `pairing.ts` — local approval store; new senders require `bun run pair approve <channel> <fromId>` or `bun run pair approve-code <CODE>`.
 - `budget.ts` — typed Budget with `BudgetReason` enum; ticks emit spans.
 - `telemetry.ts` — JSON span lines on stderr; Ch14 swaps in `@opentelemetry/sdk-node`.
 
@@ -41,7 +41,7 @@ The simplest local personal agent that exhibits every Ch13 primitive: a Bun-runt
    - Given a model request to `read_text_file("/etc/passwd")`, when the MCP server receives it, the request is rejected before reaching the orchestrator.
 
 2. *As a user, I want to approve every new sender so that strangers can't burn my LLM tokens.*
-   - Given a Telegram message from an un-paired `fromId`, when the orchestrator runs, no LLM call is made; the response prompts the operator to run `bun run pair approve telegram <code>`.
+   - Given a Telegram message from an un-paired `fromId`, when the orchestrator runs, no LLM call is made; the response prompts the operator to run `bun run pair approve telegram <fromId>` (or `bun run pair approve-code <CODE>`).
 
 3. *As a user, I want runaway loops to terminate so that I never get a surprise bill.*
    - Given a budget configured for 50 000 tokens / 6 iterations / 30 s, when any cap is hit, the orchestrator stops and returns `budget_exceeded`.

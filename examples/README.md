@@ -32,13 +32,13 @@ Each subdirectory is keyed to a book chapter. Each is self-contained, with its o
 
 Each chapter has its own runtime. Check the chapter's README before running. Typical patterns:
 
-- **Bun chapters** (3, 6, 7, 10, 12, 13, 14, 16):
+- **Bun chapters** (1 eco-pharma-redesigner, 3, 6, 7, 10, 12, 13, 14, 16):
   ```bash
   cd <chapter-directory>/<project>/
   bun install
-  bun test
+  bun run test
   ```
-- **Node + tsx chapters** (4, 5, 8, 9, 11, 15, 17):
+- **Node + tsx chapters** (1 enterprise-risk-auditor, 4, 5, 8, 9, 11, 15, 17):
   ```bash
   cd <chapter-directory>/<project>/
   npm install
@@ -46,7 +46,7 @@ Each chapter has its own runtime. Check the chapter's README before running. Typ
   ```
 - **pnpm + Turborepo chapters** (1 customer-support, 2):
   ```bash
-  cd <chapter-directory>/
+  cd ch01-landscape/customer-support/   # or ch02-environment/
   pnpm install
   pnpm test
   ```

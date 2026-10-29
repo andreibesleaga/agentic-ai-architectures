@@ -44,6 +44,13 @@ applies `build`. Check the project's `README.md` — it lists the exact commands
 
 The verified toolchain baseline is in the root [README](./README.md#verified-build-baseline).
 
+CI runs the same thing. [`ci.yml`](./.github/workflows/ci.yml) installs each
+project from its lockfile and runs its default offline suite (`npm test`,
+`pnpm test` or `bun run test`) on every push and pull request to `main` and
+`updates`: one job per project, grouped by toolchain, no secrets. Live suites
+(`tests/live/`, `RUN_LIVE_TESTS`) and the Docker / Kubernetes end-to-end
+suites are not run in CI; run them locally as each project's README describes.
+
 ## What a good change looks like
 
 - **Every default test suite runs offline and keyless.** An API key must always

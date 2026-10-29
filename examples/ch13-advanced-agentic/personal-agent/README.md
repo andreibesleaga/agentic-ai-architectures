@@ -63,7 +63,7 @@ orchestrator and answers can ground in `AGENT_HOME`.
 ## Test
 
 ```bash
-bun test
+bun run test
 ```
 
 Runs `tsc --noEmit` (strict) then `bun test src/orchestrator.test.ts`, which

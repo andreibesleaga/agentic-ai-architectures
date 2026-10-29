@@ -4,7 +4,7 @@
 
 ## 1. Summary
 
-A single-file TypeScript pipeline demonstrating three foundational data-stack patterns from Chapter 5 — **Structured Ingestion** (§5.2), the **Dual-Validator Boundary** (§5.3), and the **Hybrid Memory Vault** with alpha/beta/gamma scoring (§5.4). No Docker, no databases — just an `OPENAI_API_KEY` and a Bun/Node runtime. The chapter's larger illustrative listings (live Databricks, live Kafka, live A2A executor) are explicitly deferred; this project is the deterministic in-memory port.
+A small TypeScript pipeline demonstrating three foundational data-stack patterns from Chapter 5 — **Structured Ingestion** (§5.2), the **Dual-Validator Boundary** (§5.3), and the **Hybrid Memory Vault** with alpha/beta/gamma scoring (§5.4). No Docker, no databases — just an `OPENAI_API_KEY` and a Bun/Node runtime. The chapter's larger illustrative listings (live Databricks, live Kafka, live A2A executor) are explicitly deferred; this project is the deterministic in-memory port.
 
 ## 2. PRD — Product Requirements
 
@@ -20,8 +20,8 @@ A single-file TypeScript pipeline demonstrating three foundational data-stack pa
 
 - `ingestTopic(topic)` — the topmost entry, returning `NormalizedIngestionResult`.
 - Zod schemas for LLM input/output; Valibot schemas for tight telemetry loops.
-- `HybridVault` in-memory port: stores `{ embedding, content, importance, ts }`, scores with weighted alpha/beta/gamma.
-- Three small test suites covering validation + memory invariants.
+- `HybridMemoryVault` in-memory port: stores `{ id, content, embedding, importance, createdAt }`, scores with weighted alpha/beta/gamma.
+- Two small test files covering validation + memory invariants.
 
 **Non-functional**
 
@@ -45,7 +45,7 @@ A single-file TypeScript pipeline demonstrating three foundational data-stack pa
    - Given thousands of telemetry events per second, when Valibot validates them, throughput stays in the millions/sec range.
 
 4. *As an agent author, I want recency-aware retrieval so that stale memories don't outrank fresh ones at the same similarity.*
-   - Given two records with similar cosine but different timestamps, when `HybridVault.search()` runs, the recent record ranks higher per the beta recency-decay term.
+   - Given two records with similar cosine but different timestamps, when `HybridMemoryVault.retrieve()` runs, the recent record ranks higher per the beta recency-decay term.
 
 ## 5. Architecture
 

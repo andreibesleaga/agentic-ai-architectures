@@ -20,7 +20,7 @@ A minimal A2A v1.0 client/server pair — a Vendor server publishing an `invento
 
 - `vendor.ts` — `createServer()` handler: `GET /.well-known/agent-card.json`, `POST /a2a` (JSON-RPC 2.0).
 - Skills: one `inventory_check` skill with `inputModes: ["text"]`, `outputModes: ["text","data"]`.
-- `concierge.ts` — `purchaseFlow(productId, bearer)`: fetch the Agent Card, send `message/send` (streamed), iterate over SSE events, return the structured `data` part.
+- `concierge.ts` — `runConcierge({ baseUrl, bearer, productId })`: fetch the Agent Card, send `message/stream`, iterate over SSE events, return `{ taskId, artifact, observedStates }` (the artifact carries the structured `data` part).
 - Hand-rolled types in `src/types.ts`: `AgentCard, Artifact, DataPart, TextPart, JsonRpcRequest, StreamEvent, Skill, AgentInterface`.
 
 **Non-functional**
@@ -41,8 +41,8 @@ A minimal A2A v1.0 client/server pair — a Vendor server publishing an `invento
 2. *As a Concierge service, I want a structured `data` part in the response so that I can route the result programmatically.*
    - Given a Vendor processes an `inventory_check`, when the SSE stream emits the final `artifact-update`, the artifact contains both a human-readable `text` part and a `data` part with `{ productId, inStock, leadTimeDays }`.
 
-3. *As a Vendor, I want every task to terminate with a single `status-update {kind:"completed"}` so that clients can deterministically stop reading the SSE stream.*
-   - Given a successful `inventory_check`, when the executor finishes, the stream's last event is `{ kind: "status-update", status: "completed", taskId }`.
+3. *As a Vendor, I want every task to terminate with a single `status-update` whose state is `completed` so that clients can deterministically stop reading the SSE stream.*
+   - Given a successful `inventory_check`, when the executor finishes, the stream's last event is `{ kind: "status-update", taskId, status: { state: "completed" } }`.
 
 4. *As a developer, I want to read every byte of the implementation so that nothing depends on opaque SDK behaviour.*
    - Given `tsc --noEmit` strict passes, when the reader inspects the repo, no runtime dependency appears in `package.json#dependencies`.

@@ -54,7 +54,7 @@ When the primary path fails, route to a fallback. When the fallback also fails, 
 
 ## §14.9 Hands-on: a simple observable autonomous agent
 
-The runnable port of §14.9 lives in [`observable-agent/`](./observable-agent/) — a ~370 source-LOC bun + TypeScript project against OpenRouter that materialises every primitive the chapter names. Verified: 12 offline unit tests pass, 1 live test passes against real Gemini Flash + GPT-4o-mini, typecheck + prettier clean.
+The runnable port of §14.9 lives in [`observable-agent/`](./observable-agent/) — a ~370 source-LOC bun + TypeScript project against OpenRouter that materialises every primitive the chapter names. Verified: 12 offline unit tests pass, 1 live test passes against real Gemini Flash + GPT-4o-mini, typecheck clean, `src/` and `tests/` prettier-clean.
 
 | Project | What it shows |
 | ------- | ------------- |
@@ -69,6 +69,6 @@ cp .env.example .env && $EDITOR .env        # set OPENROUTER_API_KEY
 bun run src/index.ts "What is 2+2? End with FINAL: <answer>."
 ```
 
-12 offline unit tests cover the budget guards, the circuit breaker, the verifier verdict-parsing, and the full happy/reject loops. An opt-in `bun run test:live` exercises the real OpenRouter API. Read [`observable-agent/README.md`](./observable-agent/README.md) for the PRD verbatim from §14.9.1, the architecture diagram, and the cross-chapter ties.
+12 offline unit tests cover the budget guards, the circuit breaker, the verifier verdict-parsing, and the full happy/reject loops. An opt-in `bun run test:live` exercises the real OpenRouter API. Read [`observable-agent/README.md`](./observable-agent/README.md) for the PRD from §14.9.1 (lightly adapted; see its fidelity note), the architecture diagram, and the cross-chapter ties.
 
 What is deliberately absent (mirroring §14.9.5): no AP2 / x402 / AgentKit, no durable suspension, no full RAG/L4 retrieval span, no compliance-proxy enforcement.

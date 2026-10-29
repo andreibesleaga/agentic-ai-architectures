@@ -23,7 +23,7 @@ The PRD lives in [`../README.md`](../README.md) (from manuscript §14.9.1, with 
 - `verifier.ts` — different-family verifier using Anthropic SDK against the OpenRouter gateway to call `gpt-4o-mini`.
 - `instrument.ts` — Traceloop init + ConsoleSpanExporter (default) or OTLPTraceExporter (when `OTEL_EXPORTER_OTLP_ENDPOINT` is set).
 - `config.ts` — externalised constants (model IDs, gateway URLs, budget defaults).
-- `result.ts` — typed result union: `{ ok, output } | { ok:false, reason, partial? }`.
+- `result.ts` — Zod `ResultSchema`: `{ ok, output?, reason?, iterations, totalTokens }` (`output` on success, `reason` on failure).
 
 **Non-functional**
 

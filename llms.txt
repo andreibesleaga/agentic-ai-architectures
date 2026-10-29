@@ -25,7 +25,7 @@
 - [ch10 — Team Archetypes](examples/ch10-team-archetypes/): condensed topology theory + `archetype-arena` — hierarchical vs consensus vs round-robin vs blackboard on one workload with a metrics comparison, Bun + OpenRouter
 - [ch11 — Agent-to-Agent (A2A) Protocol](examples/ch11-a2a-protocol/): `concierge-vendor` — A2A v1.0 JSON-RPC 2.0 + SSE with zero dependencies (node:http)
 - [ch12 — The Model Context Protocol](examples/ch12-mcp-protocol/): `enterprise-telemetry` — MCP stdio server + client with schema-validated tool and in-band errors
-- [ch13 — OS-Level Personal Agents](examples/ch13-advanced-agentic/): `personal-agent` — Anthropic vision + tools, own mini fs-MCP server, Telegram channel, budget tracker
+- [ch13 — OS-Level Personal Agents](examples/ch13-advanced-agentic/): `personal-agent` — Anthropic vision + tools, the MCP filesystem server bound to `AGENT_HOME`, Telegram channel, budget tracker
 - [ch14 — Observability, Testing, Economics](examples/ch14-observability-testing-economics/): `observable-agent` — ReAct loop with OpenTelemetry traces, guardrails, circuit breaker, verifier agent (Bun + OpenRouter)
 - [ch15 — Security, Governance & Compliance](examples/ch15-governance/): `compliance-proxy` — Fastify policy-enforcement proxy: YAML policies, JWT, PII detection, audit logging
 - [ch16 — Future: Scalable, Self-Evolving](examples/ch16-future-scalable-evolving/): `hybrid-agent` — hybrid cloud+edge agent, OpenRouter + K8s sandbox + localized MCP over SQLite
