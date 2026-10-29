@@ -7,6 +7,23 @@ unaffected except for the minimal deltas recorded in the book's `Corrections` lo
 
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/). Dates are ISO-8601.
 
+## [updates] — 2026-10-29
+
+### Docs
+
+- Docs: audit fixes (28 findings): companion docs match the code (names, counts, test commands,
+  stage order, llms.txt).
+- CONTRIBUTING and SECURITY carry the branch policy already on `main` (`main` is frozen and
+  read-only; every fix goes to `updates`); `main` is named by its tag `v1.0.0-print`; ch13 and
+  ch14 PRODUCT.md use the book's subtitle; reader-facing docs say "the book" instead of "the
+  manuscript"; ch17 keeps two unreachable sources as plain text.
+
+### Fixed
+
+- **ch15 compliance-proxy:** `AGENT_TLS_TERMINATED` and `AUDIT_LOG_ENCRYPTED_AT_REST` accept only
+  `true` or `false`; `false` is now read as false (previously any non-empty value read as true).
+- **ch02:** `scripts/check-prereqs.sh` requires Node 22, matching `engines` and the README.
+
 ## [updates] — 2026-10-21
 
 ### Merged
