@@ -5,7 +5,7 @@ adaptations and dependency modernization, kept in sync with the book's examples 
 
 The full, dated change list lives in **[`CHANGELOG.md`](./CHANGELOG.md)**. See the
 [README](./README.md#what-differs-from-main) for a summary of how this branch differs from the
-print-locked [`main`](https://github.com/andreibesleaga/agentic-ai-architectures/tree/main) branch (tag `v0.2`).
+print-locked [`main`](https://github.com/andreibesleaga/agentic-ai-architectures/tree/main) branch (tag `v1.0.0-print`).
 
 ## Fixes after the 2026-07-22 changelog entry
 

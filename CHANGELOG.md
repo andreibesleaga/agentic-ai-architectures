@@ -1,6 +1,6 @@
 # Changelog — `updates` branch
 
-All notable changes on the `updates` branch relative to the print-locked `main` branch (tag `v0.2`).
+All notable changes on the `updates` branch relative to the print-locked `main` branch (tag `v1.0.0-print`).
 This branch keeps the book's examples and patterns intact; it forward-ports dependencies, adopts
 TypeScript 7 where the toolchain supports it, and applies the July 2026 audit fixes. The book text is
 unaffected except for the minimal deltas recorded in the book's `Corrections` log.
@@ -100,4 +100,4 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/). 
 
 ---
 
-For the print-exact companion code, check out the [`main`](https://github.com/andreibesleaga/agentic-ai-architectures/tree/main) branch (tag `v0.2`).
+For the print-exact companion code, check out the [`main`](https://github.com/andreibesleaga/agentic-ai-architectures/tree/main) branch (tag `v1.0.0-print`).
