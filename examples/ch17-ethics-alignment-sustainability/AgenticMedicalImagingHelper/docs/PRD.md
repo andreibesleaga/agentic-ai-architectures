@@ -219,7 +219,7 @@ Exit Codes:
 | **Security** | GOOGLE_API_KEY never logged; input paths validated to prevent traversal |
 | **Accuracy** | Use gemini-2.5-pro (highest available Gemini vision capability) + Google Search grounding |
 | **Scalability** | Must handle 100+ images without OOM; stream-process large batches |
-| **Portability** | Runs on Linux, macOS, Windows (Node.js 20+); Docker option provided |
+| **Portability** | Runs on Linux, macOS, Windows (Node.js 22+); Docker option provided |
 
 ---
 
