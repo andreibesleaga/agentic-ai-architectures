@@ -94,7 +94,9 @@ E2E covers: health check, four domain golden paths, input validation, edge cases
 docker compose up -d --build
 ```
 
-Multi-stage build: `deps` (pnpm install) → `builder` (compile 5 packages + Next.js + seed SQLite) → `runner` (minimal `node:22-alpine` with standalone output).
+Two-stage build on `node:22-alpine`: `deps` (pnpm install; `python3`, `make` and `g++` compile
+`better-sqlite3`, which publishes no prebuilt binaries) → `builder` (compile 5 packages + Next.js + seed
+SQLite), which also runs the app with `pnpm --filter web start` on port 3000.
 
 ## Project structure
 

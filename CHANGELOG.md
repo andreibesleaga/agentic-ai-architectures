@@ -27,6 +27,9 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/). 
 - **ch02:** `scripts/check-prereqs.sh` requires Node 22, matching `engines` and the README.
 - **ch01:** the customer-support and enterprise-risk-auditor Dockerfiles start from `node:22-alpine`,
   matching `engines` (`>=22`); they used `node:20-alpine`.
+- **ch01 customer-support:** the Docker image builds again: the `deps` stage installs `python3`, `make`
+  and `g++`, which `better-sqlite3` 13 needs (it publishes no prebuilt binaries). The README describes
+  the two-stage build as it is.
 - **Docs:** cross-repository pass: the printed protocol name Agent2Agent (A2A), Next.js 16 where the
   docs name the version, four vendored kaiban-distributed anchors, the parity sentence in
   KNOWN-DIFFERENCES, and pointers to this changelog instead of a private corrections log.

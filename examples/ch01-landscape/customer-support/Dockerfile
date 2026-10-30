@@ -7,6 +7,8 @@ WORKDIR /app
 
 # --- Dependencies ---
 FROM base AS deps
+# better-sqlite3 13.x publishes no prebuilt binaries, so it compiles from source.
+RUN apk add --no-cache python3 make g++
 COPY package.json pnpm-workspace.yaml pnpm-lock.yaml* ./
 COPY apps/web/package.json ./apps/web/
 COPY packages/contracts/package.json ./packages/contracts/
