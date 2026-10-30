@@ -8,7 +8,7 @@
 
 ## Context
 
-This project today calls **a single model**: `gemini-2.5-pro` via the `@google/generative-ai` SDK. [ADR-002](ADR-002-gemini-search-grounding.md) committed to Gemini for Google Search grounding; [ADR-003](ADR-003-image-preprocessing.md) optimised payloads for it. Both decisions assumed a one-model deployment.
+This project today calls **a single model**: `gemini-2.5-pro` via the `@google/genai` SDK. [ADR-002](ADR-002-gemini-search-grounding.md) committed to Gemini for Google Search grounding; [ADR-003](ADR-003-image-preprocessing.md) optimised payloads for it. Both decisions assumed a one-model deployment.
 
 That assumption needs to be made explicit, defensible today, and revisable on signal. This ADR records (a) why a single model is acceptable for the project's current scope and (b) the named triggers that would flip the decision toward a multi-model router.
 

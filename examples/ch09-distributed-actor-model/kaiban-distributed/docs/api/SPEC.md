@@ -57,7 +57,7 @@ interface DistributedTask {
 ## 2. Messaging Abstraction Layer (MAL) Interface
 
 ```typescript
-// src/infrastructure/messaging/interfaces.ts
+// src/application/ports/messaging.ts
 
 interface MessagePayload {
   taskId: string;

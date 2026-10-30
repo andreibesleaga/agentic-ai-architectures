@@ -18,7 +18,7 @@ C4Context
   System_Ext(fs, "Local File System", "input/ and output/ directories")
 
   Rel(user, cli, "Runs", "terminal CLI")
-  Rel(cli, gemini, "Sends image data + prompts", "HTTPS / @google/generative-ai SDK")
+  Rel(cli, gemini, "Sends image data + prompts", "HTTPS / @google/genai SDK")
   Rel(cli, fs, "Reads images, writes reports", "fs/promises")
   Rel(gemini, cli, "Returns structured analysis", "JSON / Markdown text")
 ```
@@ -37,7 +37,7 @@ C4Container
     Component(cli, "CLI Entry Point", "Commander.js", "Parses args, validates env, orchestrates run")
     Component(agent, "LangGraph Agent", "@langchain/langgraph", "StateGraph with Fan-Out/Fan-In orchestration")
     Component(scanner, "File Scanner", "fs/promises", "Discovers series folders + images + context files")
-    Component(gemini_client, "Gemini Client", "@google/generative-ai + sharp", "Resizes images, calls Gemini Vision API, handles search grounding")
+    Component(gemini_client, "Gemini Client", "@google/genai + sharp", "Resizes images, calls Gemini Vision API, handles search grounding")
     Component(report_writer, "Report Writer", "fs/promises", "Writes JSON + Markdown to output directory")
   }
 

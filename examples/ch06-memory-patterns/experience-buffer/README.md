@@ -47,7 +47,7 @@ The five §6.7 primitives the snippet exposes — all in `src/buffer.ts`:
 
 | # | Criterion | How it's verified |
 | - | --------- | ----------------- |
-| (a) | `sample` in O(log N); `add` / `updatePriority` are O(N) bounded by capacity (they `findIndex` a slot) | `(a)` test: 1024 adds + 8192 samples complete in ~1s |
+| (a) | `sample` in O(log N); `add` / `updatePriority` are O(N) bounded by capacity (they `findIndex` a slot) | `(a)` test: 1024 adds (untimed; each persists to disk), then 8192 timed samples complete in under 2 s |
 | (b) | High-priority surfaced more than uniform | `(b)` test: priority-1.0 entries selected ~10× more than priority-0.1 |
 | (c) | Reflections persist across restarts | `(c)` test: write, then new ExperienceBuffer reloads the same reflection |
 | (d) | Eviction preserves top-k | `(d)` test: lowest-priority entry is always the one evicted |

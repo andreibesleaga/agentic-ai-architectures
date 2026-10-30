@@ -28,7 +28,7 @@
 [![Node](https://img.shields.io/badge/node-%3E%3D22-green)](package.json)
 [![License](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
 
-> **Reading path.** The teaching core lives in [`src/`](./src) and [`examples/`](./examples) (~5.7k LOC): the actor model, messaging ports/drivers, security layer, and two end-to-end example teams. Start there. The [`board/`](./board) directory (~22.8k LOC React UI) is an **optional runnable demo** for real-time visualisation — run it to watch a workflow live, but it is not study material for the architecture.
+> **Reading path.** The teaching core lives in [`src/`](./src) and [`examples/`](./examples) (~5.6k LOC): the actor model, messaging ports/drivers, security layer, and two end-to-end example teams. Start there. The [`board/`](./board) directory (~2.8k LOC React UI) is an **optional runnable demo** for real-time visualisation — run it to watch a workflow live, but it is not study material for the architecture.
 
 ## Product design
 
@@ -387,7 +387,7 @@ npm run dev               # → http://localhost:5173
 
 ## Individual Node Pattern
 
-Mirrors the [kaibanjs-node-demo](https://github.com/kaibanjs/kaibanjs-node-demo) pattern — each agent runs as an independent process:
+Mirrors the [kaibanjs-node-demo](https://github.com/kaiban-ai/kaibanjs-node-demo) pattern — each agent runs as an independent process:
 
 ```typescript
 // my-agent-node.ts
@@ -451,7 +451,7 @@ curl -X POST http://localhost:3000/a2a/rpc \
 
 ## Integrating with kaiban-board
 
-[kaiban-board](https://github.com/kaibanjs/kaiban-board) is a React component that visualises KaibanJS team execution as a live Kanban board.
+[kaiban-board](https://github.com/kaiban-ai/kaiban-board) is a React component that visualises KaibanJS team execution as a live Kanban board.
 
 ### How state flows to the board
 
@@ -861,8 +861,9 @@ npm run lint:arch      # madge --circular src/ — no circular imports
 | Suite | Command | Count | Infrastructure |
 |-------|---------|-------|----------------|
 | Unit | `npm test` | 751 tests, 74 files | None (all mocked) |
-| BullMQ E2E | `npm run test:e2e` | 15 tests, 4 files | Docker Redis (auto-managed by globalSetup) |
+| BullMQ E2E | `npm run test:e2e` | 65 tests, 10 files | Docker Redis (auto-managed by globalSetup) |
 | Kafka E2E | `npm run test:e2e:kafka` | 3 tests, 2 files | Docker Kafka + Zookeeper |
+| Security E2E | `npm run test:e2e:security` | 37 tests, 1 file | Docker Redis with password (securitySetup) |
 
 ### Coverage
 
@@ -887,8 +888,11 @@ kaiban-distributed/
 │   │       ├── token-provider.ts     # ITokenProvider — JIT token abstraction
 │   │       └── circuit-breaker.ts    # ICircuitBreaker — success/failure tracking
 │   ├── application/
-│   │   └── actor/
-│   │       └── AgentActor.ts  # Core: retry×3 + exp backoff, DLQ, firewall, circuit breaker
+│   │   ├── actor/
+│   │   │   └── AgentActor.ts  # Core: retry×3 + exp backoff, DLQ, firewall, circuit breaker
+│   │   └── ports/
+│   │       ├── messaging.ts   # IMessagingDriver, MessagePayload
+│   │       └── channels.ts    # Canonical channel names
 │   ├── adapters/
 │   │   ├── gateway/
 │   │   │   ├── GatewayApp.ts       # Express: /health, agent-card, /a2a/rpc, 404
@@ -898,8 +902,6 @@ kaiban-distributed/
 │   │       └── agent-state-publisher.ts   # Direct Redis pub/sub; 15s heartbeat; lifecycle
 │   ├── infrastructure/
 │   │   ├── messaging/
-│   │   │   ├── interfaces.ts       # IMessagingDriver (publish, subscribe, unsubscribe, disconnect)
-│   │   │   ├── channels.ts         # Canonical channel names (STATE, COMPLETED, DLQ)
 │   │   │   ├── bullmq-driver.ts    # BullMQ Worker + Queue; optional TLS; no colons in queue names
 │   │   │   └── kafka-driver.ts     # KafkaJS producer + consumer; optional SSL/mTLS
 │   │   ├── federation/
@@ -915,6 +917,10 @@ kaiban-distributed/
 │   │   └── telemetry/
 │   │       ├── telemetry.ts        # initTelemetry(); recordAnomalyEvent(); OTLP or console
 │   │       └── TraceContext.ts     # injectTraceContext / extractTraceContext (W3C)
+│   ├── shared/
+│   │   ├── agent-node.ts, build-llm-config.ts, build-security-deps.ts, completion-router.ts
+│   │   ├── driver-factory.ts, hitl.ts, logger.ts, orchestrator-state-publisher.ts
+│   │   └── parse-handler-result.ts, rpc-client.ts, index.ts  # Shared worker/orchestrator helpers
 │   └── main/
 │       ├── index.ts    # Composition root: wires all layers + security deps, starts HTTP + actors
 │       └── config.ts   # loadConfig(); TLS config; security feature flags
