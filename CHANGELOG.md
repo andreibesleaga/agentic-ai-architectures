@@ -30,6 +30,12 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/). 
 - **ch01 customer-support:** the Docker image builds again: the `deps` stage installs `python3`, `make`
   and `g++`, which `better-sqlite3` 13 needs (it publishes no prebuilt binaries). The README describes
   the two-stage build as it is.
+- **Docs and tests (final audit proposals):** ch17 AgenticMedicalImagingHelper PLAN.md is marked a
+  historical design record and `BOOTSTRAP_MISSION.md` is removed (agent prompt, not product
+  documentation); ch13 personal-agent pins the `@hono/node-server` override to `2.0.11`; the ch09
+  kaiban-distributed README drops an unsupported superlative and the integration guide's Files 2-4
+  use the shared module; the ch06 experience-buffer test (a) fills 256 entries instead of 1024 and
+  runs in about half a second.
 - **Docs:** cross-repository pass: the printed protocol name Agent2Agent (A2A), Next.js 16 where the
   docs name the version, four vendored kaiban-distributed anchors, the parity sentence in
   KNOWN-DIFFERENCES, and pointers to this changelog instead of a private corrections log.

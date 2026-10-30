@@ -447,113 +447,54 @@ export const editorConfig: KaibanAgentConfig = {
 };
 ```
 
-### File 2: `driver-factory.ts` — BullMQ / Kafka Factory
+### File 2: `driver-factory.ts` — BullMQ / Kafka Factory (shared module)
+
+This file is not copied into each example. `createDriver` and `getDriverType` live in
+`src/shared/driver-factory.ts`, and every example imports them from the shared barrel:
 
 ```typescript
-// examples/blog-team/driver-factory.ts
-import { BullMQDriver } from '../../src/infrastructure/messaging/bullmq-driver';
-import { KafkaDriver } from '../../src/infrastructure/messaging/kafka-driver';
-import type { IMessagingDriver } from '../../src/infrastructure/messaging/interfaces';
+import { createDriver } from '../../src/shared';
 
-export type DriverType = 'bullmq' | 'kafka';
-
-process.env['KAFKAJS_NO_PARTITIONER_WARNING'] = '1';
-
-export function getDriverType(): DriverType {
-  return process.env['MESSAGING_DRIVER'] === 'kafka' ? 'kafka' : 'bullmq';
-}
-
-/**
- * Creates the configured messaging driver.
- * @param groupIdSuffix For Kafka: appended to consumer group to make it unique per role.
- *   'researcher' → group 'kaiban-group-researcher'
- *   For orchestrator create TWO with different suffixes (completed / failed).
- */
-export function createDriver(groupIdSuffix = ''): IMessagingDriver {
-  if (getDriverType() === 'kafka') {
-    const brokers = (process.env['KAFKA_BROKERS'] ?? 'localhost:9092').split(',');
-    const clientId = process.env['KAFKA_CLIENT_ID'] ?? 'kaiban-worker';
-    const base = process.env['KAFKA_GROUP_ID'] ?? 'kaiban-group';
-    const suffix = groupIdSuffix.startsWith('-') ? groupIdSuffix.slice(1) : groupIdSuffix;
-    const groupId = suffix ? `${base}-${suffix}` : base;
-    return new KafkaDriver({ brokers, clientId, groupId });
-  }
-
-  const url = new URL(process.env['REDIS_URL'] ?? 'redis://localhost:6379');
-  return new BullMQDriver({ connection: { host: url.hostname, port: parseInt(url.port || '6379', 10) } });
-}
+const driver = createDriver('researcher'); // Kafka consumer group: kaiban-group-researcher
 ```
 
-### File 3: `build-security-deps.ts` — Optional Security Features
+`createDriver(groupIdSuffix)` returns a Kafka driver when `MESSAGING_DRIVER=kafka` and a BullMQ driver
+otherwise. For Kafka, the suffix makes the consumer group unique per role.
+
+### File 3: `build-security-deps.ts` — Optional Security Features (shared module)
+
+`buildSecurityDeps` also lives in the shared module (`src/shared/build-security-deps.ts`) and is
+imported from the same barrel:
 
 ```typescript
-// examples/blog-team/build-security-deps.ts
-import type { AgentActorDeps } from '../../src/application/actor/AgentActor';
-import type { ITokenProvider } from '../../src/domain/security/token-provider';
-import { HeuristicFirewall } from '../../src/infrastructure/security/heuristic-firewall';
-import { SlidingWindowBreaker } from '../../src/infrastructure/security/sliding-window-breaker';
-import { EnvTokenProvider } from '../../src/infrastructure/security/env-token-provider';
+import { buildSecurityDeps } from '../../src/shared';
 
-export function buildSecurityDeps(): { actorDeps: AgentActorDeps; tokenProvider?: ITokenProvider } {
-  const firewallEnabled = process.env['SEMANTIC_FIREWALL_ENABLED'] === 'true';
-  const circuitBreakerEnabled = process.env['CIRCUIT_BREAKER_ENABLED'] === 'true';
-  const jitTokensEnabled = process.env['JIT_TOKENS_ENABLED'] === 'true';
-
-  const threshold = parseInt(process.env['CIRCUIT_BREAKER_THRESHOLD'] ?? '10', 10);
-  const windowMs = parseInt(process.env['CIRCUIT_BREAKER_WINDOW_MS'] ?? '60000', 10);
-
-  const actorDeps: AgentActorDeps = {
-    firewall: firewallEnabled ? new HeuristicFirewall() : undefined,
-    circuitBreaker: circuitBreakerEnabled ? new SlidingWindowBreaker(threshold, windowMs) : undefined,
-  };
-
-  const tokenProvider = jitTokensEnabled ? new EnvTokenProvider() : undefined;
-
-  return { actorDeps, tokenProvider };
-}
+const { actorDeps, tokenProvider } = buildSecurityDeps();
 ```
+
+It reads `SEMANTIC_FIREWALL_ENABLED`, `CIRCUIT_BREAKER_ENABLED` and `JIT_TOKENS_ENABLED` from the
+environment. `actorDeps` goes to the `AgentActor` constructor and `tokenProvider` to
+`createKaibanTaskHandler`.
 
 ### File 4: `researcher-node.ts` — Worker Node
+
+The worker nodes are thin: `startAgentNode` (in `src/shared/agent-node.ts`) creates the driver, builds the
+security dependencies, wires the state publisher and starts the actor.
 
 ```typescript
 // examples/blog-team/researcher-node.ts
 import 'dotenv/config';
-import { AgentActor } from '../../src/application/actor/AgentActor';
-import { createKaibanTaskHandler } from '../../src/infrastructure/kaibanjs/kaiban-agent-bridge';
-import { AgentStatePublisher } from '../../src/adapters/state/agent-state-publisher';
-import { createDriver } from './driver-factory';
+import { startAgentNode } from '../../src/shared';
 import { researcherConfig, RESEARCHER_QUEUE } from './team-config';
-import { buildSecurityDeps } from './build-security-deps';
 
-const REDIS_URL = process.env['REDIS_URL'] ?? 'redis://localhost:6379';
-const driver = createDriver('researcher');
-const { actorDeps, tokenProvider } = buildSecurityDeps();
-
-// AgentStatePublisher streams IDLE/EXECUTING/DONE to the board via Redis Pub/Sub
-const statePublisher = new AgentStatePublisher(REDIS_URL, {
-  agentId: 'researcher', name: 'Ava', role: 'News Researcher',
-});
-
-// Wrap handler to emit state transitions before/after execution
-const handler = statePublisher.wrapHandler(
-  createKaibanTaskHandler(researcherConfig, driver, tokenProvider)
-);
-
-const actor = new AgentActor('researcher', driver, RESEARCHER_QUEUE, handler, actorDeps);
-
-actor.start()
-  .then(() => {
-    console.log('[Researcher] Ava started →', RESEARCHER_QUEUE);
-    statePublisher.publishIdle();  // Board shows IDLE immediately; heartbeat every 15s
-  })
-  .catch((err: unknown) => { console.error('[Researcher] Startup failed:', err); process.exit(1); });
-
-process.on('SIGTERM', async () => {
-  await actor.stop();
-  await driver.disconnect();
-  await statePublisher.disconnect();
-  process.exit(0);
-});
+startAgentNode({
+  agentId:     process.env['AGENT_ID'] ?? 'researcher',
+  queue:       RESEARCHER_QUEUE,
+  agentConfig: researcherConfig,
+  displayName: 'Ava',
+  role:        'News Researcher',
+  label:       '[Researcher]',
+}).catch((err: unknown) => { console.error('[Researcher] Startup failed:', err); process.exit(1); });
 ```
 
 ### File 5: `writer-node.ts` — Worker Node
