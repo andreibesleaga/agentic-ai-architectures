@@ -1,7 +1,7 @@
 # PLAN.md: AgenticMedicalImagingHelper — Architecture & Design
 
 <!-- Created by: arch-design.skill | Phase: S02 | Date: 2026-02-25 -->
-<!-- Status: PENDING HUMAN APPROVAL before proceeding to S03 Specification -->
+<!-- Status: Historical design record (2026-02-25); superseded by the shipped code -->
 <!-- References: docs/PRD.md, docs/strategic/BUSINESS_CASE.md -->
 
 ---
@@ -313,11 +313,11 @@ See: [docs/architecture/THREAT_MODEL.md](architecture/THREAT_MODEL.md)
 
 | Role | Name | Status | Date |
 |---|---|---|---|
-| Product | Human (project owner) | **PENDING** | — |
+| Product | Human (project owner) | Historical design record (2026-02-25); superseded by the shipped code | — |
 | Engineering | Claude Code | APPROVED | 2026-02-25 |
 | Security | Claude Code | APPROVED (threat model embedded) | 2026-02-25 |
 
-**Human approval required before proceeding to S03 Specification.**
+*Historical design record (2026-02-25); superseded by the shipped code.*
 
 ---
 

@@ -76,5 +76,5 @@ This project is the book's **ethical-deployment exemplar**: a real LangGraph app
 
 - Book: Ch17 §17.2 (EU AI Act Annex III), §17.3 (alignment strata), §17.4.1 (regulated software).
 - Code: `src/main/` (CLI entry), `src/adapters/langgraph-agent.ts` (the three-node graph), `src/application/` (per-image / per-series / evolution use-cases), `src/domain/` (`fairness.ts`, types), `src/infrastructure/` (Gemini client, file scanner, report writer).
-- Existing docs: [`PRD.md`](./PRD.md), [`SPEC.md`](./SPEC.md), [`COMPLIANCE.md`](./COMPLIANCE.md), [`PLAN.md`](./PLAN.md), [`SECURITY_CHECKLIST.md`](./SECURITY_CHECKLIST.md), [`BOOTSTRAP_MISSION.md`](./BOOTSTRAP_MISSION.md), `architecture/`, `strategic/`.
+- Existing docs: [`PRD.md`](./PRD.md), [`SPEC.md`](./SPEC.md), [`COMPLIANCE.md`](./COMPLIANCE.md), [`PLAN.md`](./PLAN.md), [`SECURITY_CHECKLIST.md`](./SECURITY_CHECKLIST.md), `architecture/`, `strategic/`.
 - Cross-chapter: Ch15 (`compliance-proxy`), Ch14 (`observable-agent`).

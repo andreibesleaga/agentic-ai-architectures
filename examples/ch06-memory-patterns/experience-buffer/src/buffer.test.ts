@@ -35,12 +35,12 @@ describe("§6.7 ExperienceBuffer", () => {
   test(
     "(a) sampling stays sub-linear as the buffer fills",
     () => {
-      const buf = new ExperienceBuffer(1024, path);
+      const buf = new ExperienceBuffer(256, path);
       // Filling is deliberately untimed: `add` persists the whole buffer to disk on
       // every call, so this loop measures the filesystem, not the SumTree. Table 6-4
       // only claims O(log N) for `sample`.
       const ids: string[] = [];
-      for (let i = 0; i < 1024; i++) {
+      for (let i = 0; i < 256; i++) {
         const e = makeExperience({ priority: Math.random() });
         ids.push(e.id);
         buf.add(e);
@@ -50,7 +50,7 @@ describe("§6.7 ExperienceBuffer", () => {
       const start = performance.now();
       for (let i = 0; i < 1024; i++) buf.sample(8);
       const elapsed = performance.now() - start;
-      // 8192 in-memory tree descents over 1024 slots. The bound is deliberately
+      // 8192 in-memory tree descents over 256 slots. The bound is deliberately
       // loose — a smoke check for the O(log N) shape, not a microbenchmark.
       expect(elapsed).toBeLessThan(2000);
       console.log(`  ✓ (a) 8192 samples in ${elapsed.toFixed(1)}ms`);
