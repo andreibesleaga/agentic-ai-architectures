@@ -80,7 +80,7 @@ Every example was installed from a clean tree and verified on the toolchain belo
 | pnpm | 10.34 | Chapters 1 (customer-support) and 2 workspaces |
 | TypeScript | 7.0.2 (14 projects) / 5.9.3 (5) | See [What differs from `main`](#what-differs-from-main) for the five-project split and why |
 
-_Last full audit + modernization: 2026-07-22 — all 19 runnable projects pass their offline suites keyless from clean installs under Node 24 (~1,300 tests incl. Chapter 9's 751 at 100% coverage); the LLM scenarios were exercised live against real provider keys. Chapter 9 Docker E2E (Redis/Kafka/security) last verified green 2026-05-22._
+_Last full audit + modernization: 2026-07-22 — all 19 runnable projects pass their offline suites keyless from clean installs under Node 24 (1,211 tests in the 2026-10-30 offline run, incl. Chapter 9's 751 at 100% coverage); the LLM scenarios were exercised live against real provider keys. Chapter 9 Docker E2E (Redis/Kafka/security) last verified green 2026-05-22._
 
 ## Notes on this code vs. the printed listings
 
