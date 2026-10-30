@@ -1,6 +1,6 @@
 # Agentic AI Architectures — `updates` branch
 
-> **📘 Companion code for the Wiley book *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript* (Andrei Besleaga, 2026).**
+> **📘 Companion code for the Wiley book *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript* (Andrei N. Besleaga, 2026).**
 >
 > **You are on the `updates` branch.** This branch tracks the ecosystem forward: latest-stable
 > dependencies, TypeScript 7 (where the toolchain supports it), and a Node 24 LTS baseline. It keeps
