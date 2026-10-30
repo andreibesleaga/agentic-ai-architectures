@@ -65,7 +65,7 @@ Different chapters teach different stacks on purpose. You don't need every toolc
 | **Node baseline** | ≥ 20 | Node 24 LTS; `engines` ≥ 22 across all projects |
 | **Security advisories** | Critical/high fixed (incl. the Next.js RCE) | Critical/high fixed; residual items are transitive-only (tracked in `CHANGELOG.md`) |
 | **Extra runnables** | ch3/ch10 theory + samplers, in-code pattern schemas | Same, on the modernized stack |
-| **Book fidelity** | Matches the printed listings | Same examples; a handful of one-line listing deltas (e.g. zod 4 `z.record(key, value)`) noted in the book's `Corrections` log |
+| **Book fidelity** | Matches the printed listings | Same examples; a handful of one-line listing deltas (e.g. zod 4 `z.record(key, value)`) noted in [`CHANGELOG.md`](./CHANGELOG.md) |
 
 Full details: [`CHANGELOG.md`](./CHANGELOG.md).
 

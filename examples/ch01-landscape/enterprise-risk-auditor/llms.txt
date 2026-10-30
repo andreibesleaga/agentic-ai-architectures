@@ -2,7 +2,7 @@
 
 > An autonomous agent that investigates a vendor's security posture, checks it against internal policy, scores the risk, and requests CISO approval before finalising — a LangGraph.js state machine with a Human-in-the-Loop approval gate.
 
-Chapter 1 companion example for *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript* (Besleaga, Wiley). Next.js 15 + LangGraph.js; `npm install` then `npm run dev`.
+Chapter 1 companion example for *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript* (Besleaga, Wiley). Next.js 16 + LangGraph.js; `npm install` then `npm run dev`.
 
 ## Docs
 - [README.md](README.md): setup, run, and how it maps to Chapter 1

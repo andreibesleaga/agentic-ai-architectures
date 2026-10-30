@@ -14,7 +14,7 @@ System based on [KaibanJS](https://kaibanjs.com). Complete reference for integra
 6. [KaibanJS Examples as Distributed Pipelines](#6-kaibanjs-examples-as-distributed-pipelines)
 7. [Observability & Monitoring](#7-observability--monitoring)
 8. [Task Orchestration Patterns](#8-task-orchestration-patterns)
-9. [WorkflowDrivenAgent in Distributed Context](#9-workflowdriven-agent-in-distributed-context)
+9. [WorkflowDrivenAgent in Distributed Context](#9-workflowdrivenagent-in-distributed-context)
 10. [KaibanBoard Integration](#10-kaibanboard-integration)
 11. [Human-in-the-Loop (HITL)](#11-human-in-the-loop-hitl)
 12. [A2A Protocol](#12-a2a-agent-to-agent-protocol)

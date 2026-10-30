@@ -3,7 +3,7 @@
 All notable changes on the `updates` branch relative to the print-locked `main` branch (tag `v1.0.0-print`).
 This branch keeps the book's examples and patterns intact; it forward-ports dependencies, adopts
 TypeScript 7 where the toolchain supports it, and applies the July 2026 audit fixes. The book text is
-unaffected except for the minimal deltas recorded in the book's `Corrections` log.
+unaffected except for the minimal deltas recorded in this changelog.
 
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/). Dates are ISO-8601.
 
@@ -27,6 +27,9 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/). 
 - **ch02:** `scripts/check-prereqs.sh` requires Node 22, matching `engines` and the README.
 - **ch01:** the customer-support and enterprise-risk-auditor Dockerfiles start from `node:22-alpine`,
   matching `engines` (`>=22`); they used `node:20-alpine`.
+- **Docs:** cross-repository pass: the printed protocol name Agent2Agent (A2A), Next.js 16 where the
+  docs name the version, four vendored kaiban-distributed anchors, the parity sentence in
+  KNOWN-DIFFERENCES, and pointers to this changelog instead of a private corrections log.
 
 ## [updates] — 2026-10-21
 
@@ -80,7 +83,7 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/). 
 - **ch17 medical-imaging:** migrated off the vendor-abandoned `@google/generative-ai` (support ended
   2025-08-31) to the official **`@google/genai`** SDK, behind an unchanged `GeminiClient` port.
 - **Validation:** `zod` 3 → 4 (forces the two-argument `z.record(key, value)` form — the one recurring
-  book-listing delta, logged in `Corrections`).
+  book-listing delta, recorded here).
 - **ch15 compliance-proxy:** Fastify + plugins latest, `js-yaml` 5 (clears a quadratic-DoS advisory);
   regenerated the expired dev TLS test fixture (now valid to 2036).
 - **ch09 kaiban-distributed:** dependency refresh and the `ws`-chain high advisories cleared; **kaibanjs

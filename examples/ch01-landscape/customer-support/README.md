@@ -99,7 +99,7 @@ Multi-stage build: `deps` (pnpm install) → `builder` (compile 5 packages + Nex
 ## Project structure
 
 ```
-apps/web/                       Next.js 15 App Router + components
+apps/web/                       Next.js 16 App Router + components
   app/api/                      chat (SSE), approve, approvals, health
   components/                   ChatWidget, AgentIndicator, ManagerPanel + 4 widgets
 packages/

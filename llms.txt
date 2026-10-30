@@ -23,7 +23,7 @@
 - [ch08 — The Kanban Pattern](examples/ch08-kanban-pattern/): `multi-agent-etl` — KaibanJS 4-agent ETL board with HITL validation
 - [ch09 — The Distributed Actor Model](examples/ch09-distributed-actor-model/): `kaiban-distributed` — distributed actor platform (Redis, BullMQ, Kafka, socket.io, Docker/K8s)
 - [ch10 — Team Archetypes](examples/ch10-team-archetypes/): condensed topology theory + `archetype-arena` — hierarchical vs consensus vs round-robin vs blackboard on one workload with a metrics comparison, Bun + OpenRouter
-- [ch11 — Agent-to-Agent (A2A) Protocol](examples/ch11-a2a-protocol/): `concierge-vendor` — A2A v1.0 JSON-RPC 2.0 + SSE with zero dependencies (node:http)
+- [ch11 — Agent2Agent (A2A) Protocol](examples/ch11-a2a-protocol/): `concierge-vendor` — A2A v1.0 JSON-RPC 2.0 + SSE with zero dependencies (node:http)
 - [ch12 — The Model Context Protocol](examples/ch12-mcp-protocol/): `enterprise-telemetry` — MCP stdio server + client with schema-validated tool and in-band errors
 - [ch13 — OS-Level Personal Agents](examples/ch13-advanced-agentic/): `personal-agent` — Anthropic vision + tools, the MCP filesystem server bound to `AGENT_HOME`, Telegram channel, budget tracker
 - [ch14 — Observability, Testing, Economics](examples/ch14-observability-testing-economics/): `observable-agent` — ReAct loop with OpenTelemetry traces, guardrails, circuit breaker, verifier agent (Bun + OpenRouter)

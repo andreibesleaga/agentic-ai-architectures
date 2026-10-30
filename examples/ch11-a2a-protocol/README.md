@@ -1,4 +1,4 @@
-# Chapter 11 — Agent-to-Agent (A2A) Protocol
+# Chapter 11 — Agent2Agent (A2A) Protocol
 
 Notes for Chapter 11 of *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript*.
 
