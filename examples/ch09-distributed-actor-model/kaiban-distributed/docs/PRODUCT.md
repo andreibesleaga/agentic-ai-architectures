@@ -31,8 +31,8 @@ Canonical docs:
 
 Key concrete surfaces:
 
-- Five canonical channels in `src/infrastructure/messaging/channels.ts`: `kaiban-agents-{agentId}`, `kaiban-events-completed`, `kaiban-events-failed`, `kaiban-state-events`, `kaiban-hitl-decisions`.
-- `IMessagingDriver` interface (`src/infrastructure/messaging/interfaces.ts`) + BullMQ + Kafka implementations.
+- Five canonical channels in `src/application/ports/channels.ts`: `kaiban-agents-{agentId}`, `kaiban-events-completed`, `kaiban-events-failed`, `kaiban-state-events`, `kaiban-hitl-decisions`.
+- `IMessagingDriver` interface (`src/application/ports/messaging.ts`) + BullMQ + Kafka implementations.
 - `AgentActor` (`src/application/actor/AgentActor.ts`) — actor lifecycle (idle → working → blocked → DLQ).
 - TraceContext propagation (`src/infrastructure/telemetry/TraceContext.ts`).
 - Security stack: heuristic firewall, sliding-window breaker, channel signing, A2A/Board auth, token providers.
@@ -72,7 +72,7 @@ Authoritative architecture diagram + write-up at [`docs/architecture/ACTOR_MODEL
 | Chapter primitive (§) | Implementation |
 |------------------------|-----------------|
 | Pluggable MAL (§9.3) | `src/infrastructure/messaging/{interfaces,bullmq-driver,kafka-driver}.ts` + `src/shared/driver-factory.ts` |
-| Five canonical channels (§9.4) | `src/infrastructure/messaging/channels.ts` |
+| Five canonical channels (§9.4) | `src/application/ports/channels.ts` |
 | AgentActor lifecycle (§9.5) | `src/application/actor/AgentActor.ts` |
 | Fan-out / fan-in topology (§9.6) | `examples/global-research/{team-config,searcher-node,node}.ts` |
 | Chaos-mode testing (§9.5) | `examples/global-research/searcher-node.ts` (chaos excerpt) |

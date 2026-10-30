@@ -28,7 +28,7 @@ Stack: Vercel AI SDK (`ai`, `@ai-sdk/openai`) · Zod · Valibot · in-memory hyb
 npm install
 cp .env.example .env                # set OPENAI_API_KEY=sk-...
 npm start                           # runs the demo
-npm test                            # 24 tests across 2 files, no API calls
+npm test                            # 28 tests across 2 files, no API calls
 npm run typecheck
 ```
 

@@ -37,7 +37,7 @@ Enable the AI agent to search for medical literature and treatment protocols as 
 
 ### Option B: Gemini Built-in Google Search Grounding
 
-**Approach**: Enable `tools: [{ googleSearch: {} }]` in the `@google/generative-ai` SDK call. Gemini handles search automatically when it determines a web lookup would improve its response.
+**Approach**: Enable `tools: [{ googleSearch: {} }]` in the `@google/genai` SDK call. Gemini handles search automatically when it determines a web lookup would improve its response.
 
 **Pros:**
 

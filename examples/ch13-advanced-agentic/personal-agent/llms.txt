@@ -14,4 +14,4 @@ Chapter 13 (§13.10) companion example for *Agentic AI Architectures: Multi-Agen
 
 ## Optional
 - [agent-home/](agent-home/): the sandbox-root fixture (`AGENT_HOME`)
-- [pairing.json](pairing.json): channel pairing state
+- `pairing.json`: channel pairing state (created at runtime in the working directory, git-ignored)

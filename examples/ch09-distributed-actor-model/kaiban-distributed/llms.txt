@@ -33,7 +33,7 @@ When writing or analyzing code for this repo, you must respect the dual-channel 
 - `/docs`: Architecture Decision Records (ADRs), deployment manifests (Helm/K8s/Docker), and API specs.
 
 ## 4. Core Data Contracts
-All agent-to-agent communication strictly adheres to `MessagePayload` (`src/infrastructure/messaging/interfaces.ts`):
+All agent-to-agent communication strictly adheres to `MessagePayload` (`src/application/ports/messaging.ts`):
 ```typescript
 interface MessagePayload {
   taskId: string;

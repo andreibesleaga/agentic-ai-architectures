@@ -40,7 +40,7 @@
 | # | Control | Status | Notes |
 |---|---------|--------|-------|
 | D1 | `npm audit` returns 0 vulnerabilities | ✅ PASS | Verified 2026-02-26 |
-| D2 | No direct dependency on unmaintained packages | ✅ PASS | All packages: `@google/generative-ai`, `@langchain/langgraph`, `commander`, `sharp`, `p-limit`, `zod`, `dotenv` |
+| D2 | No direct dependency on unmaintained packages | ✅ PASS | All packages: `@google/genai`, `@langchain/langgraph`, `commander`, `sharp`, `p-limit`, `zod`, `dotenv` |
 | D3 | LangGraph.js from official Langchain org | ✅ PASS | `@langchain/langgraph` v1.1.5 |
 
 ## Error Handling

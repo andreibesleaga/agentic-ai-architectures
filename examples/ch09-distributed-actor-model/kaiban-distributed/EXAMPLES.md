@@ -421,15 +421,15 @@ curl -X POST http://localhost:3000/a2a/rpc \
 ```bash
 # Unit tests (no Docker, all mocked)
 npm test
-# → 358 tests, 37 files, 100% coverage
+# → 751 tests, 74 files, 100% coverage
 
 # BullMQ E2E (Docker auto-starts Redis)
 npm run test:e2e
-# → 20+ tests: task execution, fault tolerance, state sync, A2A protocol
+# → 65 tests in 10 files: task execution, fault tolerance, state sync, A2A protocol, board HITL, security integration
 
 # Kafka E2E (requires Kafka — starts automatically)
 npm run test:e2e:kafka
-# → 2 tests: publish-subscribe round-trip, unsubscribe
+# → 3 tests in 2 files: publish-subscribe round-trip, unsubscribe, horizontal scaling
 
 # All quality gates at once
 npm run lint && npm run typecheck && npm run test:coverage
@@ -560,7 +560,7 @@ interactive Human-in-the-Loop Approve / Revise / Reject controls.
 ### Prerequisites
 
 - Any kaiban-distributed gateway running (e.g. `./scripts/blog-team.sh start`)
-- Node.js ≥ 18 (board only; gateway still needs ≥ 22)
+- Node.js ≥ 22 (gateway and board)
 
 ### Start
 
