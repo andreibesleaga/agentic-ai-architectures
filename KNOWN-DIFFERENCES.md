@@ -31,6 +31,12 @@ records the few places where that gap is worth knowing about, so nothing here lo
   step schema requires at least one evidence entry), not as `missing-evidence`. The validator's
   `missing-evidence` branch is exercised directly by `loop.test.ts`, since a schema-valid plan can
   never carry an empty evidence array. The loop's re-proposal behaviour is the same either way.
+- **Distributed actor model example** — `examples/ch09-distributed-actor-model/kaiban-distributed/`
+  is a vendored snapshot: version 1.4.0, licence GPL-3.0 (as its `package.json` and `LICENSE`
+  state), the version the book was written against. The standalone project,
+  <https://github.com/andreibesleaga/kaiban-distributed>, has moved on (the current npm release,
+  checked 2026-10-30, is 2.0.2). Its repository is GPL-3.0-only and its published npm library is
+  Apache-2.0. Use the standalone project for new work.
 - **Chapter 14** — `observable-agent` implements its PRD except criterion (e) (pinned semantic
   conventions plus the `gen_ai_latest_experimental` opt-in and its regression test).
 - **Chapter 16** — `hybrid-agent`'s `LocalSandbox` is **intentionally unhardened**: it runs commands

@@ -71,7 +71,7 @@ Authoritative architecture diagram + write-up at [`docs/architecture/ACTOR_MODEL
 
 | Chapter primitive (§) | Implementation |
 |------------------------|-----------------|
-| Pluggable MAL (§9.3) | `src/infrastructure/messaging/{interfaces,bullmq-driver,kafka-driver}.ts` + `src/shared/driver-factory.ts` |
+| Pluggable MAL (§9.3) | `src/application/ports/messaging.ts`, `src/infrastructure/messaging/{bullmq-driver,kafka-driver}.ts` + `src/shared/driver-factory.ts` |
 | Five canonical channels (§9.4) | `src/application/ports/channels.ts` |
 | AgentActor lifecycle (§9.5) | `src/application/actor/AgentActor.ts` |
 | Fan-out / fan-in topology (§9.6) | `examples/global-research/{team-config,searcher-node,node}.ts` |
