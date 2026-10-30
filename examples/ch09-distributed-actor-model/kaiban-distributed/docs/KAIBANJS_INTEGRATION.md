@@ -502,33 +502,17 @@ startAgentNode({
 ```typescript
 // examples/blog-team/writer-node.ts
 import 'dotenv/config';
-import { AgentActor } from '../../src/application/actor/AgentActor';
-import { createKaibanTaskHandler } from '../../src/infrastructure/kaibanjs/kaiban-agent-bridge';
-import { AgentStatePublisher } from '../../src/adapters/state/agent-state-publisher';
-import { createDriver } from './driver-factory';
+import { startAgentNode } from '../../src/shared';
 import { writerConfig, WRITER_QUEUE } from './team-config';
-import { buildSecurityDeps } from './build-security-deps';
 
-const REDIS_URL = process.env['REDIS_URL'] ?? 'redis://localhost:6379';
-const driver = createDriver('writer');
-const { actorDeps, tokenProvider } = buildSecurityDeps();
-
-const statePublisher = new AgentStatePublisher(REDIS_URL, {
-  agentId: 'writer', name: 'Kai', role: 'Content Creator',
-});
-
-const handler = statePublisher.wrapHandler(
-  createKaibanTaskHandler(writerConfig, driver, tokenProvider)
-);
-const actor = new AgentActor('writer', driver, WRITER_QUEUE, handler, actorDeps);
-
-actor.start()
-  .then(() => { console.log('[Writer] Kai started →', WRITER_QUEUE); statePublisher.publishIdle(); })
-  .catch((err: unknown) => { console.error('[Writer] Startup failed:', err); process.exit(1); });
-
-process.on('SIGTERM', async () => {
-  await actor.stop(); await driver.disconnect(); await statePublisher.disconnect(); process.exit(0);
-});
+startAgentNode({
+  agentId:     process.env['AGENT_ID'] ?? 'writer',
+  queue:       WRITER_QUEUE,
+  agentConfig: writerConfig,
+  displayName: 'Kai',
+  role:        'Content Creator',
+  label:       '[Writer]',
+}).catch((err: unknown) => { console.error('[Writer] Startup failed:', err); process.exit(1); });
 ```
 
 ### File 6: `editor-node.ts` — Worker Node
@@ -536,33 +520,17 @@ process.on('SIGTERM', async () => {
 ```typescript
 // examples/blog-team/editor-node.ts
 import 'dotenv/config';
-import { AgentActor } from '../../src/application/actor/AgentActor';
-import { createKaibanTaskHandler } from '../../src/infrastructure/kaibanjs/kaiban-agent-bridge';
-import { AgentStatePublisher } from '../../src/adapters/state/agent-state-publisher';
-import { createDriver } from './driver-factory';
+import { startAgentNode } from '../../src/shared';
 import { editorConfig, EDITOR_QUEUE } from './team-config';
-import { buildSecurityDeps } from './build-security-deps';
 
-const REDIS_URL = process.env['REDIS_URL'] ?? 'redis://localhost:6379';
-const driver = createDriver('editor');
-const { actorDeps, tokenProvider } = buildSecurityDeps();
-
-const statePublisher = new AgentStatePublisher(REDIS_URL, {
-  agentId: 'editor', name: 'Morgan', role: 'Editorial Fact-Checker',
-});
-
-const handler = statePublisher.wrapHandler(
-  createKaibanTaskHandler(editorConfig, driver, tokenProvider)
-);
-const actor = new AgentActor('editor', driver, EDITOR_QUEUE, handler, actorDeps);
-
-actor.start()
-  .then(() => { console.log('[Editor] Morgan started →', EDITOR_QUEUE); statePublisher.publishIdle(); })
-  .catch((err: unknown) => { console.error('[Editor] Startup failed:', err); process.exit(1); });
-
-process.on('SIGTERM', async () => {
-  await actor.stop(); await driver.disconnect(); await statePublisher.disconnect(); process.exit(0);
-});
+startAgentNode({
+  agentId:     process.env['AGENT_ID'] ?? 'editor',
+  queue:       EDITOR_QUEUE,
+  agentConfig: editorConfig,
+  displayName: 'Morgan',
+  role:        'Editorial Fact-Checker',
+  label:       '[Editor]',
+}).catch((err: unknown) => { console.error('[Editor] Startup failed:', err); process.exit(1); });
 ```
 
 ### File 7: `orchestrator.ts` — Full Orchestration with HITL
@@ -575,7 +543,7 @@ import 'dotenv/config';
 import readline from 'readline';
 import { io } from 'socket.io-client';
 import { Redis } from 'ioredis';
-import { createDriver, getDriverType } from './driver-factory';
+import { createDriver, getDriverType } from '../../src/shared';
 import { COMPLETED_QUEUE } from './team-config';
 
 const GATEWAY_URL      = process.env['GATEWAY_URL']      ?? 'http://localhost:3000';
