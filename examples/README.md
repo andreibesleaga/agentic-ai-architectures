@@ -10,7 +10,7 @@ Each subdirectory is keyed to a book chapter. Each is self-contained, with its o
 
 | Directory | Chapter | Status | Runtime / stack |
 |-----------|---------|--------|-----------------|
-| [`ch01-landscape/`](ch01-landscape/) | 1 — The TypeScript Agentic Landscape | runnable (3 sub-projects) | Bun + Vercel AI SDK · Next.js 15 + LangGraph.js · pnpm + Turborepo + MCP |
+| [`ch01-landscape/`](ch01-landscape/) | 1 — The TypeScript Agentic Landscape | runnable (3 sub-projects) | Bun + Vercel AI SDK · Next.js 16 + LangGraph.js · pnpm + Turborepo + MCP |
 | [`ch02-environment/`](ch02-environment/) | 2 — Setting Up the Practitioner's Environment | runnable (configurations) | pnpm + Turborepo · Dev Container · Ollama |
 | [`ch03-agentic-patterns/`](ch03-agentic-patterns/) | 3 — The Theory of Agentic Design Patterns | theory + runnable (`patterns-sampler`) | README.md + Bun + OpenRouter |
 | [`ch04-agentic-shift/`](ch04-agentic-shift/) | 4 — The Agentic Shift | runnable (`research-loop`) | Node + tsx + Anthropic SDK + vitest |
@@ -20,7 +20,7 @@ Each subdirectory is keyed to a book chapter. Each is self-contained, with its o
 | [`ch08-kanban-pattern/`](ch08-kanban-pattern/) | 8 — The Kanban Pattern | runnable (`multi-agent-etl`) | KaibanJS playground + Node + tsx CLI |
 | [`ch09-distributed-actor-model/`](ch09-distributed-actor-model/) | 9 — The Distributed Actor Model | runnable (`kaiban-distributed`) | Node + Redis + BullMQ + Docker Compose + Kubernetes |
 | [`ch10-team-archetypes/`](ch10-team-archetypes/) | 10 — Team Archetypes | theory + runnable (`archetype-arena`) | README.md + Bun + OpenRouter |
-| [`ch11-a2a-protocol/`](ch11-a2a-protocol/) | 11 — Agent-to-Agent (A2A) Protocol | runnable (`concierge-vendor`) | Node stdlib only (`node:http` + native `fetch`) |
+| [`ch11-a2a-protocol/`](ch11-a2a-protocol/) | 11 — Agent2Agent (A2A) Protocol | runnable (`concierge-vendor`) | Node stdlib only (`node:http` + native `fetch`) |
 | [`ch12-mcp-protocol/`](ch12-mcp-protocol/) | 12 — The Model Context Protocol | runnable (`enterprise-telemetry`) | Bun + `@modelcontextprotocol/sdk` |
 | [`ch13-advanced-agentic/`](ch13-advanced-agentic/) | 13 — OS-Level Personal Agents | runnable (`personal-agent`) | Bun + Anthropic SDK + MCP filesystem + grammY |
 | [`ch14-observability-testing-economics/`](ch14-observability-testing-economics/) | 14 — Observability, Testing, Economics | runnable (`observable-agent`) | Bun + OpenRouter + OpenTelemetry |

@@ -9,7 +9,7 @@ Three contrasting reference implementations, one per architectural shape the cha
 | # | Project | Stack | What it shows |
 | - | ------- | ----- | ------------- |
 | 1 | [`eco-pharma-redesigner/`](eco-pharma-redesigner/) | Bun · Vercel AI SDK · Gemini 2.5 Flash Lite · Zod | Tightly-coupled **sequential pipeline** — illustrates the "PoC Trap" the chapter warns against |
-| 2 | [`enterprise-risk-auditor/`](enterprise-risk-auditor/) | Next.js 15 · LangGraph.js · Vercel AI SDK · GPT-4o · Tavily · Firecrawl | Full **agentic pipeline** with HITL approval gate frontend |
+| 2 | [`enterprise-risk-auditor/`](enterprise-risk-auditor/) | Next.js 16 · LangGraph.js · Vercel AI SDK · GPT-4o · Tavily · Firecrawl | Full **agentic pipeline** with HITL approval gate frontend |
 | 3 | [`customer-support/`](customer-support/) | LangGraph.js · MCP | **Hybrid multi-framework orchestration** — supervisor + 4 domain workers +  MCP tools + generative UI |
 
 ---
@@ -38,7 +38,7 @@ An autonomous agent that investigates a vendor's security posture, checks compli
 | LLM calls (risk scoring) | Vercel AI SDK + OpenAI GPT-4o |
 | Web research (breach news) | Tavily Search API |
 | Page scraping (security docs) | Firecrawl |
-| UI + API routes | Next.js 15 App Router |
+| UI + API routes | Next.js 16 App Router |
 
 Flow: `submit URL → research (Firecrawl + Tavily) → compliance check → LLM risk score → HITL approval gate → finalise / reject`.
 

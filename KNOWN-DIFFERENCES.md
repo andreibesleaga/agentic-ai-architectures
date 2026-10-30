@@ -43,6 +43,7 @@ Two experimental replicas re-implement the same examples outside the TS/JS ecosy
 [`agentic-ai-python`](https://github.com/andreibesleaga/agentic-ai-python) and
 [`agentic-ai-php`](https://github.com/andreibesleaga/agentic-ai-php). They are **not** print
 referenced — this repository is. Each replica documents its own divergences, because a faithful port
-sometimes cannot be a literal one: there is no KaibanJS or LangGraph.js equivalent in those
-ecosystems, the Next.js frontends are not ported, and the replicas additionally require every
-example to run fully offline with no API keys.
+sometimes cannot be a literal one: there is no like-for-like KaibanJS equivalent in either
+ecosystem and no LangGraph.js equivalent in PHP (Python uses `langgraph`), the Next.js frontends
+are not ported, and the replicas additionally require every example to run fully offline with no
+API keys.

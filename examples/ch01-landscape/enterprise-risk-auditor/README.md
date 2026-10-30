@@ -18,7 +18,7 @@ See [`docs/PRODUCT.md`](./docs/PRODUCT.md) for the unified PRD / SPEC / user sto
 | **LLM calls** (risk scoring) | Vercel AI SDK + OpenAI GPT-4o |
 | **Web research** (breach news) | Tavily Search API |
 | **Page scraping** (security docs) | Firecrawl |
-| **UI + API routes** | Next.js 15 App Router |
+| **UI + API routes** | Next.js 16 App Router |
 
 ## Workflow
 

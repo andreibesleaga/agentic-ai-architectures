@@ -17,7 +17,7 @@ A pnpm + Turborepo monorepo demonstrating an enterprise customer-support agent w
 ## 3. Surfaces
 
 - pnpm workspace at the project root; packages under `packages/{adapters, contracts, entities, infrastructure, use-cases}`.
-- Web app under `apps/web` (Next.js 15).
+- Web app under `apps/web` (Next.js 16).
 - API routes under `apps/web/app/api/{approvals, approve, chat, health}`.
 - Deployment: `Dockerfile`, `docker-compose.yml`, `railway.toml`.
 
