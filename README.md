@@ -1,8 +1,12 @@
 # Agentic AI Architectures
 
+> **This branch (`main`) is the code exactly as printed in the book** (tag `v1.0.0-print`). It is frozen: its dependency versions are the printed ones and are not updated.
+> For the same examples with patched, current dependencies use the `updates` branch: `git clone -b updates https://github.com/andreibesleaga/agentic-ai-architectures.git`, or `git switch updates` in an existing clone.
+> Found a difference from the book? Open an issue. Security: see [SECURITY.md](SECURITY.md).
+
 > **📘 This repository accompanies the Wiley book: [*Agentic AI Architectures*](https://agenticaiarchitectures.com) (2026).**
-> While the printed text aligns with stable core design patterns, this repository is
-> tracking JS/TS ecosystem upgrades. Every dependency in this `main` branch is **locked to an exact version**
+> While the printed text aligns with stable core design patterns, JS/TS ecosystem upgrades
+> are tracked on the `updates` branch. Every dependency in this `main` branch is **locked to an exact version**
 > so the code clones, compiles, and runs exactly as it was tested for print.
 >
 > Check the [`updates`](https://github.com/andreibesleaga/agentic-ai-architectures/tree/updates)
@@ -17,7 +21,7 @@
 
 ## Multi-Agent System Patterns with TypeScript
 
-Public supporting code for the book *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript* by Andrei Besleaga.
+Public supporting code for the book *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript* by Andrei N. Besleaga.
 
 Every example sits in its own folder under [`examples/`](./examples/), keyed to the chapter it accompanies. Each chapter has a README that explains what the example teaches and how to run it; theory chapters (3, 10) carry a pattern dictionary or methodology README that summarises the chapter and points to related runnables in adjacent chapters. Chapter 17 pairs a theory README with the runnable `AgenticMedicalImagingHelper` project.
 
@@ -75,6 +79,14 @@ Every example was last installed from a clean tree and verified on the toolchain
 
 _Last full audit: 2026-07-24 — all unit/integration suites pass offline from clean `npm ci`/frozen installs (19 projects, ~1,200 tests, incl. the ch03/ch10 samplers verified offline and live against OpenRouter). Chapter 9 Docker E2E (Redis/Kafka/security) last verified green 2026-05-22._
 
+## Branches and tags
+
+- `main` (this branch) — the code as printed in the book; locked.
+- `v1.0.0-print` — the exact printed commit (`0b311cc`).
+- `v1.0.0` — `main` at the public release of 2 Dec 2026: the printed code plus notices and automation files, no code change.
+- `v0.1` and `v0.2` — earlier pre-print snapshots, mentioned in the publisher's companion-code text.
+- `updates` — patched, current code and errata.
+
 ## Notes on this code vs. the printed listings
 
 [KNOWN-DIFFERENCES.md](./KNOWN-DIFFERENCES.md) covers the few places where a printed listing is an
@@ -84,6 +96,8 @@ trimmed infrastructure manifests) plus per-example scope notes — so none of th
 ## Contributing & security
 
 `main` is print-locked — pull requests belong on the [`updates`](https://github.com/andreibesleaga/agentic-ai-architectures/tree/updates) branch. See [CONTRIBUTING.md](./CONTRIBUTING.md) for the branch policy and what a good change looks like.
+
+`main` receives no code changes; fixes land on `updates`. Dependabot opens a weekly grouped pull request against `updates` (same major version only, releases at least 7 days old). Every Monday the full offline suite runs on `updates`; a failure opens an issue.
 
 Some examples are **intentionally unhardened** so the book can discuss why (most notably `hybrid-agent`'s `LocalSandbox`, which runs commands with no isolation). [SECURITY.md](./SECURITY.md) lists them and explains how to report a genuine vulnerability privately.
 

@@ -2,7 +2,7 @@
 
 **Date**: 2026-02-25
 **Status**: Accepted
-**Deciders**: Claude Code (architect), Project Owner (human approval pending)
+**Deciders**: AI assistant (human-reviewed) (architect), Project Owner (human approval pending)
 
 ---
 
@@ -80,4 +80,4 @@ For a medical imaging batch processor that needs dynamic parallel worker dispatc
 
 ---
 
-*ADR created by: Claude Code (adr-writer.skill) | 2026-02-25*
+*ADR created by: AI assistant (human-reviewed) (adr-writer.skill) | 2026-02-25*

@@ -191,5 +191,5 @@ This tool may process medical images containing Protected Health Information (PH
 
 ---
 
-*Created by: Claude Code (threat-model.skill) | 2026-02-25*
+*Created by: AI assistant (human-reviewed) (threat-model.skill) | 2026-02-25*
 *GABBE SDLC Phase: S02 — Design*
