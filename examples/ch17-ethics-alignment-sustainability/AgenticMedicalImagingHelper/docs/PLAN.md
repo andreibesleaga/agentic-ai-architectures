@@ -314,12 +314,12 @@ See: [docs/architecture/THREAT_MODEL.md](architecture/THREAT_MODEL.md)
 | Role | Name | Status | Date |
 |---|---|---|---|
 | Product | Human (project owner) | Historical design record (2026-02-25); superseded by the shipped code | — |
-| Engineering | Claude Code | APPROVED | 2026-02-25 |
-| Security | Claude Code | APPROVED (threat model embedded) | 2026-02-25 |
+| Engineering | AI assistant (human-reviewed) | APPROVED | 2026-02-25 |
+| Security | AI assistant (human-reviewed) | APPROVED (threat model embedded) | 2026-02-25 |
 
 *Historical design record (2026-02-25); superseded by the shipped code.*
 
 ---
 
-*Created by: Claude Code (arch-design.skill) | 2026-02-25*
+*Created by: AI assistant (human-reviewed) (arch-design.skill) | 2026-02-25*
 *GABBE SDLC Phase: S02 — Design*

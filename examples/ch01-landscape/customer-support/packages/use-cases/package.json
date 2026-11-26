@@ -19,11 +19,11 @@
   "dependencies": {
     "@customer-support/contracts": "workspace:*",
     "@customer-support/entities": "workspace:*",
-    "@langchain/langgraph": "1.4.8",
-    "@langchain/openai": "1.5.5",
-    "@langchain/core": "1.2.3",
-    "@ai-sdk/provider": "4.0.3",
-    "zod": "4.4.3"
+    "@langchain/langgraph": "1.7.5",
+    "@langchain/openai": "1.8.4",
+    "@langchain/core": "1.4.2",
+    "@ai-sdk/provider": "4.0.39",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "typescript": "5.9.3"

@@ -11,6 +11,7 @@ authors:
     given-names: Andrei Nicolae
     alias: andreibesleaga
 repository-code: 'https://github.com/andreibesleaga/agentic-ai-architectures'
+url: 'https://agenticaiarchitectures.com'
 abstract: >-
   Runnable companion code for the book "Agentic AI Architectures: Multi-Agent
   System Patterns with TypeScript". Nineteen self-contained TypeScript example
@@ -28,7 +29,6 @@ keywords:
   - model-context-protocol
   - agent2agent
 license: MIT
-version: v0.2
 preferred-citation:
   type: book
   title: 'Agentic AI Architectures: Multi-Agent System Patterns with TypeScript'
@@ -38,3 +38,4 @@ preferred-citation:
   publisher:
     name: Wiley
   year: 2026
+  isbn: "9781394462698"

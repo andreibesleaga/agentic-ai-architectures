@@ -17,7 +17,7 @@ System based on [KaibanJS](https://kaibanjs.com). Complete reference for integra
 9. [WorkflowDrivenAgent in Distributed Context](#9-workflowdrivenagent-in-distributed-context)
 10. [KaibanBoard Integration](#10-kaibanboard-integration)
 11. [Human-in-the-Loop (HITL)](#11-human-in-the-loop-hitl)
-12. [A2A Protocol](#12-a2a-agent-to-agent-protocol)
+12. [A2A Protocol](#12-a2a-agent2agent-protocol)
 13. [MCP Integration](#13-mcp-model-context-protocol-integration)
 14. [Security Features](#14-security-features)
 15. [Environment Reference](#15-environment-reference)
@@ -2131,7 +2131,7 @@ const decision = await awaitHumanDecision(editTaskId);
 
 ---
 
-## 12. A2A (Agent-to-Agent) Protocol
+## 12. A2A (Agent2Agent) Protocol
 
 kaiban-distributed implements JSON-RPC 2.0 over HTTP for inter-system communication.
 

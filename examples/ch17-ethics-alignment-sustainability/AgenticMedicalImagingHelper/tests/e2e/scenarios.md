@@ -159,5 +159,5 @@ Synthetic PNG files can be generated in `beforeAll()` using `sharp` or `fs.write
 
 ---
 
-*Created by: Claude Code (spec-writer.skill) | 2026-02-25*
+*Created by: AI assistant (human-reviewed) (spec-writer.skill) | 2026-02-25*
 *GABBE SDLC Phase: S03 — Specification*

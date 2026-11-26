@@ -2,7 +2,7 @@
 
 A minimal, **zero-framework** runnable sampler of the eight core agentic patterns from
 Chapter 3 of *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript*
-(Andrei Besleaga, Wiley 2026). Each pattern is one small self-contained file that runs a
+(Andrei N. Besleaga, Wiley 2026). Each pattern is one small self-contained file that runs a
 single fixed scenario end-to-end and prints a readable, numbered trace. Runs on **Bun** with
 the `openai` SDK against **OpenRouter**; every demo and every offline test is
 **deterministic with no API key** — a scripted `MockLlm` stands in for the model — and the

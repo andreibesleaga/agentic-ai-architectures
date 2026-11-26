@@ -1,6 +1,6 @@
 # Agentic AI Architectures — `updates` branch
 
-> **📘 Companion code for the Wiley book *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript* (Andrei N. Besleaga, 2026).**
+> **📘 Companion code for the Wiley book *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript* (Andrei N. Besleaga, Wiley, 2026).**
 >
 > **You are on the `updates` branch.** This branch tracks the ecosystem forward: latest-stable
 > dependencies, TypeScript 7 (where the toolchain supports it), and a Node 24 LTS baseline. It keeps
@@ -63,11 +63,19 @@ Different chapters teach different stacks on purpose. You don't need every toolc
 | **Dependencies** | Exact as-printed pins | Latest-stable (Next 16, AI SDK v7, LangGraph.js 1.x, zod 4, MCP SDK, `@google/genai`, Fastify, better-sqlite3 13, …) |
 | **TypeScript** | 5.9.3 everywhere | **7.0.2** on 14 projects; **5.9.3** on 5 whose toolchains don't yet support TS 7 (ch01 customer-support & risk-auditor — Next's embedded checker; ch02 & ch09 — `typescript-eslint` caps `<6.1.0`; ch17 — `ts-jest` caps `<6`) |
 | **Node baseline** | ≥ 20 | Node 24 LTS; `engines` ≥ 22 across all projects |
-| **Security advisories** | Critical/high fixed (incl. the Next.js RCE) | Critical/high fixed; residual items are transitive-only (tracked in `CHANGELOG.md`) |
+| **Security advisories** | Critical/high fixed (incl. the Next.js RCE) | Dependencies are refreshed within their major versions by a weekly Dependabot pull request; advisories that need a major version jump are listed in `CHANGELOG.md` under "Known residual items" |
 | **Extra runnables** | ch3/ch10 theory + samplers, in-code pattern schemas | Same, on the modernized stack |
 | **Book fidelity** | Matches the printed listings | Same examples; a handful of one-line listing deltas (e.g. zod 4 `z.record(key, value)`) noted in [`CHANGELOG.md`](./CHANGELOG.md) |
 
 Full details: [`CHANGELOG.md`](./CHANGELOG.md).
+
+## Branches and tags
+
+- `main` — the code as printed in the book; locked.
+- `v1.0.0-print` — the exact printed commit (`0b311cc`).
+- `v1.0.0` — `main` at the public release of 2 Dec 2026: the printed code plus notices and automation files, no code change.
+- `v0.1` and `v0.2` — earlier pre-print snapshots, mentioned in the publisher's companion-code text.
+- `updates` (this branch) — patched, current code and errata.
 
 ## Verified build baseline
 
@@ -91,6 +99,8 @@ trimmed infrastructure manifests) plus per-example scope notes — so none of th
 ## Contributing & security
 
 `main` is print-locked — pull requests belong on the [`updates`](https://github.com/andreibesleaga/agentic-ai-architectures/tree/updates) branch. See [CONTRIBUTING.md](./CONTRIBUTING.md) for the branch policy and what a good change looks like.
+
+Dependabot opens a weekly grouped pull request against `updates` (same major version only, releases at least 7 days old). Every Monday the full offline suite runs on `updates`; a failure opens an issue.
 
 Some examples are **intentionally unhardened** so the book can discuss why (most notably `hybrid-agent`'s `LocalSandbox`, which runs commands with no isolation). [SECURITY.md](./SECURITY.md) lists them and explains how to report a genuine vulnerability privately.
 

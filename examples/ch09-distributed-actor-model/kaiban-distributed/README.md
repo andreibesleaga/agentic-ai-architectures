@@ -597,7 +597,7 @@ const result = await bridge.start({ topic: 'AI agents 2025' });
 
 ---
 
-## A2A Protocol (Agent-to-Agent)
+## A2A Protocol (Agent2Agent)
 
 The Edge Gateway implements the [A2A protocol](https://github.com/a2aproject/A2A) for interoperability with other AI systems.
 

@@ -17,11 +17,11 @@
     "test:live": "RUN_LIVE_TESTS=1 bun test tests/live/"
   },
   "dependencies": {
-    "openai": "6.48.0",
-    "zod": "4.4.3"
+    "openai": "6.49.0",
+    "zod": "4.6.7"
   },
   "devDependencies": {
-    "@types/bun": "1.3.14",
+    "@types/bun": "1.4.4",
     "typescript": "7.0.2"
   }
 }

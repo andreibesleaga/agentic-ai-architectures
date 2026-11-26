@@ -7,6 +7,64 @@ unaffected except for the minimal deltas recorded in this changelog.
 
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/). Dates are ISO-8601.
 
+## [updates] — 2026-12-02
+
+### Security — dependency refresh within the same major versions
+
+All 21 lockfiles (10 npm, 2 pnpm, 9 bun) were refreshed on 26 Nov 2026. Every direct dependency stays on its major
+version (for 0.x packages, on its minor); no package was added or removed; TypeScript versions are unchanged. Every
+project installs from its lockfile and passes typecheck, tests and build with the same test counts as before.
+
+Advisories reported by `npm audit`, `pnpm audit` and `bun audit`, before → after: critical 2 → 0, high 185 → 46,
+moderate 258 → 83, low 27 → 7. Fifteen of the 21 now report no critical or high advisory.
+
+Main moves: `zod` 4.6.7, `next` 16.4.6, `react` 19.3.1, `ai` 7.0.177, `@ai-sdk/openai` 4.0.121,
+`@modelcontextprotocol/sdk` 1.32.2, `@langchain/core` 1.4.2, `@langchain/langgraph` 1.7.5, `fastify` 5.12.8,
+`js-yaml` 5.5.0, `sharp` 0.35.5, `vite` 8.3.8 (board), `vitest` 4.1.12, `bullmq` 5.81.5, `express` 5.3.0,
+`@copilotkit/*` 1.89.0, `@google/genai` 2.32.0, `jest` 30.5.2.
+
+### Known residual items (2 Dec 2026)
+
+High advisories that remain, each because the only fix is a major version jump (or, for a 0.x package, a minor
+jump) of a direct dependency, or sits inside a dependency that pins the affected version:
+
+- **ch08 multi-agent-etl (17) and ch09 kaiban-distributed (16):** the `kaibanjs` 0.x chain (`@langchain/*` 0.3.x,
+  `@kaibanjs/tools`, `@kaibanjs/workflow`, `openai`, `zod` 3.x) and `langsmith` below 0.6.0. In ch09 also
+  `@opentelemetry/sdk-node` and `@opentelemetry/auto-instrumentations-node`, whose fixes are 0.x minor jumps.
+- **ch09 board (1):** `happy-dom` 20.x, a test-only dependency; the fix is 21.0.4.
+- **ch01 customer-support (8):** `undici` 5.x, `@fastify/busboy` and `graphql-scalars`, pinned inside
+  `@copilotkit/runtime` 1.89.0 (the newest 1.x); `vite` 8.1.5 through `vitest`.
+- **ch02-environment (1):** `vite` 8.1.5 through `vitest` (pnpm keeps that version although 8.3.8 is in range).
+- **ch14 observable-agent (3):** OpenTelemetry 0.203.0 packages pinned inside `@traceloop/node-server-sdk` 0.27.0.
+
+The weekly Dependabot pull request keeps the rest current. `@types/bun` is at 1.4.4 while CI runs Bun 1.3.14;
+typecheck and tests pass.
+
+### Added
+
+- `.github/dependabot.yml`: a weekly grouped Dependabot pull request against `updates` for the npm
+  (including pnpm), Bun and GitHub Actions ecosystems; same-major updates only for the dependencies,
+  releases at least 7 days old.
+- `.github/workflows/weekly.yml`: every Monday it starts `ci.yml` on `updates`; a failed run opens an
+  issue assigned to the maintainer, and a green run closes it.
+
+### Changed
+
+- `ci.yml`: adds `workflow_dispatch` and the `report` job (the issue described above); the third-party
+  actions are pinned by commit SHA (`actions/checkout` v7.0.1, `actions/setup-node` v7.1.0,
+  `pnpm/action-setup` v6.1.1, `oven-sh/setup-bun` v2.2.0).
+- `CITATION.cff`: drops the stale `version`; adds the book URL and ISBN.
+
+### Docs
+
+- README, CONTRIBUTING and SECURITY: a "Branches and tags" passage, the weekly automation, and the
+  statement that `main` receives no code changes (the one commit after the print tag adds notices
+  and automation files); the security-advisories row no longer says "transitive-only".
+- The book byline reads "Andrei N. Besleaga" and the protocol name is written Agent2Agent in prose.
+- ch17 AgenticMedicalImagingHelper design documents (PRD, PLAN, SPEC, SECURITY_CHECKLIST, threat
+  model, ADRs, e2e scenarios): approver, reviewer and author entries read "AI assistant
+  (human-reviewed)".
+
 ## [updates] — 2026-10-29
 
 ### Docs
@@ -120,7 +178,9 @@ The format is loosely based on [Keep a Changelog](https://keepachangelog.com/). 
 - **ch08 multi-agent-etl:** the invoice PDF now defaults to the bundled local sample (the KaibanJS
   `PdfSearch` tool reads a local file under Node), so the demo's extraction leg runs out of the box.
 
-### Known residual items (transitive-only; not blocking)
+### Known residual items (not blocking)
+
+The current list is in the entry of 2026-12-02 above ("Known residual items (2 Dec 2026)"). The items below are the state of July 2026.
 
 - **typescript-eslint** has no TS 7 release yet (peer-caps `typescript < 6.1.0`); the affected TS 7
   projects run typecheck/test/build green, and `lint` is excluded from the keyless verify set.

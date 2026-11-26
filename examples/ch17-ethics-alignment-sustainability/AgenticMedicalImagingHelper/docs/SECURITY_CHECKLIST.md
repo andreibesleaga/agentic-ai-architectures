@@ -1,7 +1,7 @@
 # Security Checklist — AgenticMedicalImagingHelper
 
 **Review Date**: 2026-02-26
-**Reviewer**: Claude Code (GABBE SDLC S07)
+**Reviewer**: AI assistant (human-reviewed) (GABBE SDLC S07)
 **Version**: 1.0.0
 
 ---

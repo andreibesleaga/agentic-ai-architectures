@@ -1,0 +1,95 @@
+# Dependabot configuration for this repository.
+#
+# - GitHub reads this file from the default branch (`main`) only. `main` is frozen, so the same
+#   file is committed on both `main` and `updates`; edit it on `updates` and copy it to `main`
+#   only when a change is really needed.
+# - `target-branch` is `updates` for every entry: `main` is the code as printed and is never
+#   updated. Dependabot opens one grouped pull request per ecosystem each Monday against `updates`.
+# - The maintainer merges these pull requests by hand. Nothing is merged automatically.
+# - Major versions are ignored on purpose (same-major updates only); a major jump is a manual
+#   decision and is listed in CHANGELOG.md under "Known residual items". GitHub Actions are the
+#   exception: action majors are routine, so they are not ignored.
+# - `cooldown` keeps Dependabot from proposing a release younger than 7 days.
+# - `npm` also covers the pnpm lockfiles (pnpm-lock.yaml); the pnpm workspace roots are listed once.
+# - `bun` is a supported package-ecosystem value (Bun >= 1.1.39, per the GitHub Dependabot
+#   options reference).
+# - Keep the `directories` lists in step with the lockfiles under examples/
+#   (`git ls-files '*package-lock.json' '*pnpm-lock.yaml' '*bun.lock*'`).
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directories:
+      - "/examples/ch01-landscape/customer-support"
+      - "/examples/ch01-landscape/enterprise-risk-auditor"
+      - "/examples/ch02-environment"
+      - "/examples/ch04-agentic-shift/research-loop"
+      - "/examples/ch05-agentic-data/memory-data"
+      - "/examples/ch08-kanban-pattern/multi-agent-etl"
+      - "/examples/ch08-kanban-pattern/multi-agent-etl/samples"
+      - "/examples/ch09-distributed-actor-model/kaiban-distributed"
+      - "/examples/ch09-distributed-actor-model/kaiban-distributed/board"
+      - "/examples/ch11-a2a-protocol/concierge-vendor"
+      - "/examples/ch15-governance/compliance-proxy"
+      - "/examples/ch17-ethics-alignment-sustainability/AgenticMedicalImagingHelper"
+    target-branch: "updates"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "05:00"
+      timezone: "Europe/Bucharest"
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 3
+    assignees: ["andreibesleaga"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    groups:
+      npm-minor-and-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: "bun"
+    directories:
+      - "/examples/ch01-landscape/eco-pharma-redesigner"
+      - "/examples/ch03-agentic-patterns/patterns-sampler"
+      - "/examples/ch06-memory-patterns/experience-buffer"
+      - "/examples/ch07-reasoning-decision-patterns/validation-reasoning-loop"
+      - "/examples/ch10-team-archetypes/archetype-arena"
+      - "/examples/ch12-mcp-protocol/enterprise-telemetry"
+      - "/examples/ch13-advanced-agentic/personal-agent"
+      - "/examples/ch14-observability-testing-economics/observable-agent"
+      - "/examples/ch16-future-scalable-evolving/hybrid-agent"
+    target-branch: "updates"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "05:00"
+      timezone: "Europe/Bucharest"
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 3
+    assignees: ["andreibesleaga"]
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    groups:
+      bun-minor-and-patch:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    target-branch: "updates"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "05:00"
+      timezone: "Europe/Bucharest"
+    cooldown:
+      default-days: 7
+    open-pull-requests-limit: 3
+    assignees: ["andreibesleaga"]
+    groups:
+      github-actions:
+        patterns: ["*"]
