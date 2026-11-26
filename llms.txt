@@ -1,6 +1,6 @@
 # Agentic AI Architectures — Companion Examples
 
-> Companion code for *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript* (Andrei Besleaga, Wiley, 2026). Seventeen chapter-keyed example directories; each project is self-contained with its own runtime (Bun / Node / pnpm), README, tests, and a deterministic offline mode — every default test suite passes with no API keys set. Dependencies are pinned to exact versions; this is the `updates` branch, so those pins are latest-stable rather than the as-printed ones.
+> Companion code for *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript* (Andrei N. Besleaga, Wiley, 2026). Seventeen chapter-keyed example directories; each project is self-contained with its own runtime (Bun / Node / pnpm), README, tests, and a deterministic offline mode — every default test suite passes with no API keys set. Dependencies are pinned to exact versions; this is the `updates` branch, so those pins are latest-stable rather than the as-printed ones.
 
 ## Docs
 - [README.md](README.md): repository overview, runtime styles, license

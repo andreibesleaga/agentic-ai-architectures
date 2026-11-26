@@ -442,11 +442,11 @@ tests/fixtures/
 | Role | Name | Status | Date |
 |---|---|---|---|
 | Product | Human (project owner) | **PENDING** | — |
-| Engineering | Claude Code | APPROVED | 2026-02-25 |
+| Engineering | AI assistant (human-reviewed) | APPROVED | 2026-02-25 |
 
 **Human approval required before proceeding to S04 Task Decomposition.**
 
 ---
 
-*Created by: Claude Code (api-design.skill + spec-writer.skill) | 2026-02-25*
+*Created by: AI assistant (human-reviewed) (api-design.skill + spec-writer.skill) | 2026-02-25*
 *GABBE SDLC Phase: S03 — Specification*

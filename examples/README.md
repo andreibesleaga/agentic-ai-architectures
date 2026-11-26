@@ -1,6 +1,6 @@
 # Examples
 
-Companion code for **Agentic AI Architectures: Multi-Agent System Patterns with TypeScript** (Besleaga, 2026).
+Companion code for **Agentic AI Architectures: Multi-Agent System Patterns with TypeScript** (Andrei N. Besleaga, Wiley, 2026).
 
 Each subdirectory is keyed to a book chapter. Each is self-contained, with its own README, runtime, package manager, and tests. Pick the chapter you care about and use what its README asks for — you do not need every toolchain to read the book.
 

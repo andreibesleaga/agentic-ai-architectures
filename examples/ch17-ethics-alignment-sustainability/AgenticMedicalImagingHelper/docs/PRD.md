@@ -273,12 +273,12 @@ Exit Codes:
 | Role | Name | Status | Date |
 |---|---|---|---|
 | Product | Human (project owner) | **PENDING** | — |
-| Engineering | Claude Code | APPROVED | 2026-02-25 |
-| Security | Claude Code (threat model in S02) | PENDING (S02) | — |
+| Engineering | AI assistant (human-reviewed) | APPROVED | 2026-02-25 |
+| Security | AI assistant (human-reviewed; threat model in S02) | PENDING (S02) | — |
 
 **Human approval required before proceeding to Design phase (S02).**
 
 ---
 
-*Created by: Claude Code (spec-writer.skill) | 2026-02-25*
+*Created by: AI assistant (human-reviewed) (spec-writer.skill) | 2026-02-25*
 *GABBE SDLC Phase: S01 — Requirements*

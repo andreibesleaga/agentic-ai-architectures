@@ -1,7 +1,7 @@
 # archetype-arena
 
 Runnable companion for **Chapter 10 — Team Archetypes** of *Agentic AI
-Architectures: Multi-Agent System Patterns with TypeScript* (Andrei Besleaga,
+Architectures: Multi-Agent System Patterns with TypeScript* (Andrei N. Besleaga,
 Wiley 2026).
 
 The four canonical multi-agent topologies from §10.1 — **hierarchical**,

@@ -8,7 +8,7 @@ in a book.**
 
 | Branch | Purpose | Accepting changes? |
 | ------ | ------- | ------------------ |
-| `main` | The print baseline. Its listings appear verbatim in *Agentic AI Architectures*. Frozen and read-only; tag `v1.0.0-print` marks it (`v0.1` and `v0.2` are earlier pre-print snapshots). | No. Every fix — security, correctness or documentation — goes to `updates`. |
+| `main` | The print baseline. Its listings appear verbatim in *Agentic AI Architectures*. Frozen and read-only; it receives no code changes (the only commit after the print tag adds notices and automation files); tag `v1.0.0-print` marks it (`v0.1` and `v0.2` are earlier pre-print snapshots). | No. Every fix — security, correctness or documentation — goes to `updates`. |
 | `updates` | Post-publication modernization — latest-stable dependencies, newer TypeScript. Never merged into `main`. | Yes. **Send pull requests here.** |
 
 If a change would make the code differ from what a reader sees on the page, it
@@ -26,7 +26,8 @@ Issues are welcome, especially:
 
 Please say which **branch** and which **project folder**, paste the exact command
 and its output, and include your Node/Bun/pnpm versions. For security reports,
-follow [SECURITY.md](./SECURITY.md) instead of opening a public issue.
+follow [SECURITY.md](./SECURITY.md) instead of opening a public issue; report privately at
+<https://github.com/andreibesleaga/agentic-ai-architectures/security/advisories/new>.
 
 ## Running things locally
 
@@ -46,10 +47,14 @@ The verified toolchain baseline is in the root [README](./README.md#verified-bui
 
 CI runs the same thing. [`ci.yml`](./.github/workflows/ci.yml) installs each
 project from its lockfile and runs its default offline suite (`npm test`,
-`pnpm test` or `bun run test`) on every push and pull request to `main` and
+`pnpm test` or `bun run test`) on every push and pull request to
 `updates`: one job per project, grouped by toolchain, no secrets. Live suites
 (`tests/live/`, `RUN_LIVE_TESTS`) and the Docker / Kubernetes end-to-end
 suites are not run in CI; run them locally as each project's README describes.
+
+Dependabot opens a weekly grouped pull request against `updates` (same major version
+only, releases at least 7 days old), and the maintainer merges it. Every Monday the full
+offline suite runs on `updates`; a failure opens an issue. No response times are promised.
 
 ## What a good change looks like
 
