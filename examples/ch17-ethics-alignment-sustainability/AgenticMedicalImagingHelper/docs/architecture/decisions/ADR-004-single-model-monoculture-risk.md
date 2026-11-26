@@ -2,7 +2,7 @@
 
 **Date**: 2026-05-12
 **Status**: Accepted
-**Deciders**: Claude Code, Project Owner
+**Deciders**: AI assistant (human-reviewed), Project Owner
 
 ---
 
@@ -128,5 +128,5 @@ For an educational medical-imaging CLI that depends on Google Search grounding a
 
 ---
 
-_ADR created by: Claude Code | 2026-05-12_
+_ADR created by: AI assistant (human-reviewed) | 2026-05-12_
 _Pairs with [docs/COMPLIANCE.md](../../COMPLIANCE.md) (EU AI Act Art. 15) and (NIST MEASURE 2.4)._

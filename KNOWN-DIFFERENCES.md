@@ -9,6 +9,11 @@ is deliberately never merged into `main`.
 Book listings are excerpts — they show the idea, not always the whole runnable file. This note
 records the few places where that gap is worth knowing about, so nothing here looks like a bug.
 
+The commit tagged `v1.0.0` differs from `v1.0.0-print` only in root documents, `.github/` files and
+the documentation files of the Chapter 17 project (`AgenticMedicalImagingHelper`: neutral wording in
+its design documents, and the agent-prompt file `docs/BOOTSTRAP_MISSION.md` removed); no example code
+or dependency file changed.
+
 ## Listings that are excerpts of something larger
 
 - **Chapter 11, Listing 11.1** shows the task status as a bare string (`status: "working"`). The
