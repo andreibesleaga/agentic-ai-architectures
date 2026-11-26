@@ -10,6 +10,9 @@
 #   decision and is listed in CHANGELOG.md under "Known residual items". GitHub Actions are the
 #   exception: action majors are routine, so they are not ignored.
 # - `cooldown` keeps Dependabot from proposing a release younger than 7 days.
+# - Direct dependencies on a 0.x version are listed by name under `ignore` with semver-minor, because for
+#   them a minor step is the breaking one. When such a package reaches 1.0, or a new 0.x package is added,
+#   update that list.
 # - `npm` also covers the pnpm lockfiles (pnpm-lock.yaml); the pnpm workspace roots are listed once.
 # - `bun` is a supported package-ecosystem value (Bun >= 1.1.39, per the GitHub Dependabot
 #   options reference).
@@ -44,6 +47,29 @@ updates:
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
+      # 0.x packages: a minor step is their breaking step, so only patch updates are proposed.
+      - dependency-name: "@anthropic-ai/sdk"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "@kaibanjs/tools"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "kaibanjs"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "@opentelemetry/auto-instrumentations-node"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "@opentelemetry/exporter-trace-otlp-http"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "@opentelemetry/sdk-node"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "@tavily/core"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "@traceloop/node-server-sdk"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "langsmith"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "pdfkit"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "sharp"
+        update-types: ["version-update:semver-minor"]
     groups:
       npm-minor-and-patch:
         patterns: ["*"]
@@ -73,6 +99,29 @@ updates:
     ignore:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
+      # 0.x packages: a minor step is their breaking step, so only patch updates are proposed.
+      - dependency-name: "@anthropic-ai/sdk"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "@kaibanjs/tools"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "kaibanjs"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "@opentelemetry/auto-instrumentations-node"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "@opentelemetry/exporter-trace-otlp-http"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "@opentelemetry/sdk-node"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "@tavily/core"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "@traceloop/node-server-sdk"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "langsmith"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "pdfkit"
+        update-types: ["version-update:semver-minor"]
+      - dependency-name: "sharp"
+        update-types: ["version-update:semver-minor"]
     groups:
       bun-minor-and-patch:
         patterns: ["*"]

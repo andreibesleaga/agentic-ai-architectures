@@ -47,7 +47,7 @@ The verified toolchain baseline is in the root [README](./README.md#verified-bui
 
 CI runs the same thing. [`ci.yml`](./.github/workflows/ci.yml) installs each
 project from its lockfile and runs its default offline suite (`npm test`,
-`pnpm test` or `bun run test`) on every push and pull request to `main` and
+`pnpm test` or `bun run test`) on every push and pull request to
 `updates`: one job per project, grouped by toolchain, no secrets. Live suites
 (`tests/live/`, `RUN_LIVE_TESTS`) and the Docker / Kubernetes end-to-end
 suites are not run in CI; run them locally as each project's README describes.

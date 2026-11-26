@@ -7,8 +7,9 @@ name: examples-offline-ci
 # pass without network access). Deliberately NOT run here:
 #   - live suites (tests/live/**, `*:live` scripts, RUN_LIVE_TESTS)
 #   - Docker / Kubernetes e2e (tests/e2e/**, `*:e2e` scripts, kind, docker compose)
-# Each project runs `npm test` / `pnpm test` / `bun run test`, which map to the
-# offline default suite only. Jobs are grouped by toolchain so a red job points
+# Each project runs its `typecheck` script (where it has one), then `npm test` /
+# `pnpm test` / `bun run test`, which map to the offline default suite only, then
+# its `build` script (where it has one). Jobs are grouped by toolchain so a red job points
 # straight at the project (and runtime) that failed.
 #
 # Baseline: Node 24 LTS. TypeScript 7.0.2 on 14 projects; 5 stay on 5.9.3 because
@@ -75,9 +76,15 @@ jobs:
       - name: install
         working-directory: ${{ matrix.dir }}
         run: npm ci
+      - name: typecheck (if the project has the script)
+        working-directory: ${{ matrix.dir }}
+        run: npm run typecheck --if-present
       - name: test (offline)
         working-directory: ${{ matrix.dir }}
         run: npm test
+      - name: build (if the project has the script)
+        working-directory: ${{ matrix.dir }}
+        run: npm run build --if-present
 
   # ---------------------------------------------------------------------------
   # pnpm + turbo workspaces. Node 24 to match both projects' .nvmrc and the
@@ -109,9 +116,15 @@ jobs:
       - name: install
         working-directory: ${{ matrix.dir }}
         run: pnpm install --frozen-lockfile
+      - name: typecheck (if the project has the script)
+        working-directory: ${{ matrix.dir }}
+        run: pnpm run --if-present typecheck
       - name: test (offline)
         working-directory: ${{ matrix.dir }}
         run: pnpm test
+      - name: build (if the project has the script)
+        working-directory: ${{ matrix.dir }}
+        run: pnpm run --if-present build
 
   # ---------------------------------------------------------------------------
   # Bun projects (bun install + bun run test). setup-node is added so the `tsc`
@@ -154,6 +167,9 @@ jobs:
       - name: install
         working-directory: ${{ matrix.dir }}
         run: bun install --frozen-lockfile
+      - name: typecheck (if the project has the script)
+        working-directory: ${{ matrix.dir }}
+        run: bun run --if-present typecheck
       - name: test (offline)
         working-directory: ${{ matrix.dir }}
         run: bun run test
@@ -179,9 +195,15 @@ jobs:
       - name: install
         working-directory: examples/ch09-distributed-actor-model/kaiban-distributed
         run: npm ci
+      - name: typecheck
+        working-directory: examples/ch09-distributed-actor-model/kaiban-distributed
+        run: npm run typecheck
       - name: test (offline unit suite only)
         working-directory: examples/ch09-distributed-actor-model/kaiban-distributed
         run: npm test
+      - name: build
+        working-directory: examples/ch09-distributed-actor-model/kaiban-distributed
+        run: npm run build
 
   # ---------------------------------------------------------------------------
   # Result of a run started by weekly.yml or by hand: open, update or close the
