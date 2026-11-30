@@ -7,7 +7,7 @@ unaffected except for the minimal deltas recorded in this changelog.
 
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/). Dates are ISO-8601.
 
-## [updates] — 2026-12-02
+## [updates] — 2026-12-01
 
 ### Security — dependency refresh within the same major versions
 
@@ -23,7 +23,7 @@ Main moves: `zod` 4.6.7, `next` 16.4.6, `react` 19.3.1, `ai` 7.0.177, `@ai-sdk/o
 `js-yaml` 5.5.0, `sharp` 0.35.5, `vite` 8.3.8 (board), `vitest` 4.1.12, `bullmq` 5.81.5, `express` 5.3.0,
 `@copilotkit/*` 1.89.0, `@google/genai` 2.32.0, `jest` 30.5.2.
 
-### Known residual items (2 Dec 2026)
+### Known residual items (1 Dec 2026)
 
 High advisories that remain, each because the only fix is a major version jump (or, for a 0.x package, a minor
 jump) of a direct dependency, or sits inside a dependency that pins the affected version:
@@ -180,7 +180,7 @@ typecheck and tests pass.
 
 ### Known residual items (not blocking)
 
-The current list is in the entry of 2026-12-02 above ("Known residual items (2 Dec 2026)"). The items below are the state of July 2026.
+The current list is in the entry of 2026-12-01 above ("Known residual items (1 Dec 2026)"). The items below are the state of July 2026.
 
 - **typescript-eslint** has no TS 7 release yet (peer-caps `typescript < 6.1.0`); the affected TS 7
   projects run typecheck/test/build green, and `lint` is excluded from the keyless verify set.
