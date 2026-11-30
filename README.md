@@ -73,7 +73,7 @@ Full details: [`CHANGELOG.md`](./CHANGELOG.md).
 
 - `main` — the code as printed in the book; locked.
 - `v1.0.0-print` — the exact printed commit (`0b311cc`).
-- `v1.0.0` — `main` at the public release of 2 Dec 2026: the printed code plus notices and automation files, no code change.
+- `v1.0.0` — `main` at the public release of 1 Dec 2026: the printed code plus notices and automation files, no code change.
 - `v0.1` and `v0.2` — earlier pre-print snapshots, mentioned in the publisher's companion-code text.
 - `updates` (this branch) — patched, current code and errata.
 
