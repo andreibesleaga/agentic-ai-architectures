@@ -29,6 +29,10 @@ keywords:
   - model-context-protocol
   - agent2agent
 license: MIT
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.24710180
+    description: The companion code on Zenodo, all versions
 preferred-citation:
   type: book
   title: 'Agentic AI Architectures: Multi-Agent System Patterns with TypeScript'

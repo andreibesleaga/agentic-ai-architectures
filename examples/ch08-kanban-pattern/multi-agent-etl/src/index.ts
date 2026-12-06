@@ -4,8 +4,12 @@
 // reads as a clear pattern demonstration. The companion playground listing
 // (`playground_code.js`) is pure JS for the same reason.
 import { Agent, Task, Team } from 'kaibanjs';
-import kaibanToolsPkg from '@kaibanjs/tools';
-const { PdfSearch, Firecrawl } = (kaibanToolsPkg as any).default || kaibanToolsPkg;
+// `@kaibanjs/tools` ships two builds. Its ES-module build is the browser one
+// (`PdfSearch` there expects a fetched file); the CommonJS build reads a local
+// path under Node. `createRequire` selects the CommonJS build explicitly, so the
+// choice no longer depends on how the TypeScript runner resolves the import.
+import { createRequire } from 'node:module';
+const { PdfSearch, Firecrawl } = createRequire(import.meta.url)('@kaibanjs/tools');
 import * as dotenv from 'dotenv';
 
 // Load environment variables from .env if present
@@ -27,9 +31,8 @@ const SAMPLE_BASE_URL =
     'https://raw.githubusercontent.com/andreibesleaga/agentic-ai-architectures/main/examples/ch08-kanban-pattern/multi-agent-etl/samples';
 
 // Initialize the PDF Semantic Search Tool for unstructured invoices.
-const pdfSearchTool = new PdfSearch({
-    file: process.env.INVOICE_PDF_PATH || `${SAMPLES_DIR}/batch_001.pdf`
-});
+const INVOICE_PDF = process.env.INVOICE_PDF_PATH || `${SAMPLES_DIR}/batch_001.pdf`;
+const pdfSearchTool = new PdfSearch({ file: INVOICE_PDF });
 
 // Initialize a Web/Data scraping tool to act as our tabular data
 // interface for legacy XLS/CSV endpoint extraction.
@@ -83,7 +86,9 @@ const complianceAuditor = new Agent({
 // ---------------------------------------------------------
 const pdfExtractionTask = new Task({
     title: 'PDF Invoice Extraction',
-    description: `Access the provided PDF file using your tools. Extract the following information:
+    // The tool takes the file path as an argument on every call, so the task names it:
+    // an agent that is not told the path stops and asks for it.
+    description: `Access the PDF invoice at ${INVOICE_PDF} using your tools (pass this path as the tool's "file" argument). Extract the following information:
     1. Vendor Name and Address
     2. Invoice Date
     3. All Line Items (Description, Quantity, Unit Price, Total)
@@ -183,18 +188,33 @@ enterpriseEtlTeam.start()
         // no dangling setTimeout handles left behind.
         await Promise.all(pendingAutoApprovals);
 
+        // `start()` resolves at the human-validation pause (status BLOCKED, no
+        // result yet). After an automatic approval the workflow runs on, so wait
+        // for its final state and read the result from the team.
+        if (pendingAutoApprovals.length > 0) {
+            const settled = (status) => ['FINISHED', 'ERRORED', 'STOPPED'].includes(status);
+            await new Promise<void>((resolve) => {
+                if (settled(enterpriseEtlTeam.getWorkflowStatus())) return resolve();
+                const unsubscribe = enterpriseEtlTeam.onWorkflowStatusChange((status) => {
+                    if (settled(status)) { unsubscribe(); resolve(); }
+                });
+            });
+        }
+        const finalStatus = enterpriseEtlTeam.getWorkflowStatus();
+        const finalResult = output.result ?? enterpriseEtlTeam.getWorkflowResult();
+
         console.log('--- ETL Pipeline Execution Complete ---');
-        console.log('Final Database Payload:\n', output.result);
+        console.log('Final Database Payload:\n', finalResult);
         // Fail loudly: an empty payload means the pipeline did not actually
         // produce data — exit non-zero so CI and shell callers can detect it
         // instead of the process silently exiting 0 on a null result.
-        const payload = output.result;
+        const payload = finalResult;
         const noPayload =
             payload == null ||
             (typeof payload === 'string' && payload.trim() === '');
         if (noPayload) {
             console.error(
-                `--- ETL Pipeline did NOT produce a payload (workflow status: ${output.status}) ---`
+                `--- ETL Pipeline did NOT produce a payload (workflow status: ${finalStatus}) ---`
             );
             process.exitCode = 1;
         }

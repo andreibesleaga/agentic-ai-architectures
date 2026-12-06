@@ -47,7 +47,7 @@ export function makeScriptedProposer(): (goal: string, prior?: Rejection) => Pro
 // Create one proposer per loop run.
 export function makeLlmProposer(
   apiKey = process.env.OPENROUTER_API_KEY,
-  model = process.env.OPENROUTER_MODEL ?? "anthropic/claude-haiku-4.5",
+  model = process.env.OPENROUTER_MODEL ?? "~anthropic/claude-haiku-latest",
 ): (goal: string, prior?: Rejection) => Promise<unknown> {
   const scripted = makeScriptedProposer();
   return (goal, prior) => llmPropose(goal, prior, apiKey, model, scripted);

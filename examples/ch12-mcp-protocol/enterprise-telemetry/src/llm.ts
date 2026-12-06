@@ -19,7 +19,7 @@ export async function summarizeTelemetry(t: TelemetryFacts): Promise<string> {
   const apiKey = process.env.OPENROUTER_API_KEY;
   if (!apiKey) return templateSummary(t);
 
-  const model = process.env.OPENROUTER_MODEL ?? "anthropic/claude-haiku-4.5";
+  const model = process.env.OPENROUTER_MODEL ?? "~anthropic/claude-haiku-latest";
   const prompt =
     `Write one short factual sentence summarising this customer's telemetry. ` +
     `Customer ID: ${t.customerId}. Plan: ${t.plan}. Active seats: ${t.activeSeats}. ` +

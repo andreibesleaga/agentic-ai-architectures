@@ -20,7 +20,7 @@ bun run dev                # demo with the scripted proposer (no API key needed)
 bun run test               # strict typecheck + all (a)–(d) acceptance criteria
 ```
 
-With `OPENROUTER_API_KEY` set the proposer calls a real LLM (`anthropic/claude-haiku-4.5` by default) and falls back to the scripted version on any error (no key, a provider error such as a retired model ID, an unparseable reply, a network failure); one scripted proposer lives for the whole run, so the fallback still converges in 3 iterations. The scripted proposer is what makes the tests deterministic offline — it cycles through three plans: invalid → low-score → valid.
+With `OPENROUTER_API_KEY` set the proposer calls a real LLM (`~anthropic/claude-haiku-latest` by default, OpenRouter's rolling alias for the newest Claude Haiku) and falls back to the scripted version on any error (no key, a provider error such as a retired model ID, an unparseable reply, a network failure); one scripted proposer lives for the whole run, so the fallback still converges in 3 iterations. The scripted proposer is what makes the tests deterministic offline — it cycles through three plans: invalid → low-score → valid.
 
 Expected demo output (scripted):
 

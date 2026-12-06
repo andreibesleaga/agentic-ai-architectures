@@ -3,8 +3,8 @@
  *
  * "Different family on purpose" (§14.6.2 Byzantine consensus) is anchored at
  * two layers: a different SDK (@anthropic-ai/sdk vs. the agent's openai) and
- * a different model family on OpenRouter (openai/gpt-4o-mini by default
- * while the primary loop runs google/gemini-2.5-flash).
+ * a different model family on OpenRouter (a GPT Mini model by default
+ * while the primary loop runs a Gemini Flash model).
  *
  * OpenRouter accepts the Anthropic Messages API shape and dispatches to the
  * model named in `model`, including non-Claude models — so we can call

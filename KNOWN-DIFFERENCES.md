@@ -43,6 +43,15 @@ records the few places where that gap is worth knowing about, so nothing here lo
   with no isolation so the book can discuss why that is dangerous. See [SECURITY.md](./SECURITY.md).
   Do not copy it into anything real.
 
+- **OpenRouter model ids** — the book prints versioned ids such as `google/gemini-2.5-flash`.
+  On `updates` the defaults are OpenRouter's rolling aliases (`~google/gemini-flash-latest` and
+  the like), because versioned models are retired; `google/gemini-2.5-flash` and
+  `google/gemini-2.5-pro` were, in December 2026. On `main`, set the `OPENROUTER_MODEL*` variables.
+- **Chapter 3** — on `updates` the sampler's model call asks for up to 4096 reply tokens (the book
+  prints 1024), because a reasoning model can spend the smaller budget on thinking alone.
+- **Chapter 8** — on `updates` the extraction task names the invoice path and the script waits for
+  the workflow's final state after the automatic approval; see `UPDATES.md` (2026-12-06).
+
 ## Ports in other languages
 
 Two experimental replicas re-implement the same examples outside the TS/JS ecosystem:

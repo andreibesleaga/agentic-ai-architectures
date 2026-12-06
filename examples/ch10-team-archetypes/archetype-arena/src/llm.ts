@@ -34,11 +34,11 @@ export interface Llm {
 export const OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1";
 
 /** Model tiers — all overridable via env, defaulting to the Gemini 2.5 family. */
-export const MODEL = process.env.OPENROUTER_MODEL ?? "google/gemini-2.5-flash";
+export const MODEL = process.env.OPENROUTER_MODEL ?? "~google/gemini-flash-latest";
 export const MODEL_SMALL =
-  process.env.OPENROUTER_MODEL_SMALL ?? "google/gemini-2.5-flash-lite";
+  process.env.OPENROUTER_MODEL_SMALL ?? "~anthropic/claude-haiku-latest";
 export const MODEL_FRONTIER =
-  process.env.OPENROUTER_MODEL_FRONTIER ?? "google/gemini-2.5-pro";
+  process.env.OPENROUTER_MODEL_FRONTIER ?? "~google/gemini-pro-latest";
 
 /** Deterministic token estimate for the mock: ~4 characters per token. */
 export function estimateTokens(text: string): number {

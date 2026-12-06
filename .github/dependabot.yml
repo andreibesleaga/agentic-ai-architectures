@@ -4,7 +4,7 @@
 #   file is committed on both `main` and `updates`; edit it on `updates` and copy it to `main`
 #   only when a change is really needed.
 # - `target-branch` is `updates` for every entry: `main` is the code as printed and is never
-#   updated. Dependabot opens one grouped pull request per ecosystem each Monday against `updates`.
+#   updated. Dependabot opens one grouped pull request per ecosystem once a quarter against `updates`.
 # - The maintainer merges these pull requests by hand. Nothing is merged automatically.
 # - Major versions are ignored on purpose (same-major updates only); a major jump is a manual
 #   decision and is listed in CHANGELOG.md under "Known residual items". GitHub Actions are the
@@ -36,8 +36,7 @@ updates:
       - "/examples/ch17-ethics-alignment-sustainability/AgenticMedicalImagingHelper"
     target-branch: "updates"
     schedule:
-      interval: "weekly"
-      day: "monday"
+      interval: "quarterly"
       time: "05:00"
       timezone: "Europe/Bucharest"
     cooldown:
@@ -88,8 +87,7 @@ updates:
       - "/examples/ch16-future-scalable-evolving/hybrid-agent"
     target-branch: "updates"
     schedule:
-      interval: "weekly"
-      day: "monday"
+      interval: "quarterly"
       time: "05:00"
       timezone: "Europe/Bucharest"
     cooldown:
@@ -131,8 +129,7 @@ updates:
     directory: "/"
     target-branch: "updates"
     schedule:
-      interval: "weekly"
-      day: "monday"
+      interval: "quarterly"
       time: "05:00"
       timezone: "Europe/Bucharest"
     cooldown:

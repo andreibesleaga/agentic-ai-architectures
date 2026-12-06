@@ -36,9 +36,8 @@ chapters and in each project's `README.md`:
 | `main` | The print baseline, frozen and read-only (tag `v1.0.0-print`). Matches the listings in the book. | No — `main` receives no code changes; the only commit after the print tag adds notices and automation files. |
 | `updates` | Post-publication modernization on latest-stable dependencies. | Yes — every security fix and dependency upgrade lands here. |
 
-Dependabot opens a weekly grouped pull request against `updates` (same major version
-only, releases at least 7 days old). Every Monday the full offline suite runs on `updates`;
-a failure opens an issue. No response times are promised.
+Dependabot proposes same-major updates once a quarter, as one grouped pull request per ecosystem against `updates` (releases at least 7 days old).
+Every Monday the full offline suite runs on `updates`; a failure opens an issue. No response times are promised.
 
 If you are evaluating the dependency posture, or running an example anywhere
 other than a local machine, use `updates`.

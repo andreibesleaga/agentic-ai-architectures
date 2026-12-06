@@ -44,7 +44,7 @@ The PRD lives in [`../README.md`](../README.md) (from the book's §14.9.1, with 
    - Given a hard budget (tokens / iter / wall-clock), when any cap is hit, the loop returns `{ ok:false, reason:"budget_exceeded" }`.
 
 3. *As a quality engineer, I want a Verifier Agent of a different family so that single-model failure modes don't pass review.*
-   - Given the primary loop uses `google/gemini-2.5-flash`, when the verifier runs on the candidate, it uses `gpt-4o-mini` via OpenRouter to grade PASS/REJECT.
+   - Given the primary loop uses a Gemini Flash model, when the verifier runs on the candidate, it uses a GPT Mini model via OpenRouter to grade PASS/REJECT.
 
 4. *As an operator, I want graceful model degradation at 75% budget so that a near-full budget still produces *some* answer.*
    - Given budget usage crosses 75%, when the next iteration starts, the model swaps to a smaller (cheaper) variant and the agent continues.

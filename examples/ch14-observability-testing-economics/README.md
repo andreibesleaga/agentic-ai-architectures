@@ -58,7 +58,7 @@ The runnable port of §14.9 lives in [`observable-agent/`](./observable-agent/) 
 
 | Project | What it shows |
 | ------- | ------------- |
-| [`observable-agent/`](./observable-agent/) | ReAct loop + OTel three-span hierarchy (`agent.execute` → `agent.plan` → `verifier.check`) + hard guardrails (`MAX_TOKENS=50_000`, `MAX_ITERATIONS=8`, `MAX_WALL_CLOCK_MS=30_000`) + circuit breaker (degrade @ 75 % of budget) + Verifier Agent on a different SDK + model family (Anthropic SDK calling `openai/gpt-4o-mini` while the loop runs `google/gemini-2.5-flash`). Console exporter by default; set `OTEL_EXPORTER_OTLP_ENDPOINT` to wire any backend from §14.3. |
+| [`observable-agent/`](./observable-agent/) | ReAct loop + OTel three-span hierarchy (`agent.execute` → `agent.plan` → `verifier.check`) + hard guardrails (`MAX_TOKENS=50_000`, `MAX_ITERATIONS=8`, `MAX_WALL_CLOCK_MS=30_000`) + circuit breaker (degrade @ 75 % of budget) + Verifier Agent on a different SDK + model family (Anthropic SDK calling a GPT Mini model while the loop runs a Gemini Flash model). Console exporter by default; set `OTEL_EXPORTER_OTLP_ENDPOINT` to wire any backend from §14.3. |
 
 Quick start:
 

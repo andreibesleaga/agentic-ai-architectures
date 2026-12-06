@@ -4,7 +4,7 @@
 
 ## 1. Summary
 
-Four canonical multi-agent team topologies — **hierarchical** (boss-worker), **consensus** (voting), **round-robin** (dispatcher), **blackboard** (peer-to-peer swarm) — run over the *same* four-ticket support-triage batch, each wrapped in a fresh `MetricsCollector`, so §10.4's central claim ("no archetype dominates") becomes a metrics table you can read across instead of a slide you take on faith. Every archetype is built from one primitive, `makeAgent().ask()` — a single LLM call, JSON-in-text parsed and zod-validated at the boundary, with a typed-error-fed-back retry-once. Offline by default (`MockLlm`, a deterministic scripted queue, no API key); the same code path swaps to `OpenRouterLlm` (`google/gemini-2.5-flash`) when `OPENROUTER_API_KEY` is set.
+Four canonical multi-agent team topologies — **hierarchical** (boss-worker), **consensus** (voting), **round-robin** (dispatcher), **blackboard** (peer-to-peer swarm) — run over the *same* four-ticket support-triage batch, each wrapped in a fresh `MetricsCollector`, so §10.4's central claim ("no archetype dominates") becomes a metrics table you can read across instead of a slide you take on faith. Every archetype is built from one primitive, `makeAgent().ask()` — a single LLM call, JSON-in-text parsed and zod-validated at the boundary, with a typed-error-fed-back retry-once. Offline by default (`MockLlm`, a deterministic scripted queue, no API key); the same code path swaps to `OpenRouterLlm` (`~google/gemini-flash-latest`) when `OPENROUTER_API_KEY` is set.
 
 ## 2. PRD — see README.md
 

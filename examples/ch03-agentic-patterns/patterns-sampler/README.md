@@ -79,13 +79,14 @@ the demo code does not change. Model tiers are configurable (defaults shown):
 
 ```bash
 export OPENROUTER_API_KEY=sk-or-...
-export OPENROUTER_MODEL=google/gemini-2.5-flash            # primary
-export OPENROUTER_MODEL_SMALL=google/gemini-2.5-flash-lite # cheap tier (router, evaluator)
-export OPENROUTER_MODEL_FRONTIER=google/gemini-2.5-pro     # "frontier" tier (hard routing)
+export OPENROUTER_MODEL='~google/gemini-flash-latest'         # primary
+export OPENROUTER_MODEL_SMALL='~anthropic/claude-haiku-latest' # cheap tier (router, evaluator)
+export OPENROUTER_MODEL_FRONTIER='~google/gemini-pro-latest'  # "frontier" tier (hard routing)
 bun run dev
 ```
 
 See [`.env.example`](.env.example). Offline, these vars are ignored — `MockLlm` needs no model id.
+The defaults are OpenRouter's rolling aliases, which always point to the newest model of a family; the book prints `google/gemini-2.5-flash` and `google/gemini-2.5-pro`, which OpenRouter stopped serving in December 2026. Set the variable to pin a specific model. In a shell, quote an alias: it starts with `~`.
 
 ## Tests
 
