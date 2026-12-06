@@ -8,7 +8,7 @@
  *
  * OpenRouter accepts the Anthropic Messages API shape and dispatches to the
  * model named in `model`, including non-Claude models — so we can call
- * gpt-4o-mini through the Anthropic SDK against the OpenRouter gateway. If
+ * a GPT Mini model through the Anthropic SDK against the OpenRouter gateway. If
  * a future OpenRouter change rejects this combination, swap to the OpenAI
  * SDK here (one constructor + one method name).
  */

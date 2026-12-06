@@ -33,7 +33,7 @@ export interface Llm {
 
 export const OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1";
 
-/** Model tiers — all overridable via env, defaulting to the Gemini 2.5 family. */
+/** Model tiers — all overridable via env, defaulting to OpenRouter's rolling aliases. */
 export const MODEL = process.env.OPENROUTER_MODEL ?? "~google/gemini-flash-latest";
 export const MODEL_SMALL =
   process.env.OPENROUTER_MODEL_SMALL ?? "~anthropic/claude-haiku-latest";

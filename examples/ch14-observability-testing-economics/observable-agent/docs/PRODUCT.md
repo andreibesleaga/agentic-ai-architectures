@@ -20,7 +20,7 @@ The PRD lives in [`../README.md`](../README.md) (from the book's §14.9.1, with 
 **Functional**
 
 - `agent.ts` — main ReAct loop with span emission per transition.
-- `verifier.ts` — different-family verifier using Anthropic SDK against the OpenRouter gateway to call `gpt-4o-mini`.
+- `verifier.ts` — different-family verifier using Anthropic SDK against the OpenRouter gateway to call a GPT Mini model (`~openai/gpt-mini-latest` by default).
 - `instrument.ts` — Traceloop init + ConsoleSpanExporter (default) or OTLPTraceExporter (when `OTEL_EXPORTER_OTLP_ENDPOINT` is set).
 - `config.ts` — externalised constants (model IDs, gateway URLs, budget defaults).
 - `result.ts` — Zod `ResultSchema`: `{ ok, output?, reason?, iterations, totalTokens }` (`output` on success, `reason` on failure).
