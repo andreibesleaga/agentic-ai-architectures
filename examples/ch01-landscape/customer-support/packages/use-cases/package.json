@@ -20,8 +20,8 @@
     "@customer-support/contracts": "workspace:*",
     "@customer-support/entities": "workspace:*",
     "@langchain/langgraph": "1.7.5",
-    "@langchain/openai": "1.8.4",
-    "@langchain/core": "1.4.2",
+    "@langchain/openai": "1.8.5",
+    "@langchain/core": "1.5.1",
     "@ai-sdk/provider": "4.0.39",
     "zod": "4.6.7"
   },
