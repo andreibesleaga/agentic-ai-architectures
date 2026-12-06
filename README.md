@@ -63,7 +63,7 @@ Different chapters teach different stacks on purpose. You don't need every toolc
 | **Dependencies** | Exact as-printed pins | Latest-stable (Next 16, AI SDK v7, LangGraph.js 1.x, zod 4, MCP SDK, `@google/genai`, Fastify, better-sqlite3 13, …) |
 | **TypeScript** | 5.9.3 everywhere | **7.0.2** on 14 projects; **5.9.3** on 5 whose toolchains don't yet support TS 7 (ch01 customer-support & risk-auditor — Next's embedded checker; ch02 & ch09 — `typescript-eslint` caps `<6.1.0`; ch17 — `ts-jest` caps `<6`) |
 | **Node baseline** | ≥ 20 | Node 24 LTS; `engines` ≥ 22 across all projects |
-| **Security advisories** | Critical/high fixed (incl. the Next.js RCE) | Dependencies are refreshed within their major versions by a weekly Dependabot pull request; advisories that need a major version jump are listed in `CHANGELOG.md` under "Known residual items" |
+| **Security advisories** | Critical/high fixed (incl. the Next.js RCE) | Dependencies are refreshed within their major versions by a quarterly Dependabot pull request; advisories that need a major version jump are listed in `CHANGELOG.md` under "Known residual items" |
 | **Extra runnables** | ch3/ch10 theory + samplers, in-code pattern schemas | Same, on the modernized stack |
 | **Book fidelity** | Matches the printed listings | Same examples; a handful of one-line listing deltas (e.g. zod 4 `z.record(key, value)`) noted in [`CHANGELOG.md`](./CHANGELOG.md) |
 
@@ -88,7 +88,7 @@ Every example was installed from a clean tree and verified on the toolchain belo
 | pnpm | 10.34 | Chapters 1 (customer-support) and 2 workspaces |
 | TypeScript | 7.0.2 (14 projects) / 5.9.3 (5) | See [What differs from `main`](#what-differs-from-main) for the five-project split and why |
 
-_Last full audit + modernization: 2026-07-22 — all 19 runnable projects pass their offline suites keyless from clean installs under Node 24 (1,211 tests in the 2026-10-30 offline run, incl. Chapter 9's 751 at 100% coverage); the LLM scenarios were exercised live against real provider keys. Chapter 9 Docker E2E (Redis/Kafka/security) last verified green 2026-05-22._
+_Last full verification: 2026-12-06 — all 19 runnable projects pass their offline suites keyless from clean installs under Node 24 in CI (1,211 tests in the 2026-10-30 count, incl. Chapter 9's 751 at 100% coverage); the same day the LLM scenarios were exercised live against real provider keys (see [`UPDATES.md`](./UPDATES.md)). Chapter 9 Docker E2E (Redis/Kafka/security) last verified green 2026-05-22._
 
 ## Notes on this code vs. the printed listings
 
@@ -100,13 +100,13 @@ trimmed infrastructure manifests) plus per-example scope notes — so none of th
 
 `main` is print-locked — pull requests belong on the [`updates`](https://github.com/andreibesleaga/agentic-ai-architectures/tree/updates) branch. See [CONTRIBUTING.md](./CONTRIBUTING.md) for the branch policy and what a good change looks like.
 
-Dependabot opens a weekly grouped pull request against `updates` (same major version only, releases at least 7 days old). Every Monday the full offline suite runs on `updates`; a failure opens an issue.
+Dependabot proposes same-major updates once a quarter, as one grouped pull request per ecosystem against `updates` (releases at least 7 days old). Every Monday the full offline suite runs on `updates`; a failure opens an issue.
 
 Some examples are **intentionally unhardened** so the book can discuss why (most notably `hybrid-agent`'s `LocalSandbox`, which runs commands with no isolation). [SECURITY.md](./SECURITY.md) lists them and explains how to report a genuine vulnerability privately.
 
 ## Citation
 
-If you cite this work, please cite the book — [CITATION.cff](./CITATION.cff) has the metadata.
+If you cite this work, please cite the book — [CITATION.cff](./CITATION.cff) has the metadata. The code itself is archived on Zenodo: all versions [10.5281/zenodo.24710180](https://doi.org/10.5281/zenodo.24710180), release `v1.0.0` [10.5281/zenodo.24710181](https://doi.org/10.5281/zenodo.24710181).
 
 ## License
 

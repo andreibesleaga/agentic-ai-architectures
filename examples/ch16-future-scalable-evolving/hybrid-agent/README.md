@@ -131,7 +131,7 @@ OPENROUTER_API_KEY=sk-or-... bun run dev "Call query_orders with customerId 0000
 OPENROUTER_API_KEY=sk-or-... bun run test:live
 ```
 
-The CLI prints the typed `Result` JSON and the orchestrator trace under `--- result ---`. Default model is `google/gemini-2.5-flash` (free-tier-friendly on OpenRouter); override via `OPENROUTER_MODEL`.
+The CLI prints the typed `Result` JSON and the orchestrator trace under `--- result ---`. Default model is `~google/gemini-flash-latest`, OpenRouter's rolling alias for the newest Gemini Flash; override via `OPENROUTER_MODEL`.
 
 ## Tier 3 — full E2E (real Docker + real kind cluster + real `kubectl exec`)
 

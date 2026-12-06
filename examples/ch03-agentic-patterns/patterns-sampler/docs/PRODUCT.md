@@ -4,7 +4,7 @@
 
 ## 1. Summary
 
-A minimal, zero-framework runnable sampler of the eight core agentic patterns from Chapter 3: Five-Step Loop, Reflection, Tool Use & ACI, Planning-as-DAG, Supervisor team, Evaluator-Optimizer, Dynamic Routing, and Handoff/Swarm. Each pattern is one small self-contained file that runs a fixed scenario end-to-end and prints a readable, numbered trace. The only shared abstraction is a one-method `Llm` seam (`complete(req)`) with two implementations — a scripted, deterministic `MockLlm` for offline runs and tests, and `OpenRouterLlm` for live calls against `google/gemini-2.5-*` tiers. Runs on **Bun** with the `openai` SDK.
+A minimal, zero-framework runnable sampler of the eight core agentic patterns from Chapter 3: Five-Step Loop, Reflection, Tool Use & ACI, Planning-as-DAG, Supervisor team, Evaluator-Optimizer, Dynamic Routing, and Handoff/Swarm. Each pattern is one small self-contained file that runs a fixed scenario end-to-end and prints a readable, numbered trace. The only shared abstraction is a one-method `Llm` seam (`complete(req)`) with two implementations — a scripted, deterministic `MockLlm` for offline runs and tests, and `OpenRouterLlm` for live calls against three OpenRouter model tiers. Runs on **Bun** with the `openai` SDK.
 
 ## 2. PRD — see README.md
 
@@ -87,5 +87,5 @@ This project is the runnable companion to Chapter 3's pattern catalog — eight 
 
 - Book: Ch3 §3.2 (Five-Step Loop), §3.3 (Reflection, Tool Use & ACI, Planning, Multi-Agent), §3.4 (Evaluator-Optimizer, Dynamic Routing, Handoff/Swarm).
 - Code: `src/{llm,trace,index}.ts`; `src/patterns/{01..08}-*.ts`; `tests/`.
-- External: `openai` SDK, `zod`, OpenRouter gateway (`google/gemini-2.5-{flash,flash-lite,pro}`).
+- External: `openai` SDK, `zod`, OpenRouter gateway (rolling aliases `~google/gemini-flash-latest`, `~anthropic/claude-haiku-latest`, `~google/gemini-pro-latest`).
 - Cross-chapter: Ch11 (A2A is the cross-org version of Handoff/Swarm), Ch12 (MCP standardises the ACI boundary Tool Use previews), Ch14 (`observable-agent` upgrades this seam's `Llm` interface to a fully instrumented, budget-guarded loop).

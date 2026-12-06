@@ -78,7 +78,7 @@ See [`docs/PRODUCT.md`](./docs/PRODUCT.md) for the unified PRD / SPEC / user sto
                        ┌───────────▼──────────┐
                        │  verifier.check span │   different SDK
                        │  Anthropic SDK       │   different model family
-                       │  openai/gpt-4o-mini  │   (Byzantine consensus §14.6.2)
+                       │  a GPT Mini model    │   (Byzantine consensus §14.6.2)
                        └───────────┬──────────┘
                                    │
                        ┌───────────▼──────────┐
@@ -97,7 +97,7 @@ src/
 ├── instrument.ts   # OTel + Traceloop init (loaded FIRST by index.ts)
 ├── config.ts       # MAX_TOKENS / MAX_ITERATIONS / MAX_WALL_CLOCK_MS / DEGRADE_AT / model ids
 ├── result.ts       # Zod ResultSchema + Result type
-├── verifier.ts     # verify(goal, candidate) — Anthropic SDK + openai/gpt-4o-mini
+├── verifier.ts     # verify(goal, candidate) — Anthropic SDK + a GPT Mini model
 ├── agent.ts        # runAgent(goal) — ReAct loop + budget meter + circuit breaker
 └── index.ts        # CLI entry point
 tests/
@@ -174,7 +174,7 @@ Every primitive §14.9 names is in this skeleton, mapped to the file you can rea
 - **GenAI semantic-convention attributes** — `gen_ai.system`, `gen_ai.operation.name`, `gen_ai.request.model`, `gen_ai.usage.input_tokens`, `gen_ai.usage.output_tokens`. See `src/agent.ts`.
 - **Hard guardrails** — `MAX_TOKENS`, `MAX_ITERATIONS`, `MAX_WALL_CLOCK_MS` enforced inside the loop, non-overridable. See `src/config.ts` + `src/agent.ts`.
 - **Circuit breaker** — model degrades from `PRIMARY` to `SMALL` at `DEGRADE_AT = 0.75`. Emits a `circuit-breaker.degrade` span event. See `src/agent.ts`.
-- **Verifier Agent (§14.6)** — different SDK (`@anthropic-ai/sdk`) calling a different model family (`openai/gpt-4o-mini`) on purpose, against the same OpenRouter gateway. See `src/verifier.ts`.
+- **Verifier Agent (§14.6)** — different SDK (`@anthropic-ai/sdk`) calling a different model family (`~openai/gpt-mini-latest` by default) on purpose, against the same OpenRouter gateway. See `src/verifier.ts`.
 - **Privacy default (§14.2.3)** — `OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT=false` is set unless the user opts in. See `src/instrument.ts`.
 - **LLM gateway pattern (§10.3.2)** — every model call goes through `https://openrouter.ai/api/v1`; swap to LiteLLM or direct providers by editing two env vars.
 

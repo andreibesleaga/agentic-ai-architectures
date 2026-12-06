@@ -105,12 +105,13 @@ bun run src/index.ts blackboard
 ```bash
 cp .env.example .env              # add OPENROUTER_API_KEY
 export OPENROUTER_API_KEY=sk-or-...
-bun run dev                       # same code, real gemini-2.5-flash calls
+bun run dev                       # same code, real model calls
 ```
 
-Model tiers (all overridable): `OPENROUTER_MODEL=google/gemini-2.5-flash`,
-`OPENROUTER_MODEL_SMALL=google/gemini-2.5-flash-lite`,
-`OPENROUTER_MODEL_FRONTIER=google/gemini-2.5-pro`.
+Model tiers (all overridable): `OPENROUTER_MODEL=~google/gemini-flash-latest`,
+`OPENROUTER_MODEL_SMALL=~anthropic/claude-haiku-latest`,
+`OPENROUTER_MODEL_FRONTIER=~google/gemini-pro-latest`.
+The defaults are OpenRouter's rolling aliases, which always point to the newest model of a family; the book prints `google/gemini-2.5-flash` and `google/gemini-2.5-pro`, which OpenRouter stopped serving in December 2026. Set the variable to pin a specific model. In a shell, quote an alias: it starts with `~`.
 
 ## Tests
 

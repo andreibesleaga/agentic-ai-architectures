@@ -7,6 +7,27 @@ unaffected except for the minimal deltas recorded in this changelog.
 
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/). Dates are ISO-8601.
 
+## [updates] — 2026-12-06
+
+### Fixed
+
+- OpenRouter defaults are rolling aliases (`~google/gemini-flash-latest`, `~google/gemini-pro-latest`,
+  `~anthropic/claude-haiku-latest`, `~openai/gpt-mini-latest`) in ch03, ch07, ch10, ch11, ch12, ch14 and
+  ch16: OpenRouter stopped serving `google/gemini-2.5-flash` and `google/gemini-2.5-pro`. Code, `.env.example`
+  and documents changed; no dependency moved.
+- ch03 `patterns-sampler`: reply budget 1024 → 4096 tokens, so a reasoning model does not return an empty reply.
+- ch05 `memory-data`: `src/llm.ts` passes `strictJsonSchema: false` so the provider accepts the printed schema.
+- ch08 `multi-agent-etl`: Node build of the tools package selected explicitly; the extraction task names the
+  invoice path; the script waits for the final workflow state after the automatic approval. One-line listing
+  deltas, recorded in `KNOWN-DIFFERENCES.md`.
+
+### Changed
+
+- Dependabot proposes same-major updates once a quarter (was weekly). The Monday run of the offline suite stays.
+- README and `CITATION.cff` carry the Zenodo DOI of the companion code.
+
+Details: [`UPDATES.md`](./UPDATES.md).
+
 ## [updates] — 2026-12-01
 
 ### Security — dependency refresh within the same major versions

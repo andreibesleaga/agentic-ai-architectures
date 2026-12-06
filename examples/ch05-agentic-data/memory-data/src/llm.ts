@@ -41,6 +41,10 @@ export async function generateStructuredObject<T>(
     model: openai(CHAT_MODEL),
     schema,
     prompt,
+    // The provider's strict mode rejects a schema with an optional or defaulted
+    // field (ResearchBriefSchema.relatedTopics has `.default([])`). Zod still
+    // validates the reply, so the schema stays as the chapter prints it.
+    providerOptions: { openai: { strictJsonSchema: false } },
   });
   return { object: object as T, usage: { totalTokens: usage?.totalTokens } };
 }

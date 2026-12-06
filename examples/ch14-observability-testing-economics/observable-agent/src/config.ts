@@ -27,11 +27,11 @@ export const OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1";
 export const OPENROUTER_ANTHROPIC_BASE_URL = "https://openrouter.ai/api";
 
 export const PRIMARY_MODEL =
-  process.env.OPENROUTER_MODEL_PRIMARY ?? "google/gemini-2.5-flash";
+  process.env.OPENROUTER_MODEL_PRIMARY ?? "~google/gemini-flash-latest";
 export const SMALL_MODEL =
-  process.env.OPENROUTER_MODEL_SMALL ?? "google/gemini-2.5-flash-lite";
+  process.env.OPENROUTER_MODEL_SMALL ?? "~anthropic/claude-haiku-latest";
 export const VERIFIER_MODEL =
-  process.env.OPENROUTER_MODEL_VERIFIER ?? "openai/gpt-4o-mini";
+  process.env.OPENROUTER_MODEL_VERIFIER ?? "~openai/gpt-mini-latest";
 
 export function getApiKey(): string {
   const key = process.env.OPENROUTER_API_KEY;

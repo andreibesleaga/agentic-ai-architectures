@@ -42,9 +42,9 @@ export interface Llm {
 
 /** Model tiers, from env with sensible OpenRouter defaults (§0). */
 export const models = {
-  default: process.env.OPENROUTER_MODEL ?? "google/gemini-2.5-flash",
-  small: process.env.OPENROUTER_MODEL_SMALL ?? "google/gemini-2.5-flash-lite",
-  frontier: process.env.OPENROUTER_MODEL_FRONTIER ?? "google/gemini-2.5-pro",
+  default: process.env.OPENROUTER_MODEL ?? "~google/gemini-flash-latest",
+  small: process.env.OPENROUTER_MODEL_SMALL ?? "~anthropic/claude-haiku-latest",
+  frontier: process.env.OPENROUTER_MODEL_FRONTIER ?? "~google/gemini-pro-latest",
 } as const;
 
 const OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1";
@@ -61,7 +61,9 @@ export class OpenRouterLlm implements Llm {
   async complete(req: LlmRequest): Promise<LlmResponse> {
     const r = await this.client.chat.completions.create({
       model: req.model ?? models.default,
-      max_tokens: 1024,
+      // 4096, not the printed 1024: a reasoning model can spend a small budget on
+      // thinking alone and return an empty reply.
+      max_tokens: 4096,
       ...(req.json ? { response_format: { type: "json_object" as const } } : {}),
       messages: [
         { role: "system", content: req.system },

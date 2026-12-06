@@ -16,7 +16,7 @@ export async function summarizeInventory(facts: InventoryFacts): Promise<string>
   const apiKey = process.env.OPENROUTER_API_KEY;
   if (!apiKey) return templateSummary(facts);
 
-  const model = process.env.OPENROUTER_MODEL ?? "anthropic/claude-haiku-4.5";
+  const model = process.env.OPENROUTER_MODEL ?? "~anthropic/claude-haiku-latest";
   const prompt =
     `Write one short sentence reporting inventory for product ${facts.productId}: ` +
     `${facts.inStock} units in stock, ${facts.leadTimeDays}-day lead time. ` +

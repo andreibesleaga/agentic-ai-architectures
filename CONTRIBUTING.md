@@ -52,9 +52,9 @@ project from its lockfile and runs its default offline suite (`npm test`,
 (`tests/live/`, `RUN_LIVE_TESTS`) and the Docker / Kubernetes end-to-end
 suites are not run in CI; run them locally as each project's README describes.
 
-Dependabot opens a weekly grouped pull request against `updates` (same major version
-only, releases at least 7 days old), and the maintainer merges it. Every Monday the full
-offline suite runs on `updates`; a failure opens an issue. No response times are promised.
+Dependabot proposes same-major updates once a quarter, as one grouped pull request per ecosystem against `updates` (releases at least 7 days old),
+and the maintainer merges it. Every Monday the full offline suite runs on `updates`; a
+failure opens an issue. No response times are promised.
 
 ## What a good change looks like
 

@@ -7,7 +7,7 @@
 
 export const OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1";
 
-export const MODEL = process.env.OPENROUTER_MODEL ?? "google/gemini-2.5-flash";
+export const MODEL = process.env.OPENROUTER_MODEL ?? "~google/gemini-flash-latest";
 
 export const TOKEN_BUDGET = Math.max(
   1,
