@@ -9,6 +9,15 @@ print-locked [`main`](https://github.com/andreibesleaga/agentic-ai-architectures
 
 ## Fixes after the 2026-07-22 changelog entry
 
+- **2026-12-08 — ch08 multi-agent-etl: the spreadsheet tool calls Firecrawl's v2 API.** Firecrawl's
+  v1 API ends on 10 December 2026 (HTTP 410 afterwards). `@kaibanjs/tools` 0.8.0, the newest
+  release, posts to `/v1/scrape`, so the tool would hand the agent "API request failed: Client
+  Error (410)" instead of the pricing table. `src/firecrawl-v2.ts` extends the package's tool and
+  posts the same request to `/v2/scrape`; the reply has the same shape. Checked live: both
+  addresses returned the same table for the sample spreadsheet, and the demo completed. The
+  hosted playground uses its own copy of the tool, so `playground_code.js` depends on a new
+  KaibanJS release. ch01 `enterprise-risk-auditor` needs no change: `@mendable/firecrawl-js`
+  4.54.0 calls v2.
 - **2026-12-06 — OpenRouter defaults are rolling aliases.** OpenRouter stopped serving
   `google/gemini-2.5-flash` and `google/gemini-2.5-pro` in December 2026, so live mode failed with
   a 404 in ch03, ch10, ch14 and ch16 for a reader who set only a key. Every OpenRouter default is

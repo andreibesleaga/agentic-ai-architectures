@@ -10,6 +10,7 @@ Chapter 8 (§8.6–§8.7) companion example for *Agentic AI Architectures: Multi
 
 ## Source
 - [src/index.ts](src/index.ts): the local CLI variant — agents, tasks, team, HITL gate
+- [src/firecrawl-v2.ts](src/firecrawl-v2.ts): the KaibanJS `Firecrawl` tool on Firecrawl's v2 API (v1 ended on 10 December 2026)
 - [playground_code.js](playground_code.js): the hosted `kaibanjs.com/#playground` variant
 
 ## Optional

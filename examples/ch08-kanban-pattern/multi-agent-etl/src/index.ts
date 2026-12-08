@@ -9,7 +9,10 @@ import { Agent, Task, Team } from 'kaibanjs';
 // path under Node. `createRequire` selects the CommonJS build explicitly, so the
 // choice no longer depends on how the TypeScript runner resolves the import.
 import { createRequire } from 'node:module';
-const { PdfSearch, Firecrawl } = createRequire(import.meta.url)('@kaibanjs/tools');
+const { PdfSearch } = createRequire(import.meta.url)('@kaibanjs/tools');
+// The package's `Firecrawl` tool (0.8.0) still calls Firecrawl's v1 API, retired
+// on 10 December 2026. `./firecrawl-v2.ts` is the same tool on the v2 address.
+import { Firecrawl } from './firecrawl-v2.js';
 import * as dotenv from 'dotenv';
 
 // Load environment variables from .env if present

@@ -7,6 +7,18 @@ unaffected except for the minimal deltas recorded in this changelog.
 
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/). Dates are ISO-8601.
 
+## [updates] — 2026-12-08
+
+### Fixed
+
+- ch08 `multi-agent-etl`: the spreadsheet tool calls Firecrawl's v2 API. Firecrawl's v1 API ends on
+  10 December 2026 (HTTP 410 afterwards), and `@kaibanjs/tools` 0.8.0, the newest release, still calls
+  v1. `src/firecrawl-v2.ts` is the same tool with the v2 address, and `src/index.ts` imports it. v2 takes
+  the same request and returns the same reply. `playground_code.js` is unchanged: the hosted playground
+  uses its own copy of the tool. No dependency moved. Recorded in `KNOWN-DIFFERENCES.md`.
+
+ch01 `enterprise-risk-auditor` already calls v2 through `@mendable/firecrawl-js` 4.54.0.
+
 ## [updates] — 2026-12-06
 
 ### Fixed
