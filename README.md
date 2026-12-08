@@ -3,6 +3,7 @@
 > **This branch (`main`) is the code exactly as printed in the book** (tag `v1.0.0-print`). It is frozen: its dependency versions are the printed ones and are not updated.
 > For the same examples with patched, current dependencies use the `updates` branch: `git clone -b updates https://github.com/andreibesleaga/agentic-ai-architectures.git`, or `git switch updates` in an existing clone.
 > **Live mode:** OpenRouter retired two model names the book prints, `google/gemini-2.5-flash` and `google/gemini-2.5-pro`, in December 2026. On this branch set `OPENROUTER_MODEL` (and its `_SMALL`, `_FRONTIER` and `_PRIMARY` variants) to a model OpenRouter serves, for example `'~google/gemini-flash-latest'`; the `updates` branch does this by default. Offline mode needs no model.
+> **Firecrawl:** Firecrawl's v1 API ends on 10 December 2026. The printed versions on this branch call it (`@mendable/firecrawl-js` 1.29.3 in ch01 `enterprise-risk-auditor`, `@kaibanjs/tools` 0.8.0 in ch08 `multi-agent-etl`), so the live Firecrawl call of those two examples fails here after that date; the `updates` branch calls the v2 API.
 > Found a difference from the book? Open an issue. Security: see [SECURITY.md](SECURITY.md).
 
 > **📘 This repository accompanies the Wiley book: [*Agentic AI Architectures*](https://agenticaiarchitectures.com) (2026).**
