@@ -68,7 +68,7 @@ A four-agent ETL pipeline orchestrated on KaibanJS: a PDF extractor, an XLS anal
 | Kanban state machine (§8.2) | KaibanJS' `TODO/DOING/BLOCKED/DONE` columns |
 | Agent / Task / Team (§8.1) | `new Agent(...) × 4` + `new Task(...) × N` + `new Team(...)` |
 | Human-in-the-Loop gate (§8.5) | Final HITL task before ERP-load step |
-| Tool integration (§8.3) | `PdfSearch` + `Firecrawl` from `@kaibanjs/tools` |
+| Tool integration (§8.3) | `PdfSearch` + `Firecrawl` from `@kaibanjs/tools` (the CLI variant takes `Firecrawl` from `src/firecrawl-v2.ts`, the same tool on Firecrawl's v2 API) |
 | Sample assets | `samples/batch_001.pdf`, `samples/historical_pricing.xlsx`, `samples/generate_samples.js` |
 
 ## 7. Summary

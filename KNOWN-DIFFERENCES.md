@@ -50,7 +50,10 @@ records the few places where that gap is worth knowing about, so nothing here lo
 - **Chapter 3** — on `updates` the sampler's model call asks for up to 4096 reply tokens (the book
   prints 1024), because a reasoning model can spend the smaller budget on thinking alone.
 - **Chapter 8** — on `updates` the extraction task names the invoice path and the script waits for
-  the workflow's final state after the automatic approval; see `UPDATES.md` (2026-12-06).
+  the workflow's final state after the automatic approval; see `UPDATES.md` (2026-12-06). The
+  book imports `Firecrawl` from `@kaibanjs/tools`; on `updates` `src/index.ts` imports it from
+  `src/firecrawl-v2.ts`, the same tool on Firecrawl's v2 address, because the v1 API ended on
+  10 December 2026; see `UPDATES.md` (2026-12-08).
 
 ## Ports in other languages
 
