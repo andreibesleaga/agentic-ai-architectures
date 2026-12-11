@@ -7,6 +7,20 @@ unaffected except for the minimal deltas recorded in this changelog.
 
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/). Dates are ISO-8601.
 
+## [updates] — 2026-12-11
+
+### Security
+
+- Same-major dependency updates; no example code changed. Dependabot's two grouped updates (bun: 7
+  packages in 9 projects; npm and pnpm: 28 packages in 11 projects) include `cross-spawn` 7.0.6 → 7.1.2.
+  In ch01 `customer-support` the `pnpm.overrides` entry for `next` follows the update (16.4.6 → 16.5.0).
+- Lock files only: ch01 `customer-support` drops its last `cross-spawn` 7.0.6 copy and moves `vite`
+  8.1.5 → 8.1.7; ch02 moves `vite` 8.1.5 → 8.1.7; ch09 `kaiban-distributed` and ch17
+  `AgenticMedicalImagingHelper` move `minimatch` 11.0.9 → 11.0.10.
+- Not changed, because the fixed version is outside the range the parent package asks for: `ws` 8.21.3
+  under `engine.io-client` 6.6.8 (ch09), and the OpenTelemetry packages pinned by
+  `@opentelemetry/sdk-node` 0.213.0 (ch09) and 0.203.0 (ch14). They move with a release of the parent.
+
 ## [updates] — 2026-12-08
 
 ### Fixed
