@@ -19,10 +19,10 @@
   "dependencies": {
     "@customer-support/contracts": "workspace:*",
     "@customer-support/entities": "workspace:*",
-    "@langchain/langgraph": "1.7.5",
-    "@langchain/openai": "1.8.4",
-    "@langchain/core": "1.4.2",
-    "@ai-sdk/provider": "4.0.39",
+    "@langchain/langgraph": "1.7.7",
+    "@langchain/openai": "1.8.6",
+    "@langchain/core": "1.5.2",
+    "@ai-sdk/provider": "4.0.40",
     "zod": "4.6.7"
   },
   "devDependencies": {
