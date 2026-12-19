@@ -96,6 +96,8 @@ _Last full verification: 2026-12-06 — all 19 runnable projects pass their offl
 excerpt of something larger (the Chapter 11 status envelope, exact-pinned dependency versions,
 trimmed infrastructure manifests) plus per-example scope notes — so none of them look like bugs.
 
+- [Failure modes](docs/FAILURE-MODES.md): what each example does when a call, an output or an input fails, and the test that shows it.
+
 ## Contributing & security
 
 `main` is print-locked — pull requests belong on the [`updates`](https://github.com/andreibesleaga/agentic-ai-architectures/tree/updates) branch. See [CONTRIBUTING.md](./CONTRIBUTING.md) for the branch policy and what a good change looks like.
