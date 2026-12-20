@@ -146,6 +146,22 @@ describe("RequestPipeline", () => {
     expect(request.max_tokens).toBe(4096);
   });
 
+  it("forwards and audits the capped text, not the text as received", async () => {
+    (policyEngine.roleMaxTokens as ReturnType<typeof vi.fn>).mockReturnValue(4096);
+    const request = makeRequest();
+
+    const result = await pipeline.process(makeTestClaims(), request, "{}");
+
+    expect(JSON.parse(result.forwardBody ?? "{}").max_tokens).toBe(4096);
+    expect(auditLogger.log).toHaveBeenCalledWith(expect.objectContaining({ action: "forwarded" }), result.forwardBody);
+  });
+
+  it("forwards the text as received when nothing is capped", async () => {
+    const result = await pipeline.process(makeTestClaims(), makeRequest(), "{}");
+
+    expect(result.forwardBody).toBe("{}");
+  });
+
   it("keeps a max_tokens that is already within the role limit", async () => {
     (policyEngine.roleMaxTokens as ReturnType<typeof vi.fn>).mockReturnValue(4096);
     const request = { ...makeRequest(), max_tokens: 100 };

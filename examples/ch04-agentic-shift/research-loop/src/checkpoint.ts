@@ -31,8 +31,8 @@ function ckPath(threadId: string): string {
 }
 
 export function loadCheckpoint(threadId: string): Checkpoint {
+  const path = ckPath(threadId); // checked before the disk is touched
   ensureDir();
-  const path = ckPath(threadId);
   if (existsSync(path)) {
     return JSON.parse(readFileSync(path, "utf8")) as Checkpoint;
   }
@@ -40,6 +40,7 @@ export function loadCheckpoint(threadId: string): Checkpoint {
 }
 
 export function saveCheckpoint(c: Checkpoint): void {
+  const path = ckPath(c.threadId); // checked before the disk is touched
   ensureDir();
-  writeFileSync(ckPath(c.threadId), JSON.stringify(c, null, 2));
+  writeFileSync(path, JSON.stringify(c, null, 2));
 }

@@ -106,13 +106,18 @@ export class RequestPipeline {
 
     // 4. All guards passed — the role's token limit always applies to the forwarded request.
     const roleLimit = this.policyEngine.roleMaxTokens(claims);
-    if (roleLimit !== undefined && (typeof body.max_tokens !== "number" || body.max_tokens > roleLimit)) {
+    const capped =
+      roleLimit !== undefined && (typeof body.max_tokens !== "number" || body.max_tokens > roleLimit);
+    if (capped) {
       body.max_tokens = roleLimit;
     }
+    // The text forwarded upstream and the text the audit log hashes are the same string.
+    const forwardBody = capped ? JSON.stringify(body) : rawBody;
     const result: PipelineResult = {
       action: "forwarded",
       statusCode: 200,
       violations: [],
+      forwardBody,
     };
     await this.auditLogger.log(
       {
@@ -122,7 +127,7 @@ export class RequestPipeline {
         tokenCount: body.max_tokens,
         policyViolations: [],
       },
-      rawBody,
+      forwardBody,
     );
     return result;
   }

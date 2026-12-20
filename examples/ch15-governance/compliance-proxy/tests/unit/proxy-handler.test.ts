@@ -146,17 +146,20 @@ describe("ProxyHandler", () => {
     expect(circuitBreaker.recordFailure).toHaveBeenCalledOnce();
   });
 
-  it("refuses an upstream response whose declared length is over the cap", async () => {
+  it("refuses an upstream response whose declared length is over the cap, and releases its body", async () => {
+    const cancel = vi.fn().mockResolvedValue(undefined);
     global.fetch = vi.fn().mockResolvedValue({
       ok: true,
       status: 200,
       headers: new Headers({ "content-type": "application/json", "content-length": "2000000" }),
+      body: { cancel },
       text: async () => "{}",
-    } as Response);
+    } as unknown as Response);
 
     const handler = new ProxyHandler(makeConfig(), circuitBreaker, true);
 
     await expect(handler.forward('{"model":"gpt-4o"}', "gpt-4o")).rejects.toThrow("Upstream response too large");
+    expect(cancel).toHaveBeenCalledOnce();
     expect(circuitBreaker.recordFailure).toHaveBeenCalledOnce();
   });
 

@@ -134,9 +134,8 @@ export async function buildServer(deps: ServerDeps): Promise<FastifyInstance> {
         });
       }
 
-      // Forward to upstream
-      // The pipeline may have set max_tokens to the role limit, so forward the body as it is now.
-      const upstream = await proxyHandler.forward(JSON.stringify(body), body.model);
+      // Forward to upstream: the text the audit log hashed, which may carry the role's max_tokens.
+      const upstream = await proxyHandler.forward(result.forwardBody ?? rawBody, body.model);
 
       // Set EU AI Act transparency headers
       for (const [key, value] of Object.entries(upstream.headers)) {

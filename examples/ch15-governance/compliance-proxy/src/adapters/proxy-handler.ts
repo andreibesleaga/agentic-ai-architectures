@@ -23,6 +23,7 @@ async function readCappedText(response: Response): Promise<string> {
   const tooLarge = () => new BadGatewayError("Upstream response too large");
 
   if (Number(response.headers.get("content-length") ?? 0) > MAX_UPSTREAM_BYTES) {
+    await response.body?.cancel(); // release the connection; the body is never read
     throw tooLarge();
   }
   if (!response.body) {
