@@ -17,6 +17,8 @@ spec:
       containers:
         - name: gateway
           image: kaiban-distributed:latest
+          securityContext:
+            allowPrivilegeEscalation: false
           imagePullPolicy: IfNotPresent # Ensure image is built locally or pushed
           ports:
             - containerPort: 3000

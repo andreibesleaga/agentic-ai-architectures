@@ -1,6 +1,8 @@
 FROM node:22-alpine AS base
 
 # Install pnpm
+# The corepack cache sits outside /root so the non-root user at the end can use it.
+ENV COREPACK_HOME=/opt/corepack
 RUN corepack enable && corepack prepare pnpm@latest --activate
 
 WORKDIR /app
@@ -45,5 +47,10 @@ ENV PORT=3000
 ENV HOSTNAME="0.0.0.0"
 
 EXPOSE 3000
+
+# Run as the unprivileged "node" user that the base image provides.
+# Only the folders the app writes to are handed over; the code and dependencies stay root-owned.
+RUN chown -R node:node /app/data /app/apps/web/.next /opt/corepack
+USER node
 
 CMD ["pnpm", "--filter", "web", "start"]

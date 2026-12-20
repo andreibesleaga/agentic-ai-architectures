@@ -113,3 +113,7 @@ If you cite this work, please cite the book — [CITATION.cff](./CITATION.cff) h
 ## License
 
 MIT — see [LICENSE](./LICENSE). Two sub-projects are GPL-3.0 and ship their own LICENSE, which governs the code in their folder: `examples/ch09-distributed-actor-model/kaiban-distributed/` and `examples/ch17-ethics-alignment-sustainability/AgenticMedicalImagingHelper/`.
+
+## Using these examples beyond learning
+
+These examples are teaching code for the book, not a product. Whoever deploys one becomes its provider or deployer under the EU AI Act. Article 50 (in force since 2 August 2026) means telling people they are talking to an AI system and marking generated content. Article 4 is AI literacy. Use no real personal data (GDPR). The security notes are in [SECURITY.md](./SECURITY.md) and the failure behaviours in [docs/FAILURE-MODES.md](./docs/FAILURE-MODES.md). This is not legal advice.

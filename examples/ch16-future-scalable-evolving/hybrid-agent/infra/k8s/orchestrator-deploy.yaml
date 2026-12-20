@@ -24,6 +24,8 @@ spec:
       containers:
         - name: orchestrator
           image: hybrid-agent:e2e
+          securityContext:
+            allowPrivilegeEscalation: false
           imagePullPolicy: IfNotPresent
           # In a real deployment, the goal arrives over an A2A or HTTP channel.
           # Here we just sleep forever so the pod stays Ready for inspection.

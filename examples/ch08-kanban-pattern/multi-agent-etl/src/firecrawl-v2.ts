@@ -35,7 +35,9 @@ export class Firecrawl extends KaibanFirecrawl {
             const reply = await response.json();
             return reply?.data?.[this.format] || 'The API returned an empty response.';
         } catch (error) {
-            return `An unexpected error occurred: ${error instanceof Error ? error.message : String(error)}`;
+            // The detail stays in the local log; the agent (and the model) only see a fixed message.
+            console.error('Firecrawl request failed:', error);
+            return 'An unexpected error occurred.';
         }
     }
 }

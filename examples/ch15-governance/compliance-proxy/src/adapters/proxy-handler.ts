@@ -16,6 +16,37 @@ class BadGatewayError extends Error {
   }
 }
 
+const MAX_UPSTREAM_BYTES = 1_048_576; // 1 MiB: far above a chat completion, far below a memory problem.
+
+/** Reads the upstream body as text, refusing to hold more than MAX_UPSTREAM_BYTES. */
+async function readCappedText(response: Response): Promise<string> {
+  const tooLarge = () => new BadGatewayError("Upstream response too large");
+
+  if (Number(response.headers.get("content-length") ?? 0) > MAX_UPSTREAM_BYTES) {
+    throw tooLarge();
+  }
+  if (!response.body) {
+    const text = await response.text();
+    if (Buffer.byteLength(text) > MAX_UPSTREAM_BYTES) throw tooLarge();
+    return text;
+  }
+
+  const reader = response.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    size += value.length;
+    if (size > MAX_UPSTREAM_BYTES) {
+      await reader.cancel();
+      throw tooLarge();
+    }
+    chunks.push(value);
+  }
+  return Buffer.concat(chunks).toString("utf8");
+}
+
 function isJsonContentType(contentType: string): boolean {
   return /(^|\s|;)(application\/json|[\w.+-]+\/[\w.+-]+\+json)(;|$)/i.test(contentType);
 }
@@ -84,7 +115,7 @@ export class ProxyHandler {
       });
 
       const contentType = response.headers.get("content-type")?.toLowerCase() ?? "";
-      const rawResponseBody = await response.text();
+      const rawResponseBody = await readCappedText(response);
       const responseBody = this.parseUpstreamBody(response.status, response.ok, contentType, rawResponseBody);
 
       if (response.ok) {

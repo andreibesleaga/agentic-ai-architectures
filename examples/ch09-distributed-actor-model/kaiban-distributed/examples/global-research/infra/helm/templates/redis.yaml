@@ -21,6 +21,8 @@ spec:
       containers:
       - name: redis
         image: "{{ .Values.redis.image.repository }}:{{ .Values.redis.image.tag }}"
+        securityContext:
+          allowPrivilegeEscalation: false
         ports:
         - containerPort: 6379
         livenessProbe:

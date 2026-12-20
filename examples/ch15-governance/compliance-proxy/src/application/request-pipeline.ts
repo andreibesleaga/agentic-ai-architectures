@@ -104,7 +104,11 @@ export class RequestPipeline {
       return result;
     }
 
-    // 4. All guards passed — request should be forwarded
+    // 4. All guards passed — the role's token limit always applies to the forwarded request.
+    const roleLimit = this.policyEngine.roleMaxTokens(claims);
+    if (roleLimit !== undefined && (typeof body.max_tokens !== "number" || body.max_tokens > roleLimit)) {
+      body.max_tokens = roleLimit;
+    }
     const result: PipelineResult = {
       action: "forwarded",
       statusCode: 200,

@@ -20,7 +20,13 @@ function ensureDir() {
   mkdirSync(checkpointDir(), { recursive: true });
 }
 
+// The thread id becomes part of a file name, so only a plain id is allowed (no "..", no "/").
+const THREAD_ID_PATTERN = /^[A-Za-z0-9_-]{1,64}$/;
+
 function ckPath(threadId: string): string {
+  if (!THREAD_ID_PATTERN.test(threadId)) {
+    throw new Error("Invalid thread id: use 1 to 64 letters, digits, underscores or hyphens");
+  }
   return join(checkpointDir(), `${threadId}.json`);
 }
 

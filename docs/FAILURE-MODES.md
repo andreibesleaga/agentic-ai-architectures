@@ -77,7 +77,7 @@ The first two rows are services that answer 429 to their callers. No example rea
 
 | Example | What the code does | Test |
 | --- | --- | --- |
-| `examples/ch08-kanban-pattern/multi-agent-etl` | The Firecrawl tool catches a failed `fetch` (60 s timeout) and returns the text "An unexpected error occurred: ..." to the agent instead of throwing. | `examples/ch08-kanban-pattern/multi-agent-etl/tests/firecrawl-v2.test.ts` › "returns a message instead of throwing when the network fails" |
+| `examples/ch08-kanban-pattern/multi-agent-etl` | The Firecrawl tool catches a failed `fetch` (60 s timeout) and returns the fixed text "An unexpected error occurred." to the agent instead of throwing. The error detail goes to the local log only. | `examples/ch08-kanban-pattern/multi-agent-etl/tests/firecrawl-v2.test.ts` › "returns a message instead of throwing when the network fails" |
 | `examples/ch08-kanban-pattern/multi-agent-etl` | A non-OK Firecrawl status becomes a message: "Server Error" for 500 and above, "Client Error" below that, with the status code. | `examples/ch08-kanban-pattern/multi-agent-etl/tests/firecrawl-v2.test.ts` › "reports a provider failure as a server error" |
 | `examples/ch07-reasoning-decision-patterns/validation-reasoning-loop` | When a step's tool throws, the loop stops, returns the results so far, and writes a failure reflection with the step id and error into the experience buffer. | `examples/ch07-reasoning-decision-patterns/validation-reasoning-loop/src/loop.test.ts` › "(d) rejections + reflections persist into the Ch6 Experience Buffer" |
 | `examples/ch15-governance/compliance-proxy` | A non-success upstream status is passed on with its status code, and the circuit breaker records a failure. | `examples/ch15-governance/compliance-proxy/tests/unit/proxy-handler.test.ts` › "records failure for non-success upstream responses" |
@@ -152,10 +152,40 @@ The three examples below can run against a free local model through Ollama, by s
 
 ## Not covered by a test
 
-- Model call fails or times out: `ch14` observable-agent lets a failed model call throw to the caller, with no catch and no test. `ch04` research-loop does the same, and the fault-injection tests now show it. `ch13` personal-agent returns `llm_error` when the model call throws, but no test triggers that branch.
+- Model call fails or times out: `ch14` observable-agent lets a failed model call throw to the caller, with no catch and no test. `ch04` research-loop does the same, and the fault-injection tests now show it. `ch13` personal-agent returns `llm_error` with a fixed message when the model call throws (one test checks that the provider's error text is not passed on), but no test covers a retry or a timeout.
 - Rate limit and retry: no example reads a 429 (or `Retry-After`) from a model provider and retries on it. The fault-injection tests show `ch04` research-loop passing the 429 to its caller and `ch07` validation-reasoning-loop switching to its scripted plan. The other 429 rows are services limiting their own callers.
 - Malformed or truncated model output: no example checks for a reply cut off at the token limit (`max_tokens` stop reason). The fault-injection tests show `ch04` research-loop returning the cut-off text as its answer and `ch07` validation-reasoning-loop failing to parse it and falling back. The proxy's branch for an upstream body that claims to be JSON but is not parseable has no test.
 - Tool or external service fails, `ch01` enterprise-risk-auditor: `gatherIntelligence` falls back to offline data when a live Firecrawl or Tavily call fails, but the tests cover only the keyless path and the success path.
 - Tool or external service fails, `ch01` customer-support: the MCP client gateway's retry-after-failed-connect is checked in `mcp-client-gateway.test.ts` only against a copy of the pattern written inside the test, not the gateway code.
 - Crash and resume: a corrupt or half-written checkpoint file is not handled. `loadCheckpoint` calls `JSON.parse` directly, and no test covers a damaged file. A crash between a model call and the next save loses that step, and no test shows it.
 - Unsafe input or action refused: the path containment of the `ch13` file tool is done by the MCP filesystem server and is not tested offline. The row above uses a fake file system that throws.
+
+## What the tests show
+
+We injected eight kinds of model failure into two examples, 50 seeded runs each: call errors, timeouts, rate limits, cut-off replies, invalid JSON, the wrong shape, empty replies and noisy replies. The measurements are in [results/2026-12-19.md](../results/2026-12-19.md).
+
+- **A deterministic gate around the model is what makes an agent robust.** The validation reasoning loop checks every reply against a schema and falls back to a known plan. It finished 50 of 50 runs under every fault (the same pattern holds in the TypeScript, Python and PHP companions). The price is one extra model call when a reply is rejected: 2.00 calls per run under a fault, against 1.00 without one.
+- **A bare loop that trusts the model is the weak point.** Under 30 % mixed faults the research loop finished 38 of 50 runs (the Python and PHP companions: 39 and 31). A failed call, a timeout or a 429 reached the caller as an error in all 50 runs, and invalid JSON, a wrong shape or an empty reply gave no answer in any run.
+- **"Finished" is not "correct".** Cut-off and noisy replies were returned as answers in 50 of 50 runs, because the loop does not check why the model stopped.
+- **No example retries a rate limit.** Retry with backoff belongs in production code.
+
+The full list, with a test for each behaviour, is in the tables above.
+
+## With a small local model
+
+We ran three examples against a free 4-billion-parameter model (`gemma3:4b`) on a laptop. The details are in [results/local-model-2026-12-19.md](../results/local-model-2026-12-19.md).
+
+- Where the code validates the model's reply and asks again, the run recovered: the patterns sampler fed a reply that failed the schema back to the model and carried on.
+- Where a bad reply was not caught, the run crashed: the last demo of the patterns sampler stopped with exit 1 when the model named a handoff target that does not exist.
+- In the blackboard archetype one specialist claimed every ticket, in all four rounds.
+- The hybrid agent planned and acted correctly in 12 seconds.
+
+Small local models are fine for learning and testing, at no cost. The same gates that protect against a large model's failures matter more with a small one.
+
+## Limits of these tests
+
+- The faults are simulated with seeded stubs at the model boundary: 8 kinds, 2 examples, 50 runs each.
+- The local-model runs are single samples of one small model on one laptop.
+- Not tested: load, concurrency, real provider latency and cost, network partitions, or adversarial prompt-injection campaigns beyond the existing guardrail tests.
+
+These are teaching examples, not production systems. The tests show behaviour; they do not certify it.

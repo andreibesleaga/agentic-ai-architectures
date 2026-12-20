@@ -89,6 +89,10 @@ When the native HTTPS listener is on, the encryption-posture validator treats in
 | Agentic Drift brake | Local `403`/`503` before any upstream call |
 | Encryption controls | HTTPS upstream + ingress + at-rest attestation |
 
+The hash chain is unkeyed: it shows edits only if the latest hash is also stored somewhere else; it supports, but does not by itself meet, Article 12 record-keeping.
+
+When a request sets no `max_tokens`, the proxy sets it to the role's limit before forwarding.
+
 ## Project structure
 
 ```

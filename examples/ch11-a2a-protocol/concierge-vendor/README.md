@@ -6,6 +6,8 @@ Ch11 §11.8 hands-on, ported to the Node standard library. The book's snippets u
 `crypto.randomUUID()`. The four A2A v1.0 primitives (Agent Card, Task, Message,
 Artifact) are visible directly on the wire.
 
+A real deployment must tell users they are talking to an AI system (EU AI Act Article 50(1)).
+
 ## Product design
 
 See [`docs/PRODUCT.md`](./docs/PRODUCT.md) for the unified PRD / SPEC / user stories / architecture for **concierge-vendor**.

@@ -70,6 +70,10 @@ export class YamlPolicyEngine implements IPolicyEngine {
     return { allowed: violations.length === 0, violations };
   }
 
+  roleMaxTokens(claims: JwtClaims): number | undefined {
+    return this.resolveRole(claims.roles)?.max_tokens;
+  }
+
   getPolicy(): PolicyFile {
     return this.policy;
   }

@@ -17,6 +17,8 @@ spec:
       containers:
         - name: mcp
           image: hybrid-agent-mcp:e2e
+          securityContext:
+            allowPrivilegeEscalation: false
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080

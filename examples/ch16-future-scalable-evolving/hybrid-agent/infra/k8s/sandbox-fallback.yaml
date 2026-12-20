@@ -22,6 +22,8 @@ spec:
       containers:
         - name: sandbox
           image: alpine:3.20
+          securityContext:
+            allowPrivilegeEscalation: false
           command: ["sh", "-c", "while sleep 3600; do :; done"]
           resources:
             requests:

@@ -309,3 +309,29 @@ describe("§13.10.1 acceptance criteria", () => {
     console.log("  ✓ (e) iteration budget halts the loop with budget_exceeded");
   });
 });
+
+describe("model call failure", () => {
+  test("the reply carries a fixed message, not the provider's error text", async () => {
+    const llm = makeLlm(() => {
+      throw new Error("401 invalid x-api-key sk-ant-SECRET at https://internal.example/v1");
+    });
+    const fs = makeFs({});
+    const pairing = makePairing(true);
+    const original = console.error;
+    console.error = () => {}; // the detail goes to the local log; keep the test output quiet
+
+    let result;
+    try {
+      result = await run(msg(), { llm, fs, pairing });
+    } finally {
+      console.error = original;
+    }
+
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.reason).toBe("llm_error");
+      expect(result.detail).toBe("The model call failed. Please try again later.");
+      expect(result.detail).not.toContain("SECRET");
+    }
+  });
+});

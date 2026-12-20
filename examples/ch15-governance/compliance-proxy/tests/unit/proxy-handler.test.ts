@@ -145,4 +145,48 @@ describe("ProxyHandler", () => {
     });
     expect(circuitBreaker.recordFailure).toHaveBeenCalledOnce();
   });
+
+  it("refuses an upstream response whose declared length is over the cap", async () => {
+    global.fetch = vi.fn().mockResolvedValue({
+      ok: true,
+      status: 200,
+      headers: new Headers({ "content-type": "application/json", "content-length": "2000000" }),
+      text: async () => "{}",
+    } as Response);
+
+    const handler = new ProxyHandler(makeConfig(), circuitBreaker, true);
+
+    await expect(handler.forward('{"model":"gpt-4o"}', "gpt-4o")).rejects.toThrow("Upstream response too large");
+    expect(circuitBreaker.recordFailure).toHaveBeenCalledOnce();
+  });
+
+  it("stops reading an upstream stream once it passes the cap", async () => {
+    const chunk = new Uint8Array(600_000).fill(97);
+    let reads = 0;
+    const body = new ReadableStream<Uint8Array>({
+      pull(controller) {
+        reads += 1;
+        controller.enqueue(chunk); // never ends by itself
+      },
+    });
+    global.fetch = vi.fn().mockResolvedValue(
+      new Response(body, { status: 200, headers: { "content-type": "application/json" } }),
+    );
+
+    const handler = new ProxyHandler(makeConfig(), circuitBreaker, true);
+
+    await expect(handler.forward('{"model":"gpt-4o"}', "gpt-4o")).rejects.toThrow("Upstream response too large");
+    expect(reads).toBeLessThan(5);
+  });
+
+  it("reads an upstream stream that is within the cap", async () => {
+    global.fetch = vi.fn().mockResolvedValue(
+      new Response(JSON.stringify({ ok: true }), { status: 200, headers: { "content-type": "application/json" } }),
+    );
+
+    const handler = new ProxyHandler(makeConfig(), circuitBreaker, true);
+    const response = await handler.forward('{"model":"gpt-4o"}', "gpt-4o");
+
+    expect(response.body).toEqual({ ok: true });
+  });
 });

@@ -24,6 +24,8 @@ spec:
       containers:
       - name: searcher
         image: kaiban-distributed:latest
+        securityContext:
+          allowPrivilegeEscalation: false
         imagePullPolicy: IfNotPresent
         command: ["node", "dist/examples/global-research/searcher-node.js"]
         envFrom:
@@ -94,6 +96,8 @@ spec:
       containers:
       - name: writer
         image: kaiban-distributed:latest
+        securityContext:
+          allowPrivilegeEscalation: false
         imagePullPolicy: IfNotPresent
         command: ["node", "dist/examples/global-research/writer-node.js"]
         envFrom:
@@ -144,6 +148,8 @@ spec:
       containers:
       - name: reviewer
         image: kaiban-distributed:latest
+        securityContext:
+          allowPrivilegeEscalation: false
         imagePullPolicy: IfNotPresent
         command: ["node", "dist/examples/global-research/reviewer-node.js"]
         envFrom:
@@ -194,6 +200,8 @@ spec:
       containers:
       - name: editor
         image: kaiban-distributed:latest
+        securityContext:
+          allowPrivilegeEscalation: false
         imagePullPolicy: IfNotPresent
         command: ["node", "dist/examples/global-research/editor-node.js"]
         envFrom:

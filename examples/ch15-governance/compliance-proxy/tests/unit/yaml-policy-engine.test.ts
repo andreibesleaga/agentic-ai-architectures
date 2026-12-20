@@ -24,6 +24,12 @@ describe("YamlPolicyEngine", () => {
     expect(result.violations).toHaveLength(0);
   });
 
+  it("reports the role's token limit, or none for an unknown role", () => {
+    expect(engine.roleMaxTokens(makeTestClaims({ roles: ["researcher"] }))).toBe(4096);
+    expect(engine.roleMaxTokens(makeTestClaims({ roles: ["writer"] }))).toBe(2048);
+    expect(engine.roleMaxTokens(makeTestClaims({ roles: ["nobody"] }))).toBeUndefined();
+  });
+
   it("rejects model not in role allowlist", () => {
     const claims = makeTestClaims({ roles: ["writer"] });
     const result = engine.evaluate(claims, makeRequest({ model: "gpt-4o" }));

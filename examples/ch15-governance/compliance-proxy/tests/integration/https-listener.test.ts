@@ -33,6 +33,9 @@ class AllowAllPolicyEngine implements IPolicyEngine {
   evaluate(_claims: JwtClaims, _request: ChatCompletionRequest): PolicyResult {
     return { allowed: true, violations: [] };
   }
+  roleMaxTokens(_claims: JwtClaims): number | undefined {
+    return undefined;
+  }
 }
 
 class NoopAuditLogger implements IAuditLogger {

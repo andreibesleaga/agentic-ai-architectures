@@ -104,3 +104,20 @@ describe("saveCheckpoint", () => {
     }
   });
 });
+
+// ── thread id check ───────────────────────────────────────────────────────────
+
+describe("thread id", () => {
+  it.each(["../escape", "a/b", "a.b", "", "x".repeat(65), "with space"])(
+    "rejects %j before any file is touched",
+    (id) => {
+      expect(() => loadCheckpoint(id)).toThrow("Invalid thread id");
+      expect(() => saveCheckpoint({ threadId: id, messages: [], iter: 0 })).toThrow("Invalid thread id");
+    },
+  );
+
+  it("accepts a UUID and a 64-character id", () => {
+    expect(() => loadCheckpoint("123e4567-e89b-12d3-a456-426614174000")).not.toThrow();
+    expect(() => loadCheckpoint("a".repeat(64))).not.toThrow();
+  });
+});
