@@ -151,8 +151,14 @@ export async function run(
           }),
       );
     } catch (err) {
-      const detail = err instanceof Error ? err.message : String(err);
-      return { ok: false, reason: "llm_error", detail, trace: telemetry.trace() };
+      // The provider's message can carry internal detail: keep it in the local log, not the reply.
+      console.error("llm.call failed:", err);
+      return {
+        ok: false,
+        reason: "llm_error",
+        detail: "The model call failed. Please try again later.",
+        trace: telemetry.trace(),
+      };
     }
 
     budget.charge(response.usage);

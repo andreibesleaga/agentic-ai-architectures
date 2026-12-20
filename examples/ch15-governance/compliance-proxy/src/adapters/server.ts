@@ -134,8 +134,8 @@ export async function buildServer(deps: ServerDeps): Promise<FastifyInstance> {
         });
       }
 
-      // Forward to upstream
-      const upstream = await proxyHandler.forward(rawBody, body.model);
+      // Forward to upstream: the text the audit log hashed, which may carry the role's max_tokens.
+      const upstream = await proxyHandler.forward(result.forwardBody ?? rawBody, body.model);
 
       // Set EU AI Act transparency headers
       for (const [key, value] of Object.entries(upstream.headers)) {

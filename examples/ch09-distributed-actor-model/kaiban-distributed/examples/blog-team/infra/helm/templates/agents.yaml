@@ -21,6 +21,8 @@ spec:
       containers:
       - name: {{ $agentName }}
         image: "{{ $.Values.image.repository }}:{{ $.Values.image.tag | default $.Chart.AppVersion }}"
+        securityContext:
+          allowPrivilegeEscalation: false
         imagePullPolicy: {{ $.Values.image.pullPolicy }}
         command: ["node", "dist/examples/blog-team/{{ $agentName }}-node.js"]
         envFrom:

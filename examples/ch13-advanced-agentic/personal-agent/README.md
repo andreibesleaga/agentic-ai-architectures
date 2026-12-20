@@ -2,6 +2,8 @@
 
 Notes for Chapter 13 of *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript*.
 
+A real deployment must tell users they are talking to an AI system (EU AI Act Article 50(1)).
+
 The simplest agent that exhibits every primitive in the book chapter:
 
 - Local orchestrator on **Bun** (Node-compatible).

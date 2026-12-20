@@ -19,6 +19,8 @@ spec:
       containers:
       - name: writer
         image: kaiban-distributed:latest
+        securityContext:
+          allowPrivilegeEscalation: false
         imagePullPolicy: IfNotPresent
         command: ["node", "dist/examples/global-research/writer-node.js"]
         envFrom:

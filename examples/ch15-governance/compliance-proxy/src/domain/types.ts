@@ -60,6 +60,8 @@ export interface PipelineResult {
   reason?: string;
   violations: string[];
   upstreamResponse?: unknown;
+  /** The text to send upstream when forwarded; the forwarded audit record hashes this same text. */
+  forwardBody?: string;
 }
 
 /** PII detection result. */

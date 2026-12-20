@@ -2,7 +2,7 @@
 // No SDK, no framework. node:http + crypto.randomUUID() only.
 
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
-import { randomUUID } from "node:crypto";
+import { randomUUID, timingSafeEqual } from "node:crypto";
 import { summarizeInventory } from "./llm.js";
 import type {
   AgentCard,
@@ -51,10 +51,30 @@ async function runInventoryExecutor(message: Message): Promise<Artifact> {
   };
 }
 
+const MAX_BODY_BYTES = 1_048_576; // 1 MiB: a JSON-RPC request is small.
+
+class BodyTooLargeError extends Error {}
+
+// Reads the request body, but never buffers more than MAX_BODY_BYTES. A declared
+// Content-Length over the cap is refused before any byte is read.
 function readBody(req: IncomingMessage): Promise<string> {
   return new Promise((resolve, reject) => {
+    const declared = Number(req.headers["content-length"] ?? 0);
     const chunks: Buffer[] = [];
-    req.on("data", (c: Buffer) => chunks.push(c));
+    let size = 0;
+    let tooLarge = declared > MAX_BODY_BYTES;
+    if (tooLarge) reject(new BodyTooLargeError());
+    req.on("data", (c: Buffer) => {
+      if (tooLarge) return; // discard: nothing past the cap is kept
+      size += c.length;
+      if (size > MAX_BODY_BYTES) {
+        tooLarge = true;
+        chunks.length = 0;
+        reject(new BodyTooLargeError());
+        return;
+      }
+      chunks.push(c);
+    });
     req.on("end", () => resolve(Buffer.concat(chunks).toString("utf8")));
     req.on("error", reject);
   });
@@ -69,11 +89,18 @@ function writeSseEvent(res: ServerResponse, event: StreamEvent): void {
   res.write(`data: ${JSON.stringify(event)}\n\n`);
 }
 
+// Constant-time comparison; lengths are compared first because timingSafeEqual needs equal lengths.
+function tokenMatches(given: string, expected: string): boolean {
+  const a = Buffer.from(given);
+  const b = Buffer.from(expected);
+  return a.length === b.length && timingSafeEqual(a, b);
+}
+
 function authorized(req: IncomingMessage, expectedToken: string): boolean {
   const header = req.headers["authorization"];
   if (typeof header !== "string") return false;
   const [scheme, token] = header.split(" ");
-  return scheme === "Bearer" && token === expectedToken;
+  return scheme === "Bearer" && token !== undefined && tokenMatches(token, expectedToken);
 }
 
 export interface VendorOptions {
@@ -108,7 +135,15 @@ export function startVendor(opts: VendorOptions): Promise<VendorHandle> {
           sendJson(res, 401, { error: "unauthorized" });
           return;
         }
-        const raw = await readBody(req);
+        let raw: string;
+        try {
+          raw = await readBody(req);
+        } catch (err) {
+          if (!(err instanceof BodyTooLargeError)) throw err;
+          res.setHeader("connection", "close");
+          sendJson(res, 413, { error: "payload too large" });
+          return;
+        }
         let rpc: JsonRpcRequest;
         try {
           rpc = JSON.parse(raw) as JsonRpcRequest;
@@ -154,8 +189,8 @@ export function startVendor(opts: VendorOptions): Promise<VendorHandle> {
       res.writeHead(404);
       res.end();
     } catch (err) {
-      const message = err instanceof Error ? err.message : "internal error";
-      sendJson(res, 500, { error: message });
+      console.error("Vendor request failed:", err); // detail stays in the local log
+      sendJson(res, 500, { error: "internal error" });
     }
   });
 

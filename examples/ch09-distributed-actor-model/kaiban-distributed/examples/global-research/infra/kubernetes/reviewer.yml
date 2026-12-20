@@ -19,6 +19,8 @@ spec:
       containers:
       - name: reviewer
         image: kaiban-distributed:latest
+        securityContext:
+          allowPrivilegeEscalation: false
         imagePullPolicy: IfNotPresent
         command: ["node", "dist/examples/global-research/reviewer-node.js"]
         envFrom:

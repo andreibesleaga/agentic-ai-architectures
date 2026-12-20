@@ -20,6 +20,8 @@ spec:
       containers:
       - name: gateway
         image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
+        securityContext:
+          allowPrivilegeEscalation: false
         imagePullPolicy: {{ .Values.image.pullPolicy }}
         ports:
         - containerPort: {{ .Values.gateway.port }}

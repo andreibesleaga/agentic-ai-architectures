@@ -76,9 +76,12 @@ describe('Firecrawl tool on the v2 API', () => {
 
   test('returns a message instead of throwing when the network fails', async () => {
     stubFetch(new Error('network unreachable'));
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
 
     const result = await new Firecrawl({ apiKey: 'fc-test' })._call({ url: 'https://example.com' });
 
-    expect(result).toBe('An unexpected error occurred: network unreachable');
+    expect(result).toBe('An unexpected error occurred.'); // the error text is not echoed to the agent
+    expect(log).toHaveBeenCalled(); // it goes to the local log only
+    log.mockRestore();
   });
 });

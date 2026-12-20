@@ -2,6 +2,8 @@
 
 Chapter 1 reference implementation — an orchestration demo that shows how LangGraph.js, CopilotKit, and MCP work together in one TypeScript monorepo. A supervisor agent triages user inquiries and routes them to four specialised domain workers, each built with TypeScript functions to demonstrate predictability and robust typed contracts.
 
+A real deployment must tell users they are talking to an AI system (EU AI Act Article 50(1)).
+
 ## Product design
 
 See [`docs/PRODUCT.md`](./docs/PRODUCT.md) for the unified PRD / SPEC / user stories / architecture for **customer-support**.

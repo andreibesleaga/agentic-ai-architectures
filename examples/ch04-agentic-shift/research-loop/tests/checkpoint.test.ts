@@ -6,7 +6,7 @@
  * each test operate in its own isolated tmp directory.
  */
 
-import { mkdtempSync, rmSync, readFileSync } from "node:fs";
+import { existsSync, mkdtempSync, rmSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
@@ -102,5 +102,25 @@ describe("saveCheckpoint", () => {
       saveCheckpoint({ threadId: `iter-${iter}`, messages: [], iter });
       expect(loadCheckpoint(`iter-${iter}`).iter).toBe(iter);
     }
+  });
+});
+
+// ── thread id check ───────────────────────────────────────────────────────────
+
+describe("thread id", () => {
+  it.each(["../escape", "a/b", "a.b", "", "x".repeat(65), "with space"])(
+    "rejects %j before any file is touched",
+    (id) => {
+      const dir = join(tmpDir, "checkpoints");
+      process.env.CHECKPOINT_DIR = dir;
+      expect(() => loadCheckpoint(id)).toThrow("Invalid thread id");
+      expect(() => saveCheckpoint({ threadId: id, messages: [], iter: 0 })).toThrow("Invalid thread id");
+      expect(existsSync(dir)).toBe(false); // not even the directory is created
+    },
+  );
+
+  it("accepts a UUID and a 64-character id", () => {
+    expect(() => loadCheckpoint("123e4567-e89b-12d3-a456-426614174000")).not.toThrow();
+    expect(() => loadCheckpoint("a".repeat(64))).not.toThrow();
   });
 });

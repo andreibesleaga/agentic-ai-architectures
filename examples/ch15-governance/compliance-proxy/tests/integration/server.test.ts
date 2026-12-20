@@ -146,6 +146,30 @@ describe("Integration: Compliance Proxy Server", () => {
     expect(body.choices[0].message.content).toBe("Hello from mock!");
   });
 
+  it("forwards the role's token limit when the request sets no max_tokens", async () => {
+    let forwarded: { max_tokens?: number } = {};
+    upstreamResponder = (req, res) => {
+      let raw = "";
+      req.on("data", (c: Buffer) => (raw += c.toString("utf8")));
+      req.on("end", () => {
+        forwarded = JSON.parse(raw);
+        res.writeHead(200, { "Content-Type": "application/json" });
+        res.end(JSON.stringify({ choices: [] }));
+      });
+    };
+    const token = signJwt(makeTestClaims({ roles: ["researcher"] }));
+
+    const response = await app.inject({
+      method: "POST",
+      url: "/v1/chat/completions",
+      headers: { authorization: `Bearer ${token}` },
+      payload: { model: "gpt-4o", messages: [{ role: "user", content: "Hello" }] },
+    });
+
+    expect(response.statusCode).toBe(200);
+    expect(forwarded.max_tokens).toBe(4096); // researcher limit in tests/fixtures/policies.yml
+  });
+
   it("includes EU AI Act transparency headers", async () => {
     const claims = makeTestClaims({ roles: ["researcher"] });
     const token = signJwt(claims);
