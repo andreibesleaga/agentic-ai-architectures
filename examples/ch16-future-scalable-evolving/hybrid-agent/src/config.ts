@@ -7,6 +7,22 @@
 
 export const OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1";
 
+const LOOPBACK_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
+
+/**
+ * The address the client talks to: `OPENROUTER_BASE_URL` when set, else OpenRouter.
+ * The API key goes with every request, so only https is accepted, or plain http
+ * to this machine (a local model server such as Ollama).
+ */
+export function openRouterBaseUrl(): string {
+  const url = process.env.OPENROUTER_BASE_URL ?? OPENROUTER_BASE_URL;
+  const { protocol, hostname } = new URL(url);
+  if (protocol === "https:" || (protocol === "http:" && LOOPBACK_HOSTS.has(hostname))) {
+    return url;
+  }
+  throw new Error("OPENROUTER_BASE_URL must use https, or http to localhost only");
+}
+
 export const MODEL = process.env.OPENROUTER_MODEL ?? "~google/gemini-flash-latest";
 
 export const TOKEN_BUDGET = Math.max(

@@ -113,6 +113,20 @@ Model tiers (all overridable): `OPENROUTER_MODEL=~google/gemini-flash-latest`,
 `OPENROUTER_MODEL_FRONTIER=~google/gemini-pro-latest`.
 The defaults are OpenRouter's rolling aliases, which always point to the newest model of a family; the book prints `google/gemini-2.5-flash` and `google/gemini-2.5-pro`, which OpenRouter stopped serving in December 2026. Set the variable to pin a specific model. In a shell, quote an alias: it starts with `~`.
 
+## Run with a local model (Ollama)
+
+To run the archetypes against a free local model instead of OpenRouter, use Ollama's OpenAI-compatible endpoint. No account and no cost. The address must use https, or plain http to this machine only; any other address is refused, because the API key goes with every request.
+
+```bash
+ollama pull gemma3:4b
+export OPENROUTER_BASE_URL=http://localhost:11434/v1
+export OPENROUTER_API_KEY=ollama          # any non-empty value; Ollama ignores it
+export OPENROUTER_MODEL=gemma3:4b OPENROUTER_MODEL_SMALL=gemma3:4b OPENROUTER_MODEL_FRONTIER=gemma3:4b
+bun run dev
+```
+
+A small local model is slower and less reliable. In the live run of 19 December 2026 with `gemma3:4b`, all four archetypes resolved all four tickets, but the run took 427 s, and in the blackboard run the model bid the same specialist in every round, so the other specialists never claimed a ticket. See [`results/local-model-2026-12-19.md`](../../../results/local-model-2026-12-19.md). Live runs are never part of the test suite.
+
 ## Tests
 
 ```bash

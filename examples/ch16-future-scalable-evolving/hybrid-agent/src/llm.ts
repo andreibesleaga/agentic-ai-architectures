@@ -6,7 +6,7 @@
  * failure, the loop simply iterates (manuscript: `trace.push({ rejected: "schema" })`).
  */
 import OpenAI from "openai";
-import { MODEL, OPENROUTER_BASE_URL, getApiKey } from "./config.ts";
+import { MODEL, getApiKey, openRouterBaseUrl } from "./config.ts";
 
 export interface PlanProposal {
   /** Tokens consumed by this LLM call, if the provider returned a usage block. */
@@ -39,7 +39,7 @@ export class OpenRouterLlm implements LlmClient {
   constructor() {
     this.client = new OpenAI({
       apiKey: getApiKey(),
-      baseURL: OPENROUTER_BASE_URL,
+      baseURL: openRouterBaseUrl(),
     });
   }
 

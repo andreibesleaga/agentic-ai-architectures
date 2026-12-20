@@ -1,0 +1,11 @@
+# Local model runs
+
+As of 2026-12-19. One live run per example against Ollama at `http://localhost:11434/v1`, model `gemma3:4b`, on one laptop. Live runs are not part of CI and are not repeatable: a small model gives different replies each time. Times are wall time. Other programs may have been using the same Ollama server during these runs, so the times are indicative only.
+
+Settings used in the shell (no `.env` file written): `OPENROUTER_BASE_URL=http://localhost:11434/v1`, `OPENROUTER_API_KEY=ollama`, and `gemma3:4b` for every model variable the example reads.
+
+| Example | Command | Exit | Time | What happened |
+| --- | --- | --- | --- | --- |
+| `examples/ch03-agentic-patterns/patterns-sampler` | `bun run src/index.ts` (all eight demos) | 1 | 282 s | Demos 01 to 07 ran. Demo 01: the model answered `right` at the end of the corridor, so the corridor stayed dirty after 10 turns. Demo 03: one reply failed the schema (`schema mismatch: (root): Invalid input`) and was fed back; the model then repeated the same tool call and returned 2116800. Demo 04: the plan had seven steps, some repeated, and after the replan the step ids were `1`, `2`, `3`. Demo 05: the contract check failed (`contract failed`). Demo 08 stopped the run: the model named a handoff target outside `sales`, `tech`, `billing`, and the run ended with `error: sales: schema mismatch: handoff: Invalid option`. |
+| `examples/ch10-team-archetypes/archetype-arena` | `bun run src/index.ts` | 0 | 427 s | All four archetypes resolved all four tickets. No invalid JSON or schema error. In the blackboard run the model bid the account specialist at confidence 0.9 in all four rounds, so no other specialist claimed a ticket. Wall time per archetype: hierarchical 69 s, consensus 113 s, round-robin 21 s, blackboard 236 s. |
+| `examples/ch16-future-scalable-evolving/hybrid-agent` | `bun run src/index.ts` (the default goal, with `bun run mcp-server/server.ts` serving on port 18080 and `MCP_ENDPOINT=http://127.0.0.1:18080/mcp`) | 0 | 12 s | The model returned a valid plan on the first try: one `query_orders` call for the named customer with limit 3. The MCP server returned three rows. One iteration, 329 tokens. The Kubernetes sandbox and the end-to-end test were not run. |
