@@ -133,6 +133,22 @@ OPENROUTER_API_KEY=sk-or-... bun run test:live
 
 The CLI prints the typed `Result` JSON and the orchestrator trace under `--- result ---`. Default model is `~google/gemini-flash-latest`, OpenRouter's rolling alias for the newest Gemini Flash; override via `OPENROUTER_MODEL`.
 
+## Run with a local model (Ollama)
+
+To run the orchestrator against a free local model instead of OpenRouter, use Ollama's OpenAI-compatible endpoint. No account and no cost. The MCP server must also be running, as in Tier 2. The address must use https, or plain http to this machine only; any other address is refused, because the API key goes with every request.
+
+```bash
+ollama pull gemma3:4b
+export OPENROUTER_BASE_URL=http://localhost:11434/v1
+export OPENROUTER_API_KEY=ollama          # any non-empty value; Ollama ignores it
+export OPENROUTER_MODEL=gemma3:4b
+bun run dev
+```
+
+A small local model is slower and less reliable. In the live run of 19 December 2026 with `gemma3:4b`, the default goal finished in 12 s with a valid plan on the first try: one `query_orders` call and three rows. Only this path was run; the Kubernetes sandbox was not. See [`results/local-model-2026-12-19.md`](../../../results/local-model-2026-12-19.md). Live runs are never part of the test suite.
+
+---
+
 ## Tier 3 — full E2E (real Docker + real kind cluster + real `kubectl exec`)
 
 ```bash

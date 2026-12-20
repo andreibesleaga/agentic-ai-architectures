@@ -4,6 +4,8 @@ import * as path from "node:path";
 import * as os from "node:os";
 import { runHybridAgent } from "../src/orchestrator.ts";
 import { FakeLlm, FakeMcpClient, FakeSandbox } from "./fakes.ts";
+import { openRouterBaseUrl } from "../src/config.ts";
+import { OpenRouterLlm } from "../src/llm.ts";
 
 let tmp: string;
 let reflectionsPath: string;
@@ -151,5 +153,43 @@ describe("runHybridAgent — exhaustion paths write a §6.4 reflection", () => {
     expect(r.ok).toBe(true);
     expect(r.trace[0]).toEqual({ rejected: "schema" });
     expect(r.iterations).toBe(2);
+  });
+});
+
+describe("OPENROUTER_BASE_URL", () => {
+  const savedUrl = process.env.OPENROUTER_BASE_URL;
+  const savedKey = process.env.OPENROUTER_API_KEY;
+  afterEach(() => {
+    if (savedUrl === undefined) delete process.env.OPENROUTER_BASE_URL;
+    else process.env.OPENROUTER_BASE_URL = savedUrl;
+    if (savedKey === undefined) delete process.env.OPENROUTER_API_KEY;
+    else process.env.OPENROUTER_API_KEY = savedKey;
+  });
+
+  // No network: the client is only constructed, never called.
+  it("defaults to OpenRouter when unset", () => {
+    delete process.env.OPENROUTER_BASE_URL;
+    process.env.OPENROUTER_API_KEY = "k";
+    expect(openRouterBaseUrl()).toBe("https://openrouter.ai/api/v1");
+    expect(new OpenRouterLlm()["client"].baseURL).toBe("https://openrouter.ai/api/v1");
+  });
+
+  it("is read from the environment when set", () => {
+    process.env.OPENROUTER_BASE_URL = "http://localhost:11434/v1";
+    process.env.OPENROUTER_API_KEY = "k";
+    expect(openRouterBaseUrl()).toBe("http://localhost:11434/v1");
+    expect(new OpenRouterLlm()["client"].baseURL).toBe("http://localhost:11434/v1");
+  });
+
+  it("accepts https to any host and http to this machine only", () => {
+    process.env.OPENROUTER_BASE_URL = "https://gateway.example.org/v1";
+    expect(openRouterBaseUrl()).toBe("https://gateway.example.org/v1");
+    process.env.OPENROUTER_BASE_URL = "http://127.0.0.1:11434/v1";
+    expect(openRouterBaseUrl()).toBe("http://127.0.0.1:11434/v1");
+  });
+
+  it("refuses plain http to another host, so the key is never sent in clear", () => {
+    process.env.OPENROUTER_BASE_URL = "http://gateway.example.org/v1";
+    expect(() => openRouterBaseUrl()).toThrow("must use https");
   });
 });
