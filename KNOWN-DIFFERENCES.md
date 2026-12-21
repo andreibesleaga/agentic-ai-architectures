@@ -1,7 +1,7 @@
 # Notes on this code vs. the printed listings
 
 `main` is the **print baseline** for *Agentic AI Architectures: Multi-Agent System Patterns with
-TypeScript* (Wiley, 2026): every dependency is pinned to the exact version the book was verified
+TypeScript* (Wiley, First Edition): every dependency is pinned to the exact version the book was verified
 against, so the listings stay reproducible. Post-publication dependency modernisation lives on the
 [`updates`](https://github.com/andreibesleaga/agentic-ai-architectures/tree/updates) branch, which
 is deliberately never merged into `main`.
