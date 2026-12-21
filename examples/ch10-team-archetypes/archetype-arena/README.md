@@ -2,7 +2,7 @@
 
 Runnable companion for **Chapter 10 — Team Archetypes** of *Agentic AI
 Architectures: Multi-Agent System Patterns with TypeScript* (Andrei N. Besleaga,
-Wiley 2026).
+Wiley, First Edition).
 
 The four canonical multi-agent topologies from §10.1 — **hierarchical**,
 **consensus**, **round-robin**, **blackboard** — all run on **one shared
