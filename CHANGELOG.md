@@ -1,11 +1,18 @@
 # Changelog — `updates` branch
 
 All notable changes on the `updates` branch relative to the print-locked `main` branch (tag `v1.0.0-print`).
-This branch keeps the book's examples and patterns intact; it forward-ports dependencies, adopts
-TypeScript 7 where the toolchain supports it, and applies the July 2026 audit fixes. The book text is
+This branch keeps the book's examples and patterns intact; it forward-ports dependencies, keeps
+TypeScript 5.9.3, and applies the July 2026 audit fixes. The book text is
 unaffected except for the minimal deltas recorded in this changelog.
 
 The format is loosely based on [Keep a Changelog](https://keepachangelog.com/). Dates are ISO-8601.
+
+## [updates] — 2026-12-22
+
+### Changed
+
+- TypeScript goes back from 7.0.2 to 5.9.3 in the 14 projects that had moved in July 2026, so all 19
+  projects now use the version the book was written with. Only the version pin and the lock files change.
 
 ## [updates] — 2026-12-11
 
