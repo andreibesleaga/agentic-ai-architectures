@@ -77,7 +77,7 @@ Every example was last installed from a clean tree and verified on the toolchain
 | Node.js | 24.13.0 | LTS ≥ 20 is the floor; eight projects require ≥ 22 (see each `engines`); `customer-support` pins Node 22 for prebuilt `better-sqlite3` |
 | Bun | 1.3.7 | Chapters 1 (eco-pharma), 3, 6, 7, 10, 12, 13, 14, 16 |
 | pnpm | 10.33 | Chapter 1 (customer-support) and Chapter 2 workspaces |
-| TypeScript | 5.9.3 | Exact-pinned on every project that declares it (print-locked baseline); `eco-pharma-redesigner` declares none and relies on Bun's native TypeScript. TS 7 adoption lives on the [`updates`](https://github.com/andreibesleaga/agentic-ai-architectures/tree/updates) branch, which runs 7.0.2 on 14 of the 19 projects — the other 5 stay on 5.9.3 because Next.js's embedded checker, `typescript-eslint` and `ts-jest` still cap it. `main` stays on 5.9.3 so the printed listings stay reproducible |
+| TypeScript | 5.9.3 | Exact-pinned on every project that declares it (print-locked baseline); `eco-pharma-redesigner` declares none and relies on Bun's native TypeScript. The `updates` branch uses 5.9.3 too. `main` stays on 5.9.3 so the printed listings stay reproducible |
 
 _Last full audit: 2026-07-24 — all unit/integration suites pass offline from clean `npm ci`/frozen installs (19 projects, ~1,200 tests, incl. the ch03/ch10 samplers verified offline and live against OpenRouter). Chapter 9 Docker E2E (Redis/Kafka/security) last verified green 2026-05-22._
 
