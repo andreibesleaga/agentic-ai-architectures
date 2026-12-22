@@ -1,11 +1,5 @@
 # Agentic AI Architectures
 
-> **This branch (`main`) is the code exactly as printed in the book** (tag `v1.0.0-print`). It is frozen: its dependency versions are the printed ones and are not updated.
-> For the same examples with patched, current dependencies use the `updates` branch: `git clone -b updates https://github.com/andreibesleaga/agentic-ai-architectures.git`, or `git switch updates` in an existing clone.
-> **Live mode:** OpenRouter retired two model names the book prints, `google/gemini-2.5-flash` and `google/gemini-2.5-pro`, in December 2026. On this branch set `OPENROUTER_MODEL` (and its `_SMALL`, `_FRONTIER` and `_PRIMARY` variants) to a model OpenRouter serves, for example `'~google/gemini-flash-latest'`; the `updates` branch does this by default. Offline mode needs no model.
-> **Firecrawl:** Firecrawl's v1 API ends on 10 December 2026. The printed versions on this branch call it (`@mendable/firecrawl-js` 1.29.3 in ch01 `enterprise-risk-auditor`, `@kaibanjs/tools` 0.8.0 in ch08 `multi-agent-etl`), so the live Firecrawl call of those two examples fails here after that date; the `updates` branch calls the v2 API.
-> Found a difference from the book? Open an issue. Security: see [SECURITY.md](SECURITY.md).
-
 > **📘 This repository accompanies the Wiley book: [*Agentic AI Architectures*](https://agenticaiarchitectures.com) (2026).**
 > While the printed text aligns with stable core design patterns, JS/TS ecosystem upgrades
 > are tracked on the `updates` branch. Every dependency in this `main` branch is **locked to an exact version**
@@ -26,6 +20,7 @@
 Public supporting code for the book *Agentic AI Architectures: Multi-Agent System Patterns with TypeScript* by Andrei N. Besleaga.
 
 Every example sits in its own folder under [`examples/`](./examples/), keyed to the chapter it accompanies. Each chapter has a README that explains what the example teaches and how to run it; theory chapters (3, 10) carry a pattern dictionary or methodology README that summarises the chapter and points to related runnables in adjacent chapters. Chapter 17 pairs a theory README with the runnable `AgenticMedicalImagingHelper` project.
+
 
 ## Quick map
 
@@ -82,6 +77,12 @@ Every example was last installed from a clean tree and verified on the toolchain
 _Last full audit: 2026-07-24 — all unit/integration suites pass offline from clean `npm ci`/frozen installs (19 projects, ~1,200 tests, incl. the ch03/ch10 samplers verified offline and live against OpenRouter). Chapter 9 Docker E2E (Redis/Kafka/security) last verified green 2026-05-22._
 
 ## Branches and tags
+
+> **This branch (`main`) is the code exactly as printed in the book** (tag `v1.0.0-print`). It is frozen: its dependency versions are the printed ones and are not updated.
+> For the same examples with patched, current dependencies use the `updates` branch: `git clone -b updates https://github.com/andreibesleaga/agentic-ai-architectures.git`, or `git switch updates` in an existing clone.
+> **Live mode:** OpenRouter retired two model names the book prints, `google/gemini-2.5-flash` and `google/gemini-2.5-pro`, in December 2026. On this branch set `OPENROUTER_MODEL` (and its `_SMALL`, `_FRONTIER` and `_PRIMARY` variants) to a model OpenRouter serves, for example `'~google/gemini-flash-latest'`; the `updates` branch does this by default. Offline mode needs no model.
+> **Firecrawl:** Firecrawl's v1 API ends on 10 December 2026. The printed versions on this branch call it (`@mendable/firecrawl-js` 1.29.3 in ch01 `enterprise-risk-auditor`, `@kaibanjs/tools` 0.8.0 in ch08 `multi-agent-etl`), so the live Firecrawl call of those two examples fails here after that date; the `updates` branch calls the v2 API.
+> Found a difference from the book? Open an issue. Security: see [SECURITY.md](SECURITY.md).
 
 - `main` (this branch) — the code as printed in the book; locked.
 - `v1.0.0-print` — the exact printed commit (`0b311cc`).
