@@ -12,11 +12,7 @@ name: examples-offline-ci
 # its `build` script (where it has one). Jobs are grouped by toolchain so a red job points
 # straight at the project (and runtime) that failed.
 #
-# Baseline: Node 24 LTS. TypeScript 7.0.2 on 14 projects; 5 stay on 5.9.3 because
-# their toolchains still cap TS (ch01 customer-support & risk-auditor — Next's
-# embedded checker; ch02 & ch09 — `typescript-eslint` caps `<6.1.0`; ch17 —
-# `ts-jest` caps `<6`). Those five resolve normally, so no `.npmrc` overrides or
-# compiler aliases are needed anywhere. `lint` is intentionally NOT in this
+# Baseline: Node 24 LTS, TypeScript 5.9.3 in every project. `lint` is intentionally NOT in this
 # offline gate (typecheck + test + build are).
 #
 # Triggers: push and pull request on `updates`, and workflow_dispatch. `main` is frozen (the code as
