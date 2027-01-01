@@ -19,7 +19,7 @@ A pnpm + Turborepo monorepo demonstrating an enterprise customer-support agent w
 - pnpm workspace at the project root; packages under `packages/{adapters, contracts, entities, infrastructure, use-cases}`.
 - Web app under `apps/web` (Next.js 16).
 - API routes under `apps/web/app/api/{approvals, approve, chat, health}`.
-- Deployment: `Dockerfile`, `docker-compose.yml`, `railway.toml`.
+- Deployment: `Dockerfile`, `docker-compose.yml`, `railway.toml`. Railway [no longer reads `railway.toml`](https://docs.railway.com/config-as-code): for a Railway service, set the Root Directory to `/examples/ch01-landscape/customer-support`, Healthcheck Path `/api/health`, Healthcheck Timeout `300` seconds and Restart Policy On Failure (10 restarts) in the service settings.
 
 ## 4. User Stories
 

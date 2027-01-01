@@ -61,7 +61,7 @@ npm test
 
 - **Vercel:** push to GitHub, import at vercel.com/new, add env vars
 - **Docker:** `docker build -t risk-auditor . && docker run -p 3000:3000 --env-file .env.local risk-auditor`
-- **Railway:** connect repo, auto-detects `railway.toml` + `Dockerfile`
+- **Railway:** connect repo, set the service's Root Directory to `/examples/ch01-landscape/enterprise-risk-auditor` and add the env vars; Railway finds the `Dockerfile`. Railway [no longer reads `railway.toml`](https://docs.railway.com/config-as-code), so set in the service settings: Healthcheck Path `/`, Healthcheck Timeout `100` seconds. The start command can stay empty (the image runs `npm start`)
 
 ## License
 

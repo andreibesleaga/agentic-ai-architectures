@@ -1,3 +1,6 @@
+# Railway stopped reading this file on 2027-01-01 (https://docs.railway.com/config-as-code).
+# Set the values in the service settings: root directory /examples/ch01-landscape/enterprise-risk-auditor, healthcheck path /,
+# healthcheck timeout 100.
 [build]
 builder = "dockerfile"
 dockerfilePath = "Dockerfile"
