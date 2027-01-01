@@ -1,3 +1,6 @@
+# Railway stopped reading this file on 2027-01-01 (https://docs.railway.com/config-as-code).
+# Set the values in the service settings: root directory /examples/ch01-landscape/customer-support, healthcheck path
+# /api/health, healthcheck timeout 300, restart policy On Failure (10).
 [build]
 builder = "dockerfile"
 dockerfilePath = "Dockerfile"
